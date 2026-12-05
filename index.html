@@ -358,8 +358,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Cadastros e Histórico Permanente</h2>
-              <p class="text-xs text-slate-500">Mesmo após excluir da lista ativa, o cadastro continua salvo e aparece na busca por RG, CPF ou placa</p>
+              <h2 class="text-lg font-bold text-slate-900">Cadastros e Histórico de Entradas / Saídas</h2>
+              <p class="text-xs text-slate-500">Digite o RG, CPF ou placa de quem já foi cadastrado para puxar os dados e registrar retorno</p>
             </div>
           </div>
 
@@ -374,12 +374,12 @@
 
             <select id="filtroStatusCadastro"
               class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="todos_historico">Ativos + Histórico</option>
+              <option value="ativos_e_buscas">Ativos (e histórico ao buscar)</option>
               <option value="ativo">Apenas ativos</option>
-              <option value="removido">Apenas removidos da lista</option>
+              <option value="saiu">Apenas que já saíram</option>
             </select>
 
-            <input type="text" id="buscaCadastro" placeholder="RG, CPF, placa ou nome..."
+            <input type="text" id="buscaCadastro" placeholder="Buscar RG, CPF ou placa..."
               class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
         </div>
@@ -490,7 +490,7 @@
         abaEncomendas.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
 
         tituloPrincipal.textContent = 'Cadastro de Moradores, Visitantes e Prestadores';
-        subtituloPrincipal.innerHTML = 'Registre <strong>Nome</strong>, <strong>RG ou CPF</strong>, <strong>Apartamento</strong>, <strong>Bloco</strong>, <strong>Carro</strong> e <strong>Placa</strong> com histórico salvo mesmo após excluir da lista ativa.';
+        subtituloPrincipal.innerHTML = 'Registre <strong>Nome</strong>, <strong>RG ou CPF</strong>, <strong>Apartamento</strong>, <strong>Bloco</strong>, <strong>Carro</strong> e <strong>Placa</strong> com horário de entrada e saída.';
       } else {
         secaoCadastros.classList.add('hidden');
         secaoEncomendas.classList.remove('hidden');
@@ -535,6 +535,18 @@
       const partes = dataISO.split('-');
       if (partes.length !== 3) return dataISO;
       return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    function formatarDataHoraRegistro(isoString) {
+      if (!isoString) return 'Não registrada';
+      const data = new Date(isoString);
+      if (Number.isNaN(data.getTime())) return 'Não registrada';
+      const dia = String(data.getDate()).padStart(2, '0');
+      const mes = String(data.getMonth() + 1).padStart(2, '0');
+      const ano = data.getFullYear();
+      const horas = String(data.getHours()).padStart(2, '0');
+      const minutos = String(data.getMinutes()).padStart(2, '0');
+      return `${dia}/${mes}/${ano} às ${horas}:${minutos}`;
     }
 
     function normalizarTelefoneWhatsApp(telefone) {
@@ -908,7 +920,7 @@
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
 
     // ==========================================================
-    // FUNÇÕES DE CADASTRO + HISTÓRICO PERMANENTE NO NAVEGADOR
+    // FUNÇÕES DE CADASTRO + DAR BAIXA / SAÍDA + RETORNO
     // ==========================================================
     function obterCadastrosAtivos() {
       try {
@@ -941,19 +953,20 @@
 
       const mapaCombinado = new Map();
 
-      // Primeiro carrega histórico mantendo status salvo
       historico.forEach(item => {
+        const estaAtivo = idsAtivos.has(item.id);
         mapaCombinado.set(item.id, {
           ...item,
-          removidoDaLista: item.removidoDaLista === true && !idsAtivos.has(item.id) ? true : !idsAtivos.has(item.id)
+          saiu: estaAtivo ? false : (item.saiu === true || Boolean(item.saidaEm))
         });
       });
 
-      // Garante que todos os ativos estejam presentes e marcados como não removidos
       ativos.forEach(item => {
+        const anterior = mapaCombinado.get(item.id) || {};
         mapaCombinado.set(item.id, {
+          ...anterior,
           ...item,
-          removidoDaLista: false
+          saiu: false
         });
       });
 
@@ -984,15 +997,23 @@
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
       const termoLimpo = termo.replace(/[^a-z0-9]/g, '');
 
+      // Só exibe cadastros que já existem na base (nunca cria ou inventa quem nunca foi cadastrado).
+      // Sem busca: mostra ativos (ou filtrados por status). Com busca (RG, CPF, placa, nome, etc.):
+      // encontra quem já foi cadastrado mesmo que já tenha dado baixa / saído.
       const filtrados = baseCompleta.filter(item => {
         const bateTipo = tipoFiltro === 'todos' || item.tipo === tipoFiltro;
         if (!bateTipo) return false;
 
-        const estaRemovido = item.removidoDaLista === true;
-        if (statusFiltro === 'ativo' && estaRemovido) return false;
-        if (statusFiltro === 'removido' && !estaRemovido) return false;
+        const jaSaiu = item.saiu === true;
 
-        if (!termo) return true;
+        if (!termo) {
+          if (statusFiltro === 'ativo') return !jaSaiu;
+          if (statusFiltro === 'saiu') return jaSaiu;
+          return !jaSaiu;
+        }
+
+        if (statusFiltro === 'ativo' && jaSaiu) return false;
+        if (statusFiltro === 'saiu' && !jaSaiu) return false;
 
         const camposTexto = [
           item.nome,
@@ -1015,11 +1036,17 @@
       });
 
       if (filtrados.length === 0) {
+        const mensagemVazia = termo
+          ? 'Nenhum cadastro encontrado para esse RG, CPF ou placa (pessoa sem cadastro anterior).'
+          : (statusFiltro === 'saiu'
+              ? 'Nenhum cadastro com saída registrada no momento.'
+              : 'Nenhum cadastro ativo no momento. Preencha o formulário ao lado ou busque pelo RG/CPF/placa no histórico.');
+
         listaCadastrosEl.innerHTML = `
           <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
             <i class="fas fa-id-card text-3xl text-slate-300"></i>
-            <p class="font-semibold text-slate-700">Nenhum cadastro encontrado</p>
-            <p class="text-xs text-slate-500">Pesquise por RG, CPF, placa do veículo, nome ou apartamento — mesmo os removidos da lista ativa continuam no histórico do navegador.</p>
+            <p class="font-semibold text-slate-700">${escapeHTML(mensagemVazia)}</p>
+            <p class="text-xs text-slate-500">Apenas pessoas já cadastradas aparecem aqui ao digitar o RG, CPF ou placa.</p>
           </div>
         `;
         return;
@@ -1030,36 +1057,27 @@
           ? `Apto ${escapeHTML(item.apartamento)} • ${escapeHTML(item.bloco)}`
           : `Apto ${escapeHTML(item.apartamento)}`;
 
-        const estaRemovido = item.removidoDaLista === true;
+        const jaSaiu = item.saiu === true;
+        const dataHoraEntrada = formatarDataHoraRegistro(item.criadoEm);
+        const dataHoraSaida = formatarDataHoraRegistro(item.saidaEm);
 
         return `
-          <div class="bg-white rounded-2xl border ${estaRemovido ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
+          <div class="bg-white rounded-2xl border ${jaSaiu ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
                 ${badgeTipoPessoa(item.tipo)}
                 <span class="bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">
                   ${unidadeTexto}
                 </span>
-                ${estaRemovido
-                  ? `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-archive mr-1"></i>Removido da lista (salvo no histórico)</span>`
-                  : `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-circle-check mr-1"></i>Na lista ativa</span>`
+                ${jaSaiu
+                  ? `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-right-from-bracket mr-1"></i>Baixa / Saída registrada</span>`
+                  : `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-circle-check mr-1"></i>Ativo na portaria</span>`
                 }
               </div>
 
-              <div class="flex items-center gap-2">
-                ${estaRemovido ? `
-                  <button type="button" onclick="restaurarCadastro('${item.id}')"
-                    class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition">
-                    <i class="fas fa-rotate-left mr-1"></i>
-                    <span>Restaurar</span>
-                  </button>
-                ` : `
-                  <button type="button" onclick="excluirCadastro('${item.id}')" title="Remover da lista ativa (mantém no histórico permanente)"
-                    class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">
-                    <i class="fas fa-trash-alt mr-1"></i>
-                    <span>Excluir</span>
-                  </button>
-                `}
+              <div class="text-xs font-medium text-slate-500 text-right space-y-0.5">
+                <div><i class="far fa-calendar-check mr-1"></i>Entrada / Registro: <strong class="text-slate-700">${escapeHTML(dataHoraEntrada)}</strong></div>
+                ${jaSaiu ? `<div class="text-amber-800"><i class="fas fa-clock mr-1"></i>Saída / Baixa: <strong>${escapeHTML(dataHoraSaida)}</strong></div>` : ''}
               </div>
             </div>
 
@@ -1077,13 +1095,29 @@
                 <strong>Obs.:</strong> ${escapeHTML(item.observacao)}
               </div>
             ` : ''}
+
+            <div class="pt-1 flex items-center justify-end gap-2">
+              ${jaSaiu ? `
+                <button type="button" onclick="registrarRetornoCadastro('${item.id}')"
+                  class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                  <i class="fas fa-right-to-bracket mr-1.5"></i>
+                  <span>Registrar retorno</span>
+                </button>
+              ` : `
+                <button type="button" onclick="darBaixaSaidaCadastro('${item.id}')" title="Registrar saída / dar baixa (guarda horário de saída no histórico)"
+                  class="inline-flex items-center justify-center bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                  <i class="fas fa-right-from-bracket mr-1.5"></i>
+                  <span>Dar baixa / Saída</span>
+                </button>
+              `}
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    // Excluir remove apenas da lista ativa; o cadastro continua salvo no histórico permanente
-    window.excluirCadastro = function(id) {
+    window.darBaixaSaidaCadastro = function(id) {
+      const agoraISO = new Date().toISOString();
       const ativosAtualizados = obterCadastrosAtivos().filter(item => item.id !== id);
       salvarCadastrosAtivos(ativosAtualizados);
 
@@ -1091,37 +1125,38 @@
         if (item.id === id) {
           return {
             ...item,
-            removidoDaLista: true,
-            removidoEm: new Date().toISOString()
+            saiu: true,
+            saidaEm: agoraISO
           };
         }
         return item;
       });
       salvarHistoricoCadastros(historicoAtualizado);
       renderizarCadastros();
-      mostrarAlerta('Cadastro removido da lista ativa, mas continua salvo no histórico permanente do navegador.', 'sucesso');
+      mostrarAlerta(`Saída registrada em ${formatarDataHoraRegistro(agoraISO)}. Ao buscar pelo RG, CPF ou placa, o cadastro continua disponível.`, 'sucesso');
     };
 
-    window.restaurarCadastro = function(id) {
+    window.registrarRetornoCadastro = function(id) {
+      const agoraISO = new Date().toISOString();
       const historico = obterHistoricoCadastros();
       const alvo = historico.find(item => item.id === id);
       if (!alvo) return;
 
-      const restaurado = {
+      const retornoAtualizado = {
         ...alvo,
-        removidoDaLista: false
+        saiu: false,
+        criadoEm: agoraISO
       };
 
       const ativos = obterCadastrosAtivos();
-      if (!ativos.some(item => item.id === id)) {
-        ativos.unshift(restaurado);
-        salvarCadastrosAtivos(ativos);
-      }
+      const semDuplicata = ativos.filter(item => item.id !== id);
+      semDuplicata.unshift(retornoAtualizado);
+      salvarCadastrosAtivos(semDuplicata);
 
-      const novoHistorico = historico.map(item => item.id === id ? restaurado : item);
+      const novoHistorico = historico.map(item => item.id === id ? retornoAtualizado : item);
       salvarHistoricoCadastros(novoHistorico);
       renderizarCadastros();
-      mostrarAlerta('Cadastro restaurado para a lista ativa!', 'sucesso');
+      mostrarAlerta(`Retorno de ${alvo.nome} registrado em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso');
     };
 
     btnLimparCadastro.addEventListener('click', () => {
@@ -1141,7 +1176,8 @@
         carro: carroCadastroInput.value.trim(),
         placa: placaCadastroInput.value.trim().toUpperCase(),
         observacao: obsCadastroInput.value.trim(),
-        removidoDaLista: false,
+        saiu: false,
+        saidaEm: null,
         criadoEm: new Date().toISOString()
       };
 
@@ -1155,7 +1191,7 @@
 
       renderizarCadastros();
       formCadastroPessoa.reset();
-      mostrarAlerta('Cadastro salvo na lista ativa e no histórico permanente do navegador!', 'sucesso');
+      mostrarAlerta('Cadastro salvo com data e horário de entrada!', 'sucesso');
     });
 
     filtroTipoCadastroInput.addEventListener('change', renderizarCadastros);
