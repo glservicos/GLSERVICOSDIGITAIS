@@ -272,7 +272,27 @@
           </button>
         </div>
 
+        <!-- Aviso de preenchimento automático do histórico -->
+        <div id="avisoAutoPreenchimento" class="hidden mb-4 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900 flex items-center justify-between gap-2">
+          <span id="avisoAutoPreenchimentoTexto" class="font-medium"></span>
+          <button type="button" id="btnDesvincularAuto" class="text-[11px] font-bold underline text-blue-700 hover:text-blue-900 shrink-0">
+            Novo registro separado
+          </button>
+        </div>
+
         <form id="formCadastroPessoa" class="space-y-4">
+          <!-- RG ou CPF primeiro para facilitar preenchimento automático -->
+          <div>
+            <label for="documentoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+              RG ou CPF *
+            </label>
+            <input type="text" id="documentoPessoa" required placeholder="Ex: 12.345.678-9 ou 123.456.789-00"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            <p class="text-[11px] text-slate-500 mt-1">
+              Se esse RG/CPF ou placa já estiver no histórico, os dados da pessoa e do veículo aparecem sozinhos.
+            </p>
+          </div>
+
           <div>
             <label for="tipoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
               Tipo de Cadastro *
@@ -290,14 +310,6 @@
               Nome Completo *
             </label>
             <input type="text" id="nomePessoa" required placeholder="Ex: Carlos Eduardo Almeida"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-          </div>
-
-          <div>
-            <label for="documentoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
-              RG ou CPF *
-            </label>
-            <input type="text" id="documentoPessoa" required placeholder="Ex: 12.345.678-9 ou 123.456.789-00"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
           </div>
 
@@ -412,6 +424,7 @@
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
     let streamCamera = null;
+    let cadastroVinculadoId = null;
 
     const alertaSistema = document.getElementById('alertaSistema');
     const alertaSistemaTexto = document.getElementById('alertaSistemaTexto');
@@ -452,6 +465,9 @@
     const relogioAtualEl = document.getElementById('relogioAtual');
 
     const formCadastroPessoa = document.getElementById('formCadastroPessoa');
+    const avisoAutoPreenchimento = document.getElementById('avisoAutoPreenchimento');
+    const avisoAutoPreenchimentoTexto = document.getElementById('avisoAutoPreenchimentoTexto');
+    const btnDesvincularAuto = document.getElementById('btnDesvincularAuto');
     const tipoPessoaInput = document.getElementById('tipoPessoa');
     const nomePessoaInput = document.getElementById('nomePessoa');
     const documentoPessoaInput = document.getElementById('documentoPessoa');
@@ -490,7 +506,7 @@
         abaEncomendas.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
 
         tituloPrincipal.textContent = 'Cadastro de Moradores, Visitantes e Prestadores';
-        subtituloPrincipal.innerHTML = 'Registre <strong>Nome</strong>, <strong>RG ou CPF</strong>, <strong>Apartamento</strong>, <strong>Bloco</strong>, <strong>Carro</strong> e <strong>Placa</strong> com horário de entrada e saída.';
+        subtituloPrincipal.innerHTML = 'Digite o <strong>RG/CPF</strong> ou <strong>Placa</strong> para puxar dados já cadastrados automaticamente, ou registre um novo acesso com data e hora.';
       } else {
         secaoCadastros.classList.add('hidden');
         secaoEncomendas.classList.remove('hidden');
@@ -547,6 +563,10 @@
       const horas = String(data.getHours()).padStart(2, '0');
       const minutos = String(data.getMinutes()).padStart(2, '0');
       return `${dia}/${mes}/${ano} às ${horas}:${minutos}`;
+    }
+
+    function normalizarCodigo(valor) {
+      return String(valor || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     }
 
     function normalizarTelefoneWhatsApp(telefone) {
@@ -920,7 +940,7 @@
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
 
     // ==========================================================
-    // FUNÇÕES DE CADASTRO + DAR BAIXA / SAÍDA + RETORNO
+    // FUNÇÕES DE CADASTRO + AUTO-PREENCHIMENTO + SAÍDA / RETORNO
     // ==========================================================
     function obterCadastrosAtivos() {
       try {
@@ -975,6 +995,83 @@
       return listaCompleta;
     }
 
+    function esconderAvisoAutoPreenchimento() {
+      cadastroVinculadoId = null;
+      avisoAutoPreenchimento.classList.add('hidden');
+      avisoAutoPreenchimentoTexto.textContent = '';
+    }
+
+    function aplicarDadosDoHistoricoNoFormulario(registro, criterioTexto) {
+      if (!registro) return;
+      cadastroVinculadoId = registro.id;
+      tipoPessoaInput.value = registro.tipo || 'Visitante';
+      nomePessoaInput.value = registro.nome || '';
+      documentoPessoaInput.value = registro.documento || '';
+      aptoCadastroInput.value = registro.apartamento || '';
+      blocoCadastroInput.value = registro.bloco || '';
+      carroCadastroInput.value = registro.carro || '';
+      placaCadastroInput.value = registro.placa || '';
+      obsCadastroInput.value = registro.observacao || '';
+
+      avisoAutoPreenchimentoTexto.textContent = `Dados encontrados pelo ${criterioTexto} (${registro.nome}) — preenchidos automaticamente.`;
+      avisoAutoPreenchimento.classList.remove('hidden');
+    }
+
+    function buscarRegistroExistentePorDocumentoOuPlaca(docTexto, placaTexto) {
+      const base = sincronizarBaseCompleta();
+      const docLimpo = normalizarCodigo(docTexto);
+      const placaLimpa = normalizarCodigo(placaTexto);
+
+      if (docLimpo.length >= 4) {
+        const porDoc = base.find(item => normalizarCodigo(item.documento) === docLimpo);
+        if (porDoc) {
+          return { registro: porDoc, criterio: 'RG / CPF' };
+        }
+      }
+
+      if (placaLimpa.length >= 5) {
+        const porPlaca = base.find(item => item.placa && normalizarCodigo(item.placa) === placaLimpa);
+        if (porPlaca) {
+          return { registro: porPlaca, criterio: 'placa do veículo' };
+        }
+      }
+
+      return null;
+    }
+
+    documentoPessoaInput.addEventListener('input', () => {
+      const encontrado = buscarRegistroExistentePorDocumentoOuPlaca(documentoPessoaInput.value, placaCadastroInput.value);
+      if (encontrado) {
+        const { registro, criterio } = encontrado;
+        cadastroVinculadoId = registro.id;
+        tipoPessoaInput.value = registro.tipo || 'Visitante';
+        if (!nomePessoaInput.value.trim() || cadastroVinculadoId === registro.id) {
+          nomePessoaInput.value = registro.nome || '';
+        }
+        aptoCadastroInput.value = registro.apartamento || '';
+        blocoCadastroInput.value = registro.bloco || '';
+        carroCadastroInput.value = registro.carro || '';
+        placaCadastroInput.value = registro.placa || '';
+        obsCadastroInput.value = registro.observacao || '';
+        avisoAutoPreenchimentoTexto.textContent = `Dados encontrados pelo ${criterio} (${registro.nome}) — preenchidos automaticamente.`;
+        avisoAutoPreenchimento.classList.remove('hidden');
+      } else if (cadastroVinculadoId) {
+        esconderAvisoAutoPreenchimento();
+      }
+    });
+
+    placaCadastroInput.addEventListener('input', () => {
+      const encontrado = buscarRegistroExistentePorDocumentoOuPlaca(documentoPessoaInput.value, placaCadastroInput.value);
+      if (encontrado && !cadastroVinculadoId) {
+        aplicarDadosDoHistoricoNoFormulario(encontrado.registro, encontrado.criterio);
+      }
+    });
+
+    btnDesvincularAuto.addEventListener('click', () => {
+      esconderAvisoAutoPreenchimento();
+      mostrarAlerta('Modo de novo registro separado ativado para este envio.', 'sucesso');
+    });
+
     function badgeTipoPessoa(tipo) {
       if (tipo === 'Morador') {
         return `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-house-user mr-1"></i>Morador</span>`;
@@ -995,11 +1092,8 @@
       const tipoFiltro = filtroTipoCadastroInput.value;
       const statusFiltro = filtroStatusCadastroInput.value;
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
-      const termoLimpo = termo.replace(/[^a-z0-9]/g, '');
+      const termoLimpo = normalizarCodigo(termo);
 
-      // Só exibe cadastros que já existem na base (nunca cria ou inventa quem nunca foi cadastrado).
-      // Sem busca: mostra ativos (ou filtrados por status). Com busca (RG, CPF, placa, nome, etc.):
-      // encontra quem já foi cadastrado mesmo que já tenha dado baixa / saído.
       const filtrados = baseCompleta.filter(item => {
         const bateTipo = tipoFiltro === 'todos' || item.tipo === tipoFiltro;
         if (!bateTipo) return false;
@@ -1026,11 +1120,11 @@
           item.observacao
         ].join(' ').toLowerCase();
 
-        const camposLimpos = [
+        const camposLimpos = normalizarCodigo([
           item.documento,
           item.placa,
           item.apartamento
-        ].join(' ').toLowerCase().replace(/[^a-z0-9]/g, '');
+        ].join(' '));
 
         return camposTexto.includes(termo) || (termoLimpo && camposLimpos.includes(termoLimpo));
       });
@@ -1133,7 +1227,7 @@
       });
       salvarHistoricoCadastros(historicoAtualizado);
       renderizarCadastros();
-      mostrarAlerta(`Saída registrada em ${formatarDataHoraRegistro(agoraISO)}. Ao buscar pelo RG, CPF ou placa, o cadastro continua disponível.`, 'sucesso');
+      mostrarAlerta(`Saída registrada em ${formatarDataHoraRegistro(agoraISO)}. Ao digitar o RG, CPF ou placa no cadastro, os dados aparecem sozinhos.`, 'sucesso');
     };
 
     window.registrarRetornoCadastro = function(id) {
@@ -1161,13 +1255,14 @@
 
     btnLimparCadastro.addEventListener('click', () => {
       formCadastroPessoa.reset();
+      esconderAvisoAutoPreenchimento();
     });
 
     formCadastroPessoa.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const novoCadastro = {
-        id: 'cad_' + Date.now(),
+      const agoraISO = new Date().toISOString();
+      const dadosForm = {
         tipo: tipoPessoaInput.value,
         nome: nomePessoaInput.value.trim(),
         documento: documentoPessoaInput.value.trim(),
@@ -1175,22 +1270,56 @@
         bloco: blocoCadastroInput.value.trim(),
         carro: carroCadastroInput.value.trim(),
         placa: placaCadastroInput.value.trim().toUpperCase(),
-        observacao: obsCadastroInput.value.trim(),
-        saiu: false,
-        saidaEm: null,
-        criadoEm: new Date().toISOString()
+        observacao: obsCadastroInput.value.trim()
       };
 
-      const listaAtivos = obterCadastrosAtivos();
-      listaAtivos.unshift(novoCadastro);
-      salvarCadastrosAtivos(listaAtivos);
+      const historico = obterHistoricoCadastros();
+      const ativos = obterCadastrosAtivos();
 
-      const listaHistorico = obterHistoricoCadastros();
-      listaHistorico.unshift(novoCadastro);
-      salvarHistoricoCadastros(listaHistorico);
+      const matchExistente = cadastroVinculadoId
+        ? historico.find(item => item.id === cadastroVinculadoId)
+        : buscarRegistroExistentePorDocumentoOuPlaca(dadosForm.documento, dadosForm.placa)?.registro;
+
+      if (matchExistente) {
+        const atualizado = {
+          ...matchExistente,
+          ...dadosForm,
+          saiu: false,
+          criadoEm: agoraISO
+        };
+
+        const ativosSemItem = ativos.filter(item => item.id !== atualizado.id);
+        ativosSemItem.unshift(atualizado);
+        salvarCadastrosAtivos(ativosSemItem);
+
+        const historicoSemItem = historico.filter(item => item.id !== atualizado.id);
+        historicoSemItem.unshift(atualizado);
+        salvarHistoricoCadastros(historicoSemItem);
+
+        renderizarCadastros();
+        formCadastroPessoa.reset();
+        esconderAvisoAutoPreenchimento();
+        mostrarAlerta(`Entrada atualizada com os dados do histórico para ${atualizado.nome}!`, 'sucesso');
+        return;
+      }
+
+      const novoCadastro = {
+        id: 'cad_' + Date.now(),
+        ...dadosForm,
+        saiu: false,
+        saidaEm: null,
+        criadoEm: agoraISO
+      };
+
+      ativos.unshift(novoCadastro);
+      salvarCadastrosAtivos(ativos);
+
+      historico.unshift(novoCadastro);
+      salvarHistoricoCadastros(historico);
 
       renderizarCadastros();
       formCadastroPessoa.reset();
+      esconderAvisoAutoPreenchimento();
       mostrarAlerta('Cadastro salvo com data e horário de entrada!', 'sucesso');
     });
 
