@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GL Serviços Digitais - Soluções Remotas & Presença Online</title>
+  <title>Portaria Digital — Registro de Encomendas</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome Icons -->
@@ -12,222 +12,504 @@
     html { scroll-behavior: smooth; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- Header / Navbar -->
-  <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
       <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xl tracking-wider">
-          GL
+        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-lg tracking-wider shrink-0">
+          <i class="fas fa-box-open"></i>
         </div>
         <div>
-          <span class="text-xl font-bold block leading-tight">GL Serviços Digitais</span>
-          <span class="text-xs text-emerald-400 font-medium">100% Online & Remoto</span>
+          <span class="text-lg sm:text-xl font-bold block leading-tight">Portaria de Encomendas</span>
+          <span class="text-xs text-emerald-400 font-medium">Registro com Foto, Data e WhatsApp</span>
         </div>
       </div>
-      <a href="https://wa.me/5511951681752?text=Ol%C3%A1%2C%20Gabriel!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20seus%20servi%C3%A7os." 
-         target="_blank" 
-         class="hidden sm:inline-flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-4 py-2 rounded-lg transition duration-200">
-        <i class="fab font-bold fa-whatsapp text-lg"></i>
-        <span>Falar no WhatsApp</span>
-      </a>
+
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <span id="contadorPendentes" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
+          0 pendentes
+        </span>
+      </div>
     </div>
   </header>
 
-  <!-- Banner / Hero Section -->
-  <section class="bg-slate-900 text-white py-16 px-4 border-b border-slate-800">
-    <div class="max-w-4xl mx-auto text-center space-y-6">
-      <span class="inline-block bg-emerald-500/20 text-emerald-400 font-semibold text-xs sm:text-sm px-4 py-1.5 rounded-full border border-emerald-500/30">
-        <i class="fas fa-globe mr-1"></i> Atendimento para todo o Brasil
-      </span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-        Sua Presença Digital Completa e Gestão Remota Profissional
-      </h1>
-      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
-        Automatize seu atendimento, potencialize suas redes sociais e crie uma imagem profissional na internet. Tudo feito de forma ágil, prática e 100% online.
-      </p>
-      <div class="pt-4 flex flex-col sm:flex-row justify-center gap-4">
-        <a href="https://wa.me/5511951681752?text=Ol%C3%A1!%20Quero%20fazer%20um%20or%C3%A7amento%20para%20meu%20neg%C3%B3cio." 
-           target="_blank"
-           class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-8 rounded-xl text-lg shadow-lg hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
-          <i class="fab fa-whatsapp text-xl"></i>
-          <span>Solicitar Orçamento Grátis</span>
-        </a>
-        <a href="#servicos" 
-           class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-3 px-8 rounded-xl text-lg border border-slate-700 transition duration-200 flex items-center justify-center">
-          <span>Ver Serviços</span>
-        </a>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
+
+    <!-- Topo / Resumo Rápido -->
+    <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-800">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-2">
+          <span class="inline-flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/30">
+            <i class="fas fa-shield-halved"></i>
+            <span>Controle de Entregas do Condomínio</span>
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Registrar & Avisar Encomendas no WhatsApp
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+            Tire a foto do volume, informe o apartamento, a data de recebimento e o número do morador. Ao registrar, o WhatsApp já abre com a mensagem pronta para envio.
+          </p>
+        </div>
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-xs sm:text-sm space-y-1 shrink-0">
+          <div class="text-slate-400">Data e hora atuais:</div>
+          <div id="relógioAtual" class="font-bold text-emerald-400 text-sm sm:text-base">Carregando...</div>
+        </div>
       </div>
+    </section>
+
+    <!-- Grid: Formulário de Registro + Lista de Encomendas -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Coluna Esquerda: Formulário de Cadastro (5 colunas) -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i class="fas fa-plus-circle text-blue-600"></i>
+            <span>Nova Encomenda</span>
+          </h2>
+          <button type="button" id="btnLimparForm" class="text-xs text-slate-500 hover:text-slate-800 underline">
+            Limpar campos
+          </button>
+        </div>
+
+        <form id="formEncomenda" class="space-y-4">
+          <!-- Apartamento / Bloco -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="apartamento" class="block text-sm font-semibold text-slate-700 mb-1">
+                Apartamento / Unidade *
+              </label>
+              <input type="text" id="apartamento" required placeholder="Ex: Ap 42 / Bloco B"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+
+            <div>
+              <label for="morador" class="block text-sm font-semibold text-slate-700 mb-1">
+                Nome do Morador
+              </label>
+              <input type="text" id="morador" placeholder="Ex: João Silva"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+          </div>
+
+          <!-- Número de WhatsApp da Pessoa -->
+          <div>
+            <label for="whatsapp" class="block text-sm font-semibold text-slate-700 mb-1">
+              WhatsApp da Pessoa (com DDD) *
+            </label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-2.5 text-emerald-600">
+                <i class="fab fa-whatsapp text-lg"></i>
+              </span>
+              <input type="tel" id="whatsapp" required placeholder="Ex: (11) 99999-9999"
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">
+              Se não colocar 55 na frente, o sistema adiciona automaticamente (+55 Brasil).
+            </p>
+          </div>
+
+          <!-- Data e Hora de Recebimento -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="dataRecebimento" class="block text-sm font-semibold text-slate-700 mb-1">
+                Data de Recebimento *
+              </label>
+              <input type="date" id="dataRecebimento" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+
+            <div>
+              <label for="horaRecebimento" class="block text-sm font-semibold text-slate-700 mb-1">
+                Hora de Chegada *
+              </label>
+              <input type="time" id="horaRecebimento" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+          </div>
+
+          <!-- Descrição / Tipo de Volume -->
+          <div>
+            <label for="descricao" class="block text-sm font-semibold text-slate-700 mb-1">
+              Descrição / Origem
+            </label>
+            <input type="text" id="descricao" placeholder="Ex: Caixa Mercado Livre, Pacote Correios, Sacola..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+          </div>
+
+          <!-- Tirar Foto / Selecionar Imagem -->
+          <div>
+            <label for="fotoEncomenda" class="block text-sm font-semibold text-slate-700 mb-1">
+              Foto da Encomenda
+            </label>
+            <label for="fotoEncomenda" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/40 rounded-xl p-4 cursor-pointer transition">
+              <i class="fas fa-camera text-2xl text-blue-600 mb-1"></i>
+              <span class="text-sm font-semibold text-slate-700">Toque para tirar foto ou escolher imagem</span>
+              <span class="text-xs text-slate-500">Abre a câmera no celular</span>
+              <input type="file" id="fotoEncomenda" accept="image/*" capture="environment" class="hidden">
+            </label>
+
+            <!-- Prévia da Foto -->
+            <div id="previewContainer" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+              <img id="previewImagem" src="" alt="Prévia da encomenda" class="w-full h-48 object-cover">
+              <button type="button" id="btnRemoverFoto" title="Remover foto"
+                class="absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow">
+                <i class="fas fa-times text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Opção de abrir WhatsApp automaticamente -->
+          <label class="flex items-center space-x-2.5 text-sm text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 cursor-pointer">
+            <input type="checkbox" id="abrirWhatsAutomatico" checked class="w-4 h-4 accent-emerald-600 rounded">
+            <span class="font-medium">Abrir WhatsApp da pessoa assim que registrar</span>
+          </label>
+
+          <!-- Botão Enviar -->
+          <button type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
+            <i class="fab fa-whatsapp text-xl"></i>
+            <span>Registrar e Notificar no WhatsApp</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Coluna Direita: Lista de Encomendas Registradas (7 colunas) -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
+            <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para avisar no WhatsApp ou marcar retirada</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <input type="text" id="buscaEncomenda" placeholder="Buscar apto ou morador..."
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-52">
+          </div>
+        </div>
+
+        <!-- Container dos Cards -->
+        <div id="listaEncomendas" class="space-y-4">
+          <!-- Renderizado via JavaScript -->
+        </div>
+      </section>
+
     </div>
-  </section>
-
-  <!-- Diferencial / Tarja Remota -->
-  <section class="bg-blue-600 text-white py-4 px-4 shadow-inner">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-2 text-sm sm:text-base font-medium">
-      <div class="flex items-center space-x-2">
-        <i class="fas fa-check-circle text-emerald-300 text-lg"></i>
-        <span>Sem necessidade de reuniões presenciais</span>
-      </div>
-      <div class="flex items-center space-x-2">
-        <i class="fas fa-check-circle text-emerald-300 text-lg"></i>
-        <span>Suporte e alinhamento contínuo via WhatsApp</span>
-      </div>
-      <div class="flex items-center space-x-2">
-        <i class="fas fa-check-circle text-emerald-300 text-lg"></i>
-        <span>Entregas rápidas e dinâmicas</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Serviços -->
-  <section id="servicos" class="py-16 px-4 max-w-6xl mx-auto">
-    <div class="text-center space-y-3 mb-12">
-      <h2 class="text-2xl sm:text-4xl font-bold text-slate-900">Soluções Digitais para o seu Negócio</h2>
-      <p class="text-slate-600 max-w-xl mx-auto">Serviços sob medida para modernizar sua empresa e liberar o seu tempo.</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      
-      <!-- Card 1: Atendimento WhatsApp -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-2xl font-bold">
-            <i class="fab fa-whatsapp"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Atendimento & Suporte via WhatsApp</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Gestão e organização do atendimento de clientes no WhatsApp Business, com mensagens padronizadas, respostas rápidas e suporte direto.
-          </p>
-        </div>
-        <a href="https://wa.me/5511951681752?text=Quero%20saber%20mais%20sobre%20Atendimento%20WhatsApp" target="_blank" class="mt-6 text-emerald-600 font-semibold text-sm hover:underline inline-flex items-center space-x-1">
-          <span>Saber mais</span>
-          <i class="fas fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <!-- Card 2: Automação & IA -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-2xl font-bold">
-            <i class="fas fa-robot"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Automação & Inteligência Artificial</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Implementação de soluções inteligentes para agilizar tarefas repetitivas, atendimento automático inicial e criação de conteúdos com auxílio de IA.
-          </p>
-        </div>
-        <a href="https://wa.me/5511951681752?text=Quero%20saber%20mais%20sobre%20Solu%C3%A7%C3%B5es%20com%20IA" target="_blank" class="mt-6 text-blue-600 font-semibold text-sm hover:underline inline-flex items-center space-x-1">
-          <span>Saber mais</span>
-          <i class="fas fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <!-- Card 3: Montagem de Posts -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl font-bold">
-            <i class="fas fa-palette"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Criação de Posts & Banners</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Montagens atraentes para Instagram, Facebook e WhatsApp. Imagens profissionais para destacar produtos, serviços e promoções da sua empresa.
-          </p>
-        </div>
-        <a href="https://wa.me/5511951681752?text=Quero%20saber%20mais%20sobre%20Cria%C3%A7%C3%A3o%20de%20Posts" target="_blank" class="mt-6 text-purple-600 font-semibold text-sm hover:underline inline-flex items-center space-x-1">
-          <span>Saber mais</span>
-          <i class="fas fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <!-- Card 4: Publicação & Agendamento -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-2xl font-bold">
-            <i class="fas fa-calendar-alt"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Gestão & Agendamento de Publicações</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Organização do calendário editorial do seu perfil, mantendo suas redes sociais ativas, atualizadas e com postagens frequentes sem você se preocupar.
-          </p>
-        </div>
-        <a href="https://wa.me/5511951681752?text=Quero%20saber%20mais%20sobre%20Gest%C3%A3o%20de%20Publica%C3%A7%C3%B5es" target="_blank" class="mt-6 text-amber-600 font-semibold text-sm hover:underline inline-flex items-center space-x-1">
-          <span>Saber mais</span>
-          <i class="fas fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <!-- Card 5: Criação de Sites -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center text-2xl font-bold">
-            <i class="fas fa-laptop-code"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Criação de Sites Profissionais</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Desenvolvimento de sites modernos, rápidos e adaptados para celulares, integrados diretamente ao seu WhatsApp para gerar novos contatos.
-          </p>
-        </div>
-        <a href="https://wa.me/5511951681752?text=Quero%20saber%20mais%20sobre%20Cria%C3%A7%C3%A3o%20de%20Sites" target="_blank" class="mt-6 text-indigo-600 font-semibold text-sm hover:underline inline-flex items-center space-x-1">
-          <span>Saber mais</span>
-          <i class="fas fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-      <!-- Card 6: Suporte Home Office -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition duration-200 flex flex-col justify-between">
-        <div class="space-y-4">
-          <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-xl flex items-center justify-center text-2xl font-bold">
-            <i class="fas fa-headset"></i>
-          </div>
-          <h3 class="text-xl font-bold text-slate-900">Assistência Virtual & Digital</h3>
-          <p class="text-slate-600 text-sm leading-relaxed">
-            Apoio operacional remoto para demandas administrativas digitais, cadastros, organização de contatos e suporte contínuo ao seu negócio.
-          </p>
-        </div>
-        <a href="https://wa.me/5511951681752?text=Quero%20saber%20mais%20sobre%20Assist%C3%AAncia%20Virtual" target="_blank" class="mt-6 text-teal-600 font-semibold text-sm hover:underline inline-flex items-center space-x-1">
-          <span>Saber mais</span>
-          <i class="fas fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Chamada para Ação / Chamada Final -->
-  <section class="bg-slate-900 text-white py-16 px-4">
-    <div class="max-w-4xl mx-auto text-center space-y-6">
-      <h2 class="text-2xl sm:text-4xl font-bold">Pronto para dar o próximo passo?</h2>
-      <p class="text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
-        Atendimento ágil, sem burocracia e focado no seu resultado. Fale comigo pelo WhatsApp e solicite um orçamento sem compromisso.
-      </p>
-      <div class="pt-2">
-        <a href="https://wa.me/5511951681752?text=Ol%C3%A1%2C%20Gabriel!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento." 
-           target="_blank"
-           class="inline-flex items-center space-x-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 px-8 rounded-xl text-lg shadow-lg hover:shadow-emerald-600/20 transition duration-200">
-          <i class="fab fa-whatsapp text-2xl"></i>
-          <span>Conversar pelo WhatsApp</span>
-        </a>
-      </div>
-    </div>
-  </section>
+  </main>
 
   <!-- Rodapé -->
-  <footer class="bg-slate-950 text-slate-400 py-8 px-4 border-t border-slate-800 text-center text-xs sm:text-sm">
-    <div class="max-w-6xl mx-auto space-y-2">
-      <p class="font-semibold text-slate-300">GL Serviços Digitais — Gabriel Leite</p>
-      <p>Atendimento 100% Online e Remoto | WhatsApp: (11) 95168-1752</p>
-      <p class="text-slate-500 pt-2">&copy; 2026 GL Serviços Digitais. Todos os direitos reservados.</p>
+  <footer class="bg-slate-950 text-slate-400 py-6 px-4 border-t border-slate-800 text-center text-xs sm:text-sm mt-12">
+    <div class="max-w-6xl mx-auto space-y-1">
+      <p class="font-semibold text-slate-300">Portaria Digital — Controle de Encomendas</p>
+      <p class="text-slate-500">&copy; 2026 Todos os direitos reservados.</p>
     </div>
   </footer>
 
-  <!-- Botão Flutuante do WhatsApp -->
-  <a href="https://wa.me/5511951681752?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." 
-     target="_blank" 
-     aria-label="Contato via WhatsApp"
-     class="fixed bottom-6 right-6 bg-emerald-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:bg-emerald-600 hover:scale-110 transition duration-300 z-50">
-    <i class="fab fa-whatsapp"></i>
-  </a>
+  <!-- Script de Funcionamento -->
+  <script>
+    const STORAGE_KEY = 'portaria_encomendas_v1';
+    let fotoAtualDataUrl = '';
+
+    const formEncomenda = document.getElementById('formEncomenda');
+    const apartamentoInput = document.getElementById('apartamento');
+    const moradorInput = document.getElementById('morador');
+    const whatsappInput = document.getElementById('whatsapp');
+    const dataRecebimentoInput = document.getElementById('dataRecebimento');
+    const horaRecebimentoInput = document.getElementById('horaRecebimento');
+    const descricaoInput = document.getElementById('descricao');
+    const fotoInput = document.getElementById('fotoEncomenda');
+    const previewContainer = document.getElementById('previewContainer');
+    const previewImagem = document.getElementById('previewImagem');
+    const btnRemoverFoto = document.getElementById('btnRemoverFoto');
+    const btnLimparForm = document.getElementById('btnLimparForm');
+    const abrirWhatsAutomatico = document.getElementById('abrirWhatsAutomatico');
+    const listaEncomendasEl = document.getElementById('listaEncomendas');
+    const buscaEncomendaInput = document.getElementById('buscaEncomenda');
+    const contadorPendentesEl = document.getElementById('contadorPendentes');
+    const relogioAtualEl = document.getElementById('relógioAtual');
+
+    // Preenche data e hora atuais no formulário
+    function definirDataHoraPadrao() {
+      const agora = new Date();
+      const ano = agora.getFullYear();
+      const mes = String(agora.getMonth() + 1).padStart(2, '0');
+      const dia = String(agora.getDate()).padStart(2, '0');
+      const horas = String(agora.getHours()).padStart(2, '0');
+      const minutos = String(agora.getMinutes()).padStart(2, '0');
+
+      dataRecebimentoInput.value = `${ano}-${mes}-${dia}`;
+      horaRecebimentoInput.value = `${horas}:${minutos}`;
+    }
+
+    // Atualiza relógio no topo
+    function atualizarRelogio() {
+      const agora = new Date();
+      relogioAtualEl.textContent = agora.toLocaleString('pt-BR', {
+        dateStyle: 'full',
+        timeStyle: 'short'
+      });
+    }
+
+    // Formata data AAAA-MM-DD para DD/MM/AAAA
+    function formatarDataBR(dataISO) {
+      if (!dataISO) return '';
+      const partes = dataISO.split('-');
+      if (partes.length !== 3) return dataISO;
+      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    // Limpa telefone e garante código do país 55
+    function normalizarTelefoneWhatsApp(telefone) {
+      let digitos = (telefone || '').replace(/\D/g, '');
+      if (!digitos) return '';
+      if (!digitos.startsWith('55') && (digitos.length === 10 || digitos.length === 11)) {
+        digitos = '55' + digitos;
+      }
+      return digitos;
+    }
+
+    // Monta mensagem de WhatsApp para o morador
+    function montarMensagemWhatsApp(item) {
+      const saudacaoNome = item.morador ? `Olá, *${item.morador}*!` : 'Olá!';
+      const dataFormatada = formatarDataBR(item.dataRecebimento);
+      const linhas = [
+        `${saudacaoNome} 📦`,
+        `Chegou uma encomenda para o *${item.apartamento}* na portaria!`,
+        `📅 *Data:* ${dataFormatada} às ${item.horaRecebimento}`,
+        item.descricao ? `📝 *Detalhes:* ${item.descricao}` : null,
+        `Por favor, passe na portaria para retirar.`
+      ].filter(Boolean);
+
+      return encodeURIComponent(linhas.join('\n'));
+    }
+
+    function gerarLinkWhatsApp(item) {
+      const fone = normalizarTelefoneWhatsApp(item.whatsapp);
+      const texto = montarMensagemWhatsApp(item);
+      if (!fone) return `https://wa.me/?text=${texto}`;
+      return `https://wa.me/${fone}?text=${texto}`;
+    }
+
+    // Comprime/lê foto selecionada como DataURL
+    fotoInput.addEventListener('change', (e) => {
+      const arquivo = e.target.files && e.target.files[0];
+      if (!arquivo) return;
+
+      const leitor = new FileReader();
+      leitor.onload = (evento) => {
+        const img = new Image();
+        img.onload = () => {
+          // Redimensiona para manter leve no armazenamento local
+          const maxLargura = 800;
+          const escala = img.width > maxLargura ? maxLargura / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * escala);
+          canvas.height = Math.round(img.height * escala);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          fotoAtualDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          previewImagem.src = fotoAtualDataUrl;
+          previewContainer.classList.remove('hidden');
+        };
+        img.src = evento.target.result;
+      };
+      leitor.readAsDataURL(arquivo);
+    });
+
+    btnRemoverFoto.addEventListener('click', () => {
+      fotoAtualDataUrl = '';
+      fotoInput.value = '';
+      previewImagem.src = '';
+      previewContainer.classList.add('hidden');
+    });
+
+    btnLimparForm.addEventListener('click', () => {
+      formEncomenda.reset();
+      fotoAtualDataUrl = '';
+      previewImagem.src = '';
+      previewContainer.classList.add('hidden');
+      definirDataHoraPadrao();
+    });
+
+    function obterEncomendas() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarEncomendas(lista) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+
+    function renderizarEncomendas() {
+      const todas = obterEncomendas();
+      const termo = (buscaEncomendaInput.value || '').trim().toLowerCase();
+
+      const pendentes = todas.filter(item => item.status !== 'entregue').length;
+      contadorPendentesEl.textContent = `${pendentes} ${pendentes === 1 ? 'pendente' : 'pendentes'}`;
+
+      const filtradas = todas.filter(item => {
+        if (!termo) return true;
+        return (
+          (item.apartamento || '').toLowerCase().includes(termo) ||
+          (item.morador || '').toLowerCase().includes(termo) ||
+          (item.descricao || '').toLowerCase().includes(termo) ||
+          (item.whatsapp || '').toLowerCase().includes(termo)
+        );
+      });
+
+      if (filtradas.length === 0) {
+        listaEncomendasEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <i class="fas fa-box text-3xl text-slate-300"></i>
+            <p class="font-semibold text-slate-700">Nenhuma encomenda encontrada</p>
+            <p class="text-xs text-slate-500">Use o formulário ao lado para registrar uma nova encomenda com foto e WhatsApp.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listaEncomendasEl.innerHTML = filtradas.map(item => {
+        const entregue = item.status === 'entregue';
+        const linkZap = gerarLinkWhatsApp(item);
+        const dataBR = formatarDataBR(item.dataRecebimento);
+
+        return `
+          <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition">
+            <div class="flex flex-col sm:flex-row gap-4">
+              ${item.foto ? `
+                <a href="${item.foto}" target="_blank" class="sm:w-36 h-36 rounded-xl overflow-hidden border border-slate-200 shrink-0 block bg-slate-100">
+                  <img src="${item.foto}" alt="Foto da encomenda ${item.apartamento}" class="w-full h-full object-cover hover:scale-105 transition">
+                </a>
+              ` : `
+                <div class="sm:w-36 h-24 sm:h-36 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 shrink-0">
+                  <i class="fas fa-image text-xl mb-1"></i>
+                  <span class="text-[11px]">Sem foto</span>
+                </div>
+              `}
+
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1 rounded-lg">
+                      ${escapeHTML(item.apartamento)}
+                    </span>
+                    ${entregue
+                      ? `<span class="bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-check mr-1"></i>Retirada</span>`
+                      : `<span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-clock mr-1"></i>Aguardando retirada</span>`
+                    }
+                  </div>
+                  <span class="text-xs font-medium text-slate-500">
+                    <i class="far fa-calendar-alt mr-1"></i>${escapeHTML(dataBR)} • ${escapeHTML(item.horaRecebimento || '')}
+                  </span>
+                </div>
+
+                <div class="text-sm text-slate-700 space-y-1">
+                  ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
+                  <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp)}</div>
+                  ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-2">
+                  <a href="${linkZap}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span>Avisar no WhatsApp</span>
+                  </a>
+
+                  <button type="button" onclick="alternarStatus('${item.id}')"
+                    class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                    <i class="fas ${entregue ? 'fa-undo' : 'fa-check-double'}"></i>
+                    <span>${entregue ? 'Marcar Pendente' : 'Marcar Retirada'}</span>
+                  </button>
+
+                  <button type="button" onclick="excluirEncomenda('${item.id}')" title="Excluir registro"
+                    class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ml-auto">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.alternarStatus = function(id) {
+      const lista = obterEncomendas().map(item => {
+        if (item.id === id) {
+          return { ...item, status: item.status === 'entregue' ? 'pendente' : 'entregue' };
+        }
+        return item;
+      });
+      salvarEncomendas(lista);
+      renderizarEncomendas();
+    };
+
+    window.excluirEncomenda = function(id) {
+      const lista = obterEncomendas().filter(item => item.id !== id);
+      salvarEncomendas(lista);
+      renderizarEncomendas();
+    };
+
+    formEncomenda.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const novaEncomenda = {
+        id: 'enc_' + Date.now(),
+        apartamento: apartamentoInput.value.trim(),
+        morador: moradorInput.value.trim(),
+        whatsapp: whatsappInput.value.trim(),
+        dataRecebimento: dataRecebimentoInput.value,
+        horaRecebimento: horaRecebimentoInput.value,
+        descricao: descricaoInput.value.trim(),
+        foto: fotoAtualDataUrl,
+        status: 'pendente',
+        criadoEm: new Date().toISOString()
+      };
+
+      const listaAtual = obterEncomendas();
+      listaAtual.unshift(novaEncomenda);
+      salvarEncomendas(listaAtual);
+      renderizarEncomendas();
+
+      const linkWhats = gerarLinkWhatsApp(novaEncomenda);
+      const deveAbrir = abrirWhatsAutomatico.checked;
+
+      formEncomenda.reset();
+      fotoAtualDataUrl = '';
+      previewImagem.src = '';
+      previewContainer.classList.add('hidden');
+      definirDataHoraPadrao();
+
+      if (deveAbrir) {
+        window.open(linkWhats, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
+
+    // Inicialização
+    definirDataHoraPadrao();
+    atualizarRelogio();
+    setInterval(atualizarRelogio, 30000);
+    renderizarEncomendas();
+  </script>
 
 </body>
 </html>
