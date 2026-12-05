@@ -27,12 +27,15 @@
         </div>
       </div>
 
-      <div class="flex items-center space-x-2 sm:space-x-3">
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-wrap gap-y-1">
         <span id="contadorPendentes" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
           0 pendentes
         </span>
         <span id="contadorCadastros" class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
-          0 cadastros
+          0 ativos
+        </span>
+        <span id="contadorHistorico" class="bg-slate-700/80 text-slate-200 border border-slate-600 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
+          0 no histórico
         </span>
       </div>
     </div>
@@ -79,8 +82,14 @@
       </div>
     </section>
 
+    <!-- Aviso de status / alerta -->
+    <div id="alertaSistema" class="hidden rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+      <span id="alertaSistemaTexto"></span>
+      <button type="button" onclick="ocultarAlerta()" class="text-xs underline opacity-80 hover:opacity-100">Fechar</button>
+    </div>
+
     <!-- ========================================================== -->
-    <!-- MÓDULO 1: ENCOMENDAS (SEU CÓDIGO ATUALIZADO MANTIDO)       -->
+    <!-- MÓDULO 1: ENCOMENDAS                                       -->
     <!-- ========================================================== -->
     <div id="secaoEncomendas" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -186,17 +195,17 @@
           <!-- 3. WHATSAPP DA PESSOA -->
           <div>
             <label for="whatsapp" class="block text-sm font-semibold text-slate-700 mb-1">
-              WhatsApp da Pessoa (com DDD) *
+              WhatsApp da Pessoa (com DDD)
             </label>
             <div class="relative">
               <span class="absolute left-3.5 top-2.5 text-emerald-600">
                 <i class="fab fa-whatsapp text-lg"></i>
               </span>
-              <input type="tel" id="whatsapp" required placeholder="Ex: (11) 99999-9999"
+              <input type="tel" id="whatsapp" placeholder="Ex: (11) 99999-9999"
                 class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
             </div>
             <p class="text-[11px] text-slate-500 mt-1">
-              Se não colocar 55 na frente, o sistema adiciona automaticamente (+55 Brasil).
+              O WhatsApp exige número com DDD (ex.: 11999999999) para abrir conversa direta no PC ou celular. Se não tiver número, a encomenda ainda pode ser registrada.
             </p>
           </div>
 
@@ -212,14 +221,14 @@
           <!-- Opção de abrir WhatsApp automaticamente -->
           <label class="flex items-center space-x-2.5 text-sm text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 cursor-pointer">
             <input type="checkbox" id="abrirWhatsAutomatico" checked class="w-4 h-4 accent-emerald-600 rounded">
-            <span class="font-medium">Abrir WhatsApp da pessoa assim que registrar</span>
+            <span class="font-medium">Abrir WhatsApp da pessoa assim que registrar (quando houver número)</span>
           </label>
 
           <!-- Botão Enviar -->
           <button type="submit"
             class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
             <i class="fab fa-whatsapp text-xl"></i>
-            <span>Registrar e Notificar no WhatsApp</span>
+            <span>Registrar Encomenda</span>
           </button>
         </form>
       </section>
@@ -264,7 +273,6 @@
         </div>
 
         <form id="formCadastroPessoa" class="space-y-4">
-          <!-- Tipo de Cadastro -->
           <div>
             <label for="tipoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
               Tipo de Cadastro *
@@ -277,7 +285,6 @@
             </select>
           </div>
 
-          <!-- Nome Completo -->
           <div>
             <label for="nomePessoa" class="block text-sm font-semibold text-slate-700 mb-1">
               Nome Completo *
@@ -286,7 +293,6 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
           </div>
 
-          <!-- RG ou CPF -->
           <div>
             <label for="documentoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
               RG ou CPF *
@@ -295,7 +301,6 @@
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
           </div>
 
-          <!-- Apartamento e Bloco -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="aptoCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
@@ -314,7 +319,6 @@
             </div>
           </div>
 
-          <!-- Carro e Placa do Carro -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="carroCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
@@ -333,7 +337,6 @@
             </div>
           </div>
 
-          <!-- Observação / Empresa -->
           <div>
             <label for="obsCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
               Observação / Empresa (opcional)
@@ -352,13 +355,15 @@
 
       <!-- Coluna Direita: Lista de Moradores, Visitantes e Prestadores (7 colunas) -->
       <section class="lg:col-span-7 space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900">Cadastros da Portaria</h2>
-            <p class="text-xs text-slate-500">Pesquise por nome, RG/CPF, apartamento, bloco ou placa do carro</p>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Cadastros e Histórico Permanente</h2>
+              <p class="text-xs text-slate-500">Mesmo após excluir da lista ativa, o cadastro continua salvo e aparece na busca por RG, CPF ou placa</p>
+            </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <select id="filtroTipoCadastro"
               class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="todos">Todos os tipos</option>
@@ -366,8 +371,16 @@
               <option value="Visitante">Visitantes</option>
               <option value="Prestador de Serviço">Prestadores de Serviço</option>
             </select>
-            <input type="text" id="buscaCadastro" placeholder="Buscar nome, RG/CPF, placa..."
-              class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-52">
+
+            <select id="filtroStatusCadastro"
+              class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="todos_historico">Ativos + Histórico</option>
+              <option value="ativo">Apenas ativos</option>
+              <option value="removido">Apenas removidos da lista</option>
+            </select>
+
+            <input type="text" id="buscaCadastro" placeholder="RG, CPF, placa ou nome..."
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
           </div>
         </div>
 
@@ -393,13 +406,16 @@
   <script>
     const STORAGE_KEY = 'portaria_encomendas_v1';
     const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
+    const HISTORICO_CADASTROS_KEY = 'portaria_cadastros_historico_v1';
 
     let fotoAtualDataUrl = '';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
     let streamCamera = null;
 
-    // Abas
+    const alertaSistema = document.getElementById('alertaSistema');
+    const alertaSistemaTexto = document.getElementById('alertaSistemaTexto');
+
     const abaEncomendas = document.getElementById('abaEncomendas');
     const abaCadastros = document.getElementById('abaCadastros');
     const secaoEncomendas = document.getElementById('secaoEncomendas');
@@ -407,7 +423,6 @@
     const tituloPrincipal = document.getElementById('tituloPrincipal');
     const subtituloPrincipal = document.getElementById('subtituloPrincipal');
 
-    // Encomendas
     const formEncomenda = document.getElementById('formEncomenda');
     const apartamentoInput = document.getElementById('apartamento');
     const moradorInput = document.getElementById('morador');
@@ -433,9 +448,9 @@
     const buscaEncomendaInput = document.getElementById('buscaEncomenda');
     const contadorPendentesEl = document.getElementById('contadorPendentes');
     const contadorCadastrosEl = document.getElementById('contadorCadastros');
+    const contadorHistoricoEl = document.getElementById('contadorHistorico');
     const relogioAtualEl = document.getElementById('relogioAtual');
 
-    // Cadastros (Moradores, Visitantes, Prestadores)
     const formCadastroPessoa = document.getElementById('formCadastroPessoa');
     const tipoPessoaInput = document.getElementById('tipoPessoa');
     const nomePessoaInput = document.getElementById('nomePessoa');
@@ -447,8 +462,23 @@
     const obsCadastroInput = document.getElementById('obsCadastro');
     const btnLimparCadastro = document.getElementById('btnLimparCadastro');
     const filtroTipoCadastroInput = document.getElementById('filtroTipoCadastro');
+    const filtroStatusCadastroInput = document.getElementById('filtroStatusCadastro');
     const buscaCadastroInput = document.getElementById('buscaCadastro');
     const listaCadastrosEl = document.getElementById('listaCadastros');
+
+    function mostrarAlerta(mensagem, tipo) {
+      alertaSistemaTexto.textContent = mensagem;
+      if (tipo === 'aviso') {
+        alertaSistema.className = 'rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm font-medium flex items-center justify-between gap-3';
+      } else {
+        alertaSistema.className = 'rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-4 py-3 text-sm font-medium flex items-center justify-between gap-3';
+      }
+      alertaSistema.classList.remove('hidden');
+    }
+
+    window.ocultarAlerta = function() {
+      alertaSistema.classList.add('hidden');
+    };
 
     window.trocarAba = function(aba) {
       if (aba === 'cadastros') {
@@ -460,7 +490,7 @@
         abaEncomendas.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
 
         tituloPrincipal.textContent = 'Cadastro de Moradores, Visitantes e Prestadores';
-        subtituloPrincipal.innerHTML = 'Registre <strong>Nome</strong>, <strong>RG ou CPF</strong>, <strong>Apartamento</strong>, <strong>Bloco</strong>, <strong>Carro</strong> e <strong>Placa</strong> com consulta rápida.';
+        subtituloPrincipal.innerHTML = 'Registre <strong>Nome</strong>, <strong>RG ou CPF</strong>, <strong>Apartamento</strong>, <strong>Bloco</strong>, <strong>Carro</strong> e <strong>Placa</strong> com histórico salvo mesmo após excluir da lista ativa.';
       } else {
         secaoCadastros.classList.add('hidden');
         secaoEncomendas.classList.remove('hidden');
@@ -510,13 +540,16 @@
     function normalizarTelefoneWhatsApp(telefone) {
       let digitos = (telefone || '').replace(/\D/g, '');
       if (!digitos) return '';
-      if (!digitos.startsWith('55') && (digitos.length === 10 || digitos.length === 11)) {
-        digitos = '55' + digitos;
+      if (digitos.startsWith('55') && (digitos.length === 12 || digitos.length === 13)) {
+        return digitos;
       }
-      return digitos;
+      if (digitos.length === 10 || digitos.length === 11) {
+        return '55' + digitos;
+      }
+      return '';
     }
 
-    function montarMensagemWhatsApp(item) {
+    function montarTextoMensagem(item) {
       const saudacaoNome = item.morador ? `Olá, *${item.morador}*!` : 'Olá!';
       const dataFormatada = formatarDataBR(item.dataRecebimento);
       const linhas = [
@@ -527,15 +560,27 @@
         `Por favor, passe na portaria para retirar.`
       ].filter(Boolean);
 
-      return encodeURIComponent(linhas.join('\n'));
+      return linhas.join('\n');
     }
 
     function gerarLinkWhatsApp(item) {
       const fone = normalizarTelefoneWhatsApp(item.whatsapp);
-      const texto = montarMensagemWhatsApp(item);
-      if (!fone) return `https://wa.me/?text=${texto}`;
+      if (!fone) return '';
+      const texto = encodeURIComponent(montarTextoMensagem(item));
       return `https://wa.me/${fone}?text=${texto}`;
     }
+
+    window.copiarMensagemEncomenda = async function(id) {
+      const item = obterEncomendas().find(enc => enc.id === id);
+      if (!item) return;
+      const texto = montarTextoMensagem(item);
+      try {
+        await navigator.clipboard.writeText(texto);
+        mostrarAlerta('Mensagem copiada! Agora você pode colar direto na conversa do WhatsApp.', 'sucesso');
+      } catch {
+        mostrarAlerta('Não foi possível copiar automaticamente neste navegador.', 'aviso');
+      }
+    };
 
     function pararCamera() {
       if (streamCamera) {
@@ -751,16 +796,29 @@
 
                 <div class="text-sm text-slate-700 space-y-1">
                   ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
-                  <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp)}</div>
+                  <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp || 'Não informado')}</div>
                   ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
                 </div>
 
                 <div class="pt-2 flex flex-wrap items-center gap-2">
-                  <a href="${linkZap}" target="_blank" rel="noopener noreferrer"
-                    class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-                    <i class="fab fa-whatsapp text-base"></i>
-                    <span>Avisar no WhatsApp</span>
-                  </a>
+                  ${linkZap ? `
+                    <a href="${linkZap}" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                      <i class="fab fa-whatsapp text-base"></i>
+                      <span>Avisar no WhatsApp</span>
+                    </a>
+                  ` : `
+                    <span class="inline-flex items-center space-x-1.5 bg-slate-200 text-slate-500 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl cursor-not-allowed" title="Informe um número com DDD para abrir o WhatsApp">
+                      <i class="fab fa-whatsapp text-base"></i>
+                      <span>Sem número válido</span>
+                    </span>
+                  `}
+
+                  <button type="button" onclick="copiarMensagemEncomenda('${item.id}')"
+                    class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
+                    <i class="far fa-copy"></i>
+                    <span>Copiar texto</span>
+                  </button>
 
                   <button type="button" onclick="alternarStatus('${item.id}')"
                     class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
@@ -837,17 +895,22 @@
       formEncomenda.reset();
       limparFotoEstado();
 
-      if (deveAbrir) {
+      if (deveAbrir && linkWhats) {
+        mostrarAlerta('Encomenda registrada! Abrindo WhatsApp para o número informado...', 'sucesso');
         window.open(linkWhats, '_blank', 'noopener,noreferrer');
+      } else if (deveAbrir && !linkWhats) {
+        mostrarAlerta('Encomenda registrada, mas o WhatsApp não abriu porque falta um número válido com DDD. Use "Copiar texto" no card se precisar.', 'aviso');
+      } else {
+        mostrarAlerta('Encomenda registrada com sucesso!', 'sucesso');
       }
     });
 
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
 
     // ==========================================================
-    // FUNÇÕES DE CADASTRO: MORADORES, VISITANTES E PRESTADORES
+    // FUNÇÕES DE CADASTRO + HISTÓRICO PERMANENTE NO NAVEGADOR
     // ==========================================================
-    function obterCadastros() {
+    function obterCadastrosAtivos() {
       try {
         return JSON.parse(localStorage.getItem(CADASTROS_KEY)) || [];
       } catch {
@@ -855,8 +918,48 @@
       }
     }
 
-    function salvarCadastros(lista) {
+    function salvarCadastrosAtivos(lista) {
       localStorage.setItem(CADASTROS_KEY, JSON.stringify(lista));
+    }
+
+    function obterHistoricoCadastros() {
+      try {
+        return JSON.parse(localStorage.getItem(HISTORICO_CADASTROS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarHistoricoCadastros(lista) {
+      localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(lista));
+    }
+
+    function sincronizarBaseCompleta() {
+      const ativos = obterCadastrosAtivos();
+      const historico = obterHistoricoCadastros();
+      const idsAtivos = new Set(ativos.map(item => item.id));
+
+      const mapaCombinado = new Map();
+
+      // Primeiro carrega histórico mantendo status salvo
+      historico.forEach(item => {
+        mapaCombinado.set(item.id, {
+          ...item,
+          removidoDaLista: item.removidoDaLista === true && !idsAtivos.has(item.id) ? true : !idsAtivos.has(item.id)
+        });
+      });
+
+      // Garante que todos os ativos estejam presentes e marcados como não removidos
+      ativos.forEach(item => {
+        mapaCombinado.set(item.id, {
+          ...item,
+          removidoDaLista: false
+        });
+      });
+
+      const listaCompleta = Array.from(mapaCombinado.values());
+      salvarHistoricoCadastros(listaCompleta);
+      return listaCompleta;
     }
 
     function badgeTipoPessoa(tipo) {
@@ -870,26 +973,45 @@
     }
 
     function renderizarCadastros() {
-      const todos = obterCadastros();
-      contadorCadastrosEl.textContent = `${todos.length} ${todos.length === 1 ? 'cadastro' : 'cadastros'}`;
+      const baseCompleta = sincronizarBaseCompleta();
+      const ativos = obterCadastrosAtivos();
+
+      contadorCadastrosEl.textContent = `${ativos.length} ${ativos.length === 1 ? 'ativo' : 'ativos'}`;
+      contadorHistoricoEl.textContent = `${baseCompleta.length} no histórico`;
 
       const tipoFiltro = filtroTipoCadastroInput.value;
+      const statusFiltro = filtroStatusCadastroInput.value;
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
+      const termoLimpo = termo.replace(/[^a-z0-9]/g, '');
 
-      const filtrados = todos.filter(item => {
+      const filtrados = baseCompleta.filter(item => {
         const bateTipo = tipoFiltro === 'todos' || item.tipo === tipoFiltro;
         if (!bateTipo) return false;
+
+        const estaRemovido = item.removidoDaLista === true;
+        if (statusFiltro === 'ativo' && estaRemovido) return false;
+        if (statusFiltro === 'removido' && !estaRemovido) return false;
+
         if (!termo) return true;
 
-        return (
-          (item.nome || '').toLowerCase().includes(termo) ||
-          (item.documento || '').toLowerCase().includes(termo) ||
-          (item.apartamento || '').toLowerCase().includes(termo) ||
-          (item.bloco || '').toLowerCase().includes(termo) ||
-          (item.carro || '').toLowerCase().includes(termo) ||
-          (item.placa || '').toLowerCase().includes(termo) ||
-          (item.tipo || '').toLowerCase().includes(termo)
-        );
+        const camposTexto = [
+          item.nome,
+          item.documento,
+          item.apartamento,
+          item.bloco,
+          item.carro,
+          item.placa,
+          item.tipo,
+          item.observacao
+        ].join(' ').toLowerCase();
+
+        const camposLimpos = [
+          item.documento,
+          item.placa,
+          item.apartamento
+        ].join(' ').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+        return camposTexto.includes(termo) || (termoLimpo && camposLimpos.includes(termoLimpo));
       });
 
       if (filtrados.length === 0) {
@@ -897,7 +1019,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
             <i class="fas fa-id-card text-3xl text-slate-300"></i>
             <p class="font-semibold text-slate-700">Nenhum cadastro encontrado</p>
-            <p class="text-xs text-slate-500">Preencha o formulário ao lado para cadastrar morador, visitante ou prestador de serviço.</p>
+            <p class="text-xs text-slate-500">Pesquise por RG, CPF, placa do veículo, nome ou apartamento — mesmo os removidos da lista ativa continuam no histórico do navegador.</p>
           </div>
         `;
         return;
@@ -908,20 +1030,37 @@
           ? `Apto ${escapeHTML(item.apartamento)} • ${escapeHTML(item.bloco)}`
           : `Apto ${escapeHTML(item.apartamento)}`;
 
+        const estaRemovido = item.removidoDaLista === true;
+
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 transition space-y-3">
+          <div class="bg-white rounded-2xl border ${estaRemovido ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
                 ${badgeTipoPessoa(item.tipo)}
                 <span class="bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">
                   ${unidadeTexto}
                 </span>
+                ${estaRemovido
+                  ? `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-archive mr-1"></i>Removido da lista (salvo no histórico)</span>`
+                  : `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-circle-check mr-1"></i>Na lista ativa</span>`
+                }
               </div>
-              <button type="button" onclick="excluirCadastro('${item.id}')" title="Excluir cadastro"
-                class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">
-                <i class="fas fa-trash-alt mr-1"></i>
-                <span>Excluir</span>
-              </button>
+
+              <div class="flex items-center gap-2">
+                ${estaRemovido ? `
+                  <button type="button" onclick="restaurarCadastro('${item.id}')"
+                    class="inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition">
+                    <i class="fas fa-rotate-left mr-1"></i>
+                    <span>Restaurar</span>
+                  </button>
+                ` : `
+                  <button type="button" onclick="excluirCadastro('${item.id}')" title="Remover da lista ativa (mantém no histórico permanente)"
+                    class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">
+                    <i class="fas fa-trash-alt mr-1"></i>
+                    <span>Excluir</span>
+                  </button>
+                `}
+              </div>
             </div>
 
             <div class="text-sm text-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -943,10 +1082,46 @@
       }).join('');
     }
 
+    // Excluir remove apenas da lista ativa; o cadastro continua salvo no histórico permanente
     window.excluirCadastro = function(id) {
-      const lista = obterCadastros().filter(item => item.id !== id);
-      salvarCadastros(lista);
+      const ativosAtualizados = obterCadastrosAtivos().filter(item => item.id !== id);
+      salvarCadastrosAtivos(ativosAtualizados);
+
+      const historicoAtualizado = obterHistoricoCadastros().map(item => {
+        if (item.id === id) {
+          return {
+            ...item,
+            removidoDaLista: true,
+            removidoEm: new Date().toISOString()
+          };
+        }
+        return item;
+      });
+      salvarHistoricoCadastros(historicoAtualizado);
       renderizarCadastros();
+      mostrarAlerta('Cadastro removido da lista ativa, mas continua salvo no histórico permanente do navegador.', 'sucesso');
+    };
+
+    window.restaurarCadastro = function(id) {
+      const historico = obterHistoricoCadastros();
+      const alvo = historico.find(item => item.id === id);
+      if (!alvo) return;
+
+      const restaurado = {
+        ...alvo,
+        removidoDaLista: false
+      };
+
+      const ativos = obterCadastrosAtivos();
+      if (!ativos.some(item => item.id === id)) {
+        ativos.unshift(restaurado);
+        salvarCadastrosAtivos(ativos);
+      }
+
+      const novoHistorico = historico.map(item => item.id === id ? restaurado : item);
+      salvarHistoricoCadastros(novoHistorico);
+      renderizarCadastros();
+      mostrarAlerta('Cadastro restaurado para a lista ativa!', 'sucesso');
     };
 
     btnLimparCadastro.addEventListener('click', () => {
@@ -966,18 +1141,25 @@
         carro: carroCadastroInput.value.trim(),
         placa: placaCadastroInput.value.trim().toUpperCase(),
         observacao: obsCadastroInput.value.trim(),
+        removidoDaLista: false,
         criadoEm: new Date().toISOString()
       };
 
-      const listaAtual = obterCadastros();
-      listaAtual.unshift(novoCadastro);
-      salvarCadastros(listaAtual);
-      renderizarCadastros();
+      const listaAtivos = obterCadastrosAtivos();
+      listaAtivos.unshift(novoCadastro);
+      salvarCadastrosAtivos(listaAtivos);
 
+      const listaHistorico = obterHistoricoCadastros();
+      listaHistorico.unshift(novoCadastro);
+      salvarHistoricoCadastros(listaHistorico);
+
+      renderizarCadastros();
       formCadastroPessoa.reset();
+      mostrarAlerta('Cadastro salvo na lista ativa e no histórico permanente do navegador!', 'sucesso');
     });
 
     filtroTipoCadastroInput.addEventListener('change', renderizarCadastros);
+    filtroStatusCadastroInput.addEventListener('change', renderizarCadastros);
     buscaCadastroInput.addEventListener('input', renderizarCadastros);
 
     // Inicialização
