@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portaria Digital — Registro de Encomendas</title>
+  <title>Portaria Digital — Encomendas e Cadastros</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome Icons -->
@@ -16,14 +16,14 @@
 
   <!-- Header / Navbar -->
   <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center space-x-3">
         <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-lg tracking-wider shrink-0">
-          <i class="fas fa-box-open"></i>
+          <i class="fas fa-building-shield"></i>
         </div>
         <div>
-          <span class="text-lg sm:text-xl font-bold block leading-tight">Portaria de Encomendas</span>
-          <span class="text-xs text-emerald-400 font-medium">Câmera ou Arquivo • Data Automática • WhatsApp</span>
+          <span class="text-lg sm:text-xl font-bold block leading-tight">Portaria Digital</span>
+          <span class="text-xs text-emerald-400 font-medium">Encomendas • Moradores • Visitantes • Prestadores</span>
         </div>
       </div>
 
@@ -31,6 +31,25 @@
         <span id="contadorPendentes" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
           0 pendentes
         </span>
+        <span id="contadorCadastros" class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
+          0 cadastros
+        </span>
+      </div>
+    </div>
+
+    <!-- Navegação entre Módulos -->
+    <div class="bg-slate-950/80 border-t border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 flex gap-2 py-2">
+        <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
+          <i class="fas fa-box-open"></i>
+          <span>Encomendas</span>
+        </button>
+        <button type="button" id="abaCadastros" onclick="trocarAba('cadastros')"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+          <i class="fas fa-id-card"></i>
+          <span>Moradores, Visitantes e Prestadores</span>
+        </button>
       </div>
     </div>
   </header>
@@ -43,13 +62,13 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-2">
           <span class="inline-flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/30">
-            <i class="fas fa-camera"></i>
-            <span>1º Passo: Tire a Foto ou Escolha o Arquivo</span>
+            <i class="fas fa-shield-halved"></i>
+            <span>Controle Completo da Portaria</span>
           </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <h1 id="tituloPrincipal" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Registrar & Avisar Encomendas no WhatsApp
           </h1>
-          <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
+          <p id="subtituloPrincipal" class="text-slate-300 text-sm sm:text-base max-w-2xl">
             Escolha entre <strong>Tirar foto</strong> na câmera ou <strong>Escolher arquivo</strong>. A data e a hora de recebimento são registradas automaticamente.
           </p>
         </div>
@@ -60,8 +79,10 @@
       </div>
     </section>
 
-    <!-- Grid: Formulário de Registro + Lista de Encomendas -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- ========================================================== -->
+    <!-- MÓDULO 1: ENCOMENDAS (SEU CÓDIGO ATUALIZADO MANTIDO)       -->
+    <!-- ========================================================== -->
+    <div id="secaoEncomendas" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
       <!-- Coluna Esquerda: Formulário de Cadastro (5 colunas) -->
       <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
@@ -224,12 +245,146 @@
       </section>
 
     </div>
+
+    <!-- ========================================================== -->
+    <!-- MÓDULO 2: MORADORES, VISITANTES E PRESTADORES DE SERVIÇO   -->
+    <!-- ========================================================== -->
+    <div id="secaoCadastros" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Coluna Esquerda: Formulário de Cadastro de Pessoa / Veículo (5 colunas) -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i class="fas fa-user-plus text-blue-600"></i>
+            <span>Novo Cadastro</span>
+          </h2>
+          <button type="button" id="btnLimparCadastro" class="text-xs text-slate-500 hover:text-slate-800 underline">
+            Limpar campos
+          </button>
+        </div>
+
+        <form id="formCadastroPessoa" class="space-y-4">
+          <!-- Tipo de Cadastro -->
+          <div>
+            <label for="tipoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+              Tipo de Cadastro *
+            </label>
+            <select id="tipoPessoa" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+              <option value="Morador">Morador</option>
+              <option value="Visitante">Visitante</option>
+              <option value="Prestador de Serviço">Prestador de Serviço</option>
+            </select>
+          </div>
+
+          <!-- Nome Completo -->
+          <div>
+            <label for="nomePessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+              Nome Completo *
+            </label>
+            <input type="text" id="nomePessoa" required placeholder="Ex: Carlos Eduardo Almeida"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+          </div>
+
+          <!-- RG ou CPF -->
+          <div>
+            <label for="documentoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+              RG ou CPF *
+            </label>
+            <input type="text" id="documentoPessoa" required placeholder="Ex: 12.345.678-9 ou 123.456.789-00"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+          </div>
+
+          <!-- Apartamento e Bloco -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="aptoCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                Apartamento *
+              </label>
+              <input type="text" id="aptoCadastro" required placeholder="Ex: 113 ou Ap 42"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+
+            <div>
+              <label for="blocoCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                Bloco / Torre
+              </label>
+              <input type="text" id="blocoCadastro" placeholder="Ex: Bloco B ou Torre 1"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+          </div>
+
+          <!-- Carro e Placa do Carro -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="carroCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                Carro (Modelo / Cor)
+              </label>
+              <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+
+            <div>
+              <label for="placaCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                Placa do Carro
+              </label>
+              <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+            </div>
+          </div>
+
+          <!-- Observação / Empresa -->
+          <div>
+            <label for="obsCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+              Observação / Empresa (opcional)
+            </label>
+            <input type="text" id="obsCadastro" placeholder="Ex: Manutenção, entrega, familiar..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+          </div>
+
+          <button type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-blue-600/20 transition duration-200 flex items-center justify-center space-x-2">
+            <i class="fas fa-save text-lg"></i>
+            <span>Salvar Cadastro</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Coluna Direita: Lista de Moradores, Visitantes e Prestadores (7 colunas) -->
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Cadastros da Portaria</h2>
+            <p class="text-xs text-slate-500">Pesquise por nome, RG/CPF, apartamento, bloco ou placa do carro</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <select id="filtroTipoCadastro"
+              class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="todos">Todos os tipos</option>
+              <option value="Morador">Moradores</option>
+              <option value="Visitante">Visitantes</option>
+              <option value="Prestador de Serviço">Prestadores de Serviço</option>
+            </select>
+            <input type="text" id="buscaCadastro" placeholder="Buscar nome, RG/CPF, placa..."
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-52">
+          </div>
+        </div>
+
+        <!-- Container dos Cards de Cadastros -->
+        <div id="listaCadastros" class="space-y-4">
+          <!-- Renderizado via JavaScript -->
+        </div>
+      </section>
+
+    </div>
+
   </main>
 
   <!-- Rodapé -->
   <footer class="bg-slate-950 text-slate-400 py-6 px-4 border-t border-slate-800 text-center text-xs sm:text-sm mt-12">
     <div class="max-w-6xl mx-auto space-y-1">
-      <p class="font-semibold text-slate-300">Portaria Digital — Controle de Encomendas</p>
+      <p class="font-semibold text-slate-300">Portaria Digital — Encomendas e Cadastros</p>
       <p class="text-slate-500">&copy; 2026 Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -237,11 +392,22 @@
   <!-- Script de Funcionamento -->
   <script>
     const STORAGE_KEY = 'portaria_encomendas_v1';
+    const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
+
     let fotoAtualDataUrl = '';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
     let streamCamera = null;
 
+    // Abas
+    const abaEncomendas = document.getElementById('abaEncomendas');
+    const abaCadastros = document.getElementById('abaCadastros');
+    const secaoEncomendas = document.getElementById('secaoEncomendas');
+    const secaoCadastros = document.getElementById('secaoCadastros');
+    const tituloPrincipal = document.getElementById('tituloPrincipal');
+    const subtituloPrincipal = document.getElementById('subtituloPrincipal');
+
+    // Encomendas
     const formEncomenda = document.getElementById('formEncomenda');
     const apartamentoInput = document.getElementById('apartamento');
     const moradorInput = document.getElementById('morador');
@@ -266,7 +432,46 @@
     const listaEncomendasEl = document.getElementById('listaEncomendas');
     const buscaEncomendaInput = document.getElementById('buscaEncomenda');
     const contadorPendentesEl = document.getElementById('contadorPendentes');
+    const contadorCadastrosEl = document.getElementById('contadorCadastros');
     const relogioAtualEl = document.getElementById('relogioAtual');
+
+    // Cadastros (Moradores, Visitantes, Prestadores)
+    const formCadastroPessoa = document.getElementById('formCadastroPessoa');
+    const tipoPessoaInput = document.getElementById('tipoPessoa');
+    const nomePessoaInput = document.getElementById('nomePessoa');
+    const documentoPessoaInput = document.getElementById('documentoPessoa');
+    const aptoCadastroInput = document.getElementById('aptoCadastro');
+    const blocoCadastroInput = document.getElementById('blocoCadastro');
+    const carroCadastroInput = document.getElementById('carroCadastro');
+    const placaCadastroInput = document.getElementById('placaCadastro');
+    const obsCadastroInput = document.getElementById('obsCadastro');
+    const btnLimparCadastro = document.getElementById('btnLimparCadastro');
+    const filtroTipoCadastroInput = document.getElementById('filtroTipoCadastro');
+    const buscaCadastroInput = document.getElementById('buscaCadastro');
+    const listaCadastrosEl = document.getElementById('listaCadastros');
+
+    window.trocarAba = function(aba) {
+      if (aba === 'cadastros') {
+        pararCamera();
+        secaoEncomendas.classList.add('hidden');
+        secaoCadastros.classList.remove('hidden');
+
+        abaCadastros.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition';
+        abaEncomendas.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+
+        tituloPrincipal.textContent = 'Cadastro de Moradores, Visitantes e Prestadores';
+        subtituloPrincipal.innerHTML = 'Registre <strong>Nome</strong>, <strong>RG ou CPF</strong>, <strong>Apartamento</strong>, <strong>Bloco</strong>, <strong>Carro</strong> e <strong>Placa</strong> com consulta rápida.';
+      } else {
+        secaoCadastros.classList.add('hidden');
+        secaoEncomendas.classList.remove('hidden');
+
+        abaEncomendas.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition';
+        abaCadastros.className = 'flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+
+        tituloPrincipal.textContent = 'Registrar & Avisar Encomendas no WhatsApp';
+        subtituloPrincipal.innerHTML = 'Escolha entre <strong>Tirar foto</strong> na câmera ou <strong>Escolher arquivo</strong>. A data e a hora de recebimento são registradas automaticamente.';
+      }
+    };
 
     function capturarDataHoraAgora() {
       const agora = new Date();
@@ -350,7 +555,6 @@
       statusFotoTexto.className = 'text-xs font-semibold text-emerald-600 px-1';
     }
 
-    // Botão "Tirar foto" -> abre a câmera ao vivo na página
     btnAbrirCamera.addEventListener('click', async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         statusFotoTexto.textContent = 'Câmera ao vivo não suportada aqui. Use "Escolher arquivo".';
@@ -407,7 +611,6 @@
       }
     });
 
-    // Botão "Escolher arquivo" -> abre arquivos/galeria
     btnEscolherArquivo.addEventListener('click', () => {
       pararCamera();
       fotoArquivoInput.value = '';
@@ -641,11 +844,148 @@
 
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
 
+    // ==========================================================
+    // FUNÇÕES DE CADASTRO: MORADORES, VISITANTES E PRESTADORES
+    // ==========================================================
+    function obterCadastros() {
+      try {
+        return JSON.parse(localStorage.getItem(CADASTROS_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarCadastros(lista) {
+      localStorage.setItem(CADASTROS_KEY, JSON.stringify(lista));
+    }
+
+    function badgeTipoPessoa(tipo) {
+      if (tipo === 'Morador') {
+        return `<span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-house-user mr-1"></i>Morador</span>`;
+      }
+      if (tipo === 'Visitante') {
+        return `<span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-user-check mr-1"></i>Visitante</span>`;
+      }
+      return `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-tools mr-1"></i>Prestador de Serviço</span>`;
+    }
+
+    function renderizarCadastros() {
+      const todos = obterCadastros();
+      contadorCadastrosEl.textContent = `${todos.length} ${todos.length === 1 ? 'cadastro' : 'cadastros'}`;
+
+      const tipoFiltro = filtroTipoCadastroInput.value;
+      const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
+
+      const filtrados = todos.filter(item => {
+        const bateTipo = tipoFiltro === 'todos' || item.tipo === tipoFiltro;
+        if (!bateTipo) return false;
+        if (!termo) return true;
+
+        return (
+          (item.nome || '').toLowerCase().includes(termo) ||
+          (item.documento || '').toLowerCase().includes(termo) ||
+          (item.apartamento || '').toLowerCase().includes(termo) ||
+          (item.bloco || '').toLowerCase().includes(termo) ||
+          (item.carro || '').toLowerCase().includes(termo) ||
+          (item.placa || '').toLowerCase().includes(termo) ||
+          (item.tipo || '').toLowerCase().includes(termo)
+        );
+      });
+
+      if (filtrados.length === 0) {
+        listaCadastrosEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <i class="fas fa-id-card text-3xl text-slate-300"></i>
+            <p class="font-semibold text-slate-700">Nenhum cadastro encontrado</p>
+            <p class="text-xs text-slate-500">Preencha o formulário ao lado para cadastrar morador, visitante ou prestador de serviço.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listaCadastrosEl.innerHTML = filtrados.map(item => {
+        const unidadeTexto = item.bloco
+          ? `Apto ${escapeHTML(item.apartamento)} • ${escapeHTML(item.bloco)}`
+          : `Apto ${escapeHTML(item.apartamento)}`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 transition space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                ${badgeTipoPessoa(item.tipo)}
+                <span class="bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">
+                  ${unidadeTexto}
+                </span>
+              </div>
+              <button type="button" onclick="excluirCadastro('${item.id}')" title="Excluir cadastro"
+                class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">
+                <i class="fas fa-trash-alt mr-1"></i>
+                <span>Excluir</span>
+              </button>
+            </div>
+
+            <div class="text-sm text-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(item.nome)}</div>
+              <div><strong class="text-slate-900">RG / CPF:</strong> ${escapeHTML(item.documento)}</div>
+              <div><strong class="text-slate-900">Apartamento:</strong> ${escapeHTML(item.apartamento)}</div>
+              <div><strong class="text-slate-900">Bloco:</strong> ${escapeHTML(item.bloco || 'Não informado')}</div>
+              <div><strong class="text-slate-900">Carro:</strong> ${escapeHTML(item.carro || 'Não informado')}</div>
+              <div><strong class="text-slate-900">Placa:</strong> <span class="font-mono font-bold uppercase">${escapeHTML(item.placa || 'Sem placa')}</span></div>
+            </div>
+
+            ${item.observacao ? `
+              <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+                <strong>Obs.:</strong> ${escapeHTML(item.observacao)}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.excluirCadastro = function(id) {
+      const lista = obterCadastros().filter(item => item.id !== id);
+      salvarCadastros(lista);
+      renderizarCadastros();
+    };
+
+    btnLimparCadastro.addEventListener('click', () => {
+      formCadastroPessoa.reset();
+    });
+
+    formCadastroPessoa.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const novoCadastro = {
+        id: 'cad_' + Date.now(),
+        tipo: tipoPessoaInput.value,
+        nome: nomePessoaInput.value.trim(),
+        documento: documentoPessoaInput.value.trim(),
+        apartamento: aptoCadastroInput.value.trim(),
+        bloco: blocoCadastroInput.value.trim(),
+        carro: carroCadastroInput.value.trim(),
+        placa: placaCadastroInput.value.trim().toUpperCase(),
+        observacao: obsCadastroInput.value.trim(),
+        criadoEm: new Date().toISOString()
+      };
+
+      const listaAtual = obterCadastros();
+      listaAtual.unshift(novoCadastro);
+      salvarCadastros(listaAtual);
+      renderizarCadastros();
+
+      formCadastroPessoa.reset();
+    });
+
+    filtroTipoCadastroInput.addEventListener('change', renderizarCadastros);
+    buscaCadastroInput.addEventListener('input', renderizarCadastros);
+
     // Inicialização
     resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
     renderizarEncomendas();
+    renderizarCadastros();
   </script>
 
 </body>
