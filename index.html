@@ -23,7 +23,7 @@
         </div>
         <div>
           <span class="text-lg sm:text-xl font-bold block leading-tight">Portaria de Encomendas</span>
-          <span class="text-xs text-emerald-400 font-medium">Registro com Foto, Data e WhatsApp</span>
+          <span class="text-xs text-emerald-400 font-medium">Foto no Topo • Data Automática • WhatsApp</span>
         </div>
       </div>
 
@@ -43,19 +43,19 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div class="space-y-2">
           <span class="inline-flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/30">
-            <i class="fas fa-shield-halved"></i>
-            <span>Controle de Entregas do Condomínio</span>
+            <i class="fas fa-camera"></i>
+            <span>1º Passo: Tire a Foto da Encomenda</span>
           </span>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Registrar & Avisar Encomendas no WhatsApp
           </h1>
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
-            Tire a foto do volume, informe o apartamento, a data de recebimento e o número do morador. Ao registrar, o WhatsApp já abre com a mensagem pronta para envio.
+            Tire a foto primeiro — a data e a hora de recebimento são registradas automaticamente. Depois informe o apartamento e o WhatsApp do morador.
           </p>
         </div>
         <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-xs sm:text-sm space-y-1 shrink-0">
-          <div class="text-slate-400">Data e hora atuais:</div>
-          <div id="relógioAtual" class="font-bold text-emerald-400 text-sm sm:text-base">Carregando...</div>
+          <div class="text-slate-400">Horário do sistema:</div>
+          <div id="relogioAtual" class="font-bold text-emerald-400 text-sm sm:text-base">Carregando...</div>
         </div>
       </div>
     </section>
@@ -71,13 +71,49 @@
             <span>Nova Encomenda</span>
           </h2>
           <button type="button" id="btnLimparForm" class="text-xs text-slate-500 hover:text-slate-800 underline">
-            Limpar campos
+            Limpar tudo
           </button>
         </div>
 
         <form id="formEncomenda" class="space-y-4">
-          <!-- Apartamento / Bloco -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+          <!-- 1. TIRAR FOTO DA ENCOMENDA (TOPO DO FORMULÁRIO) -->
+          <div class="space-y-2">
+            <label for="fotoEncomenda" class="block text-sm font-bold text-slate-800">
+              1. Foto da Encomenda
+            </label>
+            <label for="fotoEncomenda" class="flex flex-col items-center justify-center border-2 border-dashed border-blue-300 hover:border-blue-600 bg-blue-50/40 hover:bg-blue-50 rounded-2xl p-5 cursor-pointer transition text-center">
+              <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
+                <i class="fas fa-camera"></i>
+              </div>
+              <span class="text-sm font-bold text-slate-800">Tirar foto ou escolher imagem</span>
+              <span class="text-xs text-slate-500 mt-0.5">Ao tirar a foto, data e hora são registradas automaticamente</span>
+              <input type="file" id="fotoEncomenda" accept="image/*" capture="environment" class="hidden">
+            </label>
+
+            <!-- Prévia da Foto -->
+            <div id="previewContainer" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+              <img id="previewImagem" src="" alt="Prévia da encomenda" class="w-full h-52 object-cover">
+              <button type="button" id="btnRemoverFoto" title="Remover foto"
+                class="absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow">
+                <i class="fas fa-times text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Data e Hora Registradas Automaticamente -->
+            <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 border border-slate-800">
+              <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                <i class="fas fa-clock text-emerald-400"></i>
+                <span class="text-slate-300">Recebimento automático:</span>
+              </div>
+              <span id="dataHoraCapturadaTexto" class="text-xs sm:text-sm font-bold text-emerald-400">
+                Aguardando foto...
+              </span>
+            </div>
+          </div>
+
+          <!-- 2. APARTAMENTO E MORADOR -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
               <label for="apartamento" class="block text-sm font-semibold text-slate-700 mb-1">
                 Apartamento / Unidade *
@@ -95,7 +131,7 @@
             </div>
           </div>
 
-          <!-- Número de WhatsApp da Pessoa -->
+          <!-- 3. WHATSAPP DA PESSOA -->
           <div>
             <label for="whatsapp" class="block text-sm font-semibold text-slate-700 mb-1">
               WhatsApp da Pessoa (com DDD) *
@@ -112,54 +148,13 @@
             </p>
           </div>
 
-          <!-- Data e Hora de Recebimento -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="dataRecebimento" class="block text-sm font-semibold text-slate-700 mb-1">
-                Data de Recebimento *
-              </label>
-              <input type="date" id="dataRecebimento" required
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-            </div>
-
-            <div>
-              <label for="horaRecebimento" class="block text-sm font-semibold text-slate-700 mb-1">
-                Hora de Chegada *
-              </label>
-              <input type="time" id="horaRecebimento" required
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-            </div>
-          </div>
-
-          <!-- Descrição / Tipo de Volume -->
+          <!-- 4. DESCRIÇÃO -->
           <div>
             <label for="descricao" class="block text-sm font-semibold text-slate-700 mb-1">
               Descrição / Origem
             </label>
             <input type="text" id="descricao" placeholder="Ex: Caixa Mercado Livre, Pacote Correios, Sacola..."
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-          </div>
-
-          <!-- Tirar Foto / Selecionar Imagem -->
-          <div>
-            <label for="fotoEncomenda" class="block text-sm font-semibold text-slate-700 mb-1">
-              Foto da Encomenda
-            </label>
-            <label for="fotoEncomenda" class="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 hover:border-blue-500 bg-slate-50 hover:bg-blue-50/40 rounded-xl p-4 cursor-pointer transition">
-              <i class="fas fa-camera text-2xl text-blue-600 mb-1"></i>
-              <span class="text-sm font-semibold text-slate-700">Toque para tirar foto ou escolher imagem</span>
-              <span class="text-xs text-slate-500">Abre a câmera no celular</span>
-              <input type="file" id="fotoEncomenda" accept="image/*" capture="environment" class="hidden">
-            </label>
-
-            <!-- Prévia da Foto -->
-            <div id="previewContainer" class="hidden mt-3 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
-              <img id="previewImagem" src="" alt="Prévia da encomenda" class="w-full h-48 object-cover">
-              <button type="button" id="btnRemoverFoto" title="Remover foto"
-                class="absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow">
-                <i class="fas fa-times text-xs"></i>
-              </button>
-            </div>
           </div>
 
           <!-- Opção de abrir WhatsApp automaticamente -->
@@ -212,27 +207,27 @@
   <script>
     const STORAGE_KEY = 'portaria_encomendas_v1';
     let fotoAtualDataUrl = '';
+    let dataRecebimentoAuto = ''; // YYYY-MM-DD
+    let horaRecebimentoAuto = ''; // HH:MM
 
     const formEncomenda = document.getElementById('formEncomenda');
     const apartamentoInput = document.getElementById('apartamento');
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
-    const dataRecebimentoInput = document.getElementById('dataRecebimento');
-    const horaRecebimentoInput = document.getElementById('horaRecebimento');
     const descricaoInput = document.getElementById('descricao');
     const fotoInput = document.getElementById('fotoEncomenda');
     const previewContainer = document.getElementById('previewContainer');
     const previewImagem = document.getElementById('previewImagem');
     const btnRemoverFoto = document.getElementById('btnRemoverFoto');
+    const dataHoraCapturadaTexto = document.getElementById('dataHoraCapturadaTexto');
     const btnLimparForm = document.getElementById('btnLimparForm');
     const abrirWhatsAutomatico = document.getElementById('abrirWhatsAutomatico');
     const listaEncomendasEl = document.getElementById('listaEncomendas');
     const buscaEncomendaInput = document.getElementById('buscaEncomenda');
     const contadorPendentesEl = document.getElementById('contadorPendentes');
-    const relogioAtualEl = document.getElementById('relógioAtual');
+    const relogioAtualEl = document.getElementById('relogioAtual');
 
-    // Preenche data e hora atuais no formulário
-    function definirDataHoraPadrao() {
+    function capturarDataHoraAgora() {
       const agora = new Date();
       const ano = agora.getFullYear();
       const mes = String(agora.getMonth() + 1).padStart(2, '0');
@@ -240,11 +235,17 @@
       const horas = String(agora.getHours()).padStart(2, '0');
       const minutos = String(agora.getMinutes()).padStart(2, '0');
 
-      dataRecebimentoInput.value = `${ano}-${mes}-${dia}`;
-      horaRecebimentoInput.value = `${horas}:${minutos}`;
+      dataRecebimentoAuto = `${ano}-${mes}-${dia}`;
+      horaRecebimentoAuto = `${horas}:${minutos}`;
+      dataHoraCapturadaTexto.textContent = `${dia}/${mes}/${ano} às ${horas}:${minutos}`;
     }
 
-    // Atualiza relógio no topo
+    function resetarCapturaDataHora() {
+      dataRecebimentoAuto = '';
+      horaRecebimentoAuto = '';
+      dataHoraCapturadaTexto.textContent = 'Registrada ao tirar foto';
+    }
+
     function atualizarRelogio() {
       const agora = new Date();
       relogioAtualEl.textContent = agora.toLocaleString('pt-BR', {
@@ -253,7 +254,6 @@
       });
     }
 
-    // Formata data AAAA-MM-DD para DD/MM/AAAA
     function formatarDataBR(dataISO) {
       if (!dataISO) return '';
       const partes = dataISO.split('-');
@@ -261,7 +261,6 @@
       return `${partes[2]}/${partes[1]}/${partes[0]}`;
     }
 
-    // Limpa telefone e garante código do país 55
     function normalizarTelefoneWhatsApp(telefone) {
       let digitos = (telefone || '').replace(/\D/g, '');
       if (!digitos) return '';
@@ -271,7 +270,6 @@
       return digitos;
     }
 
-    // Monta mensagem de WhatsApp para o morador
     function montarMensagemWhatsApp(item) {
       const saudacaoNome = item.morador ? `Olá, *${item.morador}*!` : 'Olá!';
       const dataFormatada = formatarDataBR(item.dataRecebimento);
@@ -293,16 +291,17 @@
       return `https://wa.me/${fone}?text=${texto}`;
     }
 
-    // Comprime/lê foto selecionada como DataURL
+    // Ao tirar ou escolher foto, registra automaticamente a data e a hora
     fotoInput.addEventListener('change', (e) => {
       const arquivo = e.target.files && e.target.files[0];
       if (!arquivo) return;
+
+      capturarDataHoraAgora();
 
       const leitor = new FileReader();
       leitor.onload = (evento) => {
         const img = new Image();
         img.onload = () => {
-          // Redimensiona para manter leve no armazenamento local
           const maxLargura = 800;
           const escala = img.width > maxLargura ? maxLargura / img.width : 1;
           const canvas = document.createElement('canvas');
@@ -325,6 +324,7 @@
       fotoInput.value = '';
       previewImagem.src = '';
       previewContainer.classList.add('hidden');
+      resetarCapturaDataHora();
     });
 
     btnLimparForm.addEventListener('click', () => {
@@ -332,7 +332,7 @@
       fotoAtualDataUrl = '';
       previewImagem.src = '';
       previewContainer.classList.add('hidden');
-      definirDataHoraPadrao();
+      resetarCapturaDataHora();
     });
 
     function obterEncomendas() {
@@ -369,7 +369,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
             <i class="fas fa-box text-3xl text-slate-300"></i>
             <p class="font-semibold text-slate-700">Nenhuma encomenda encontrada</p>
-            <p class="text-xs text-slate-500">Use o formulário ao lado para registrar uma nova encomenda com foto e WhatsApp.</p>
+            <p class="text-xs text-slate-500">Tire a foto no topo do formulário para registrar uma nova encomenda com data automática e WhatsApp.</p>
           </div>
         `;
         return;
@@ -470,13 +470,18 @@
     formEncomenda.addEventListener('submit', (e) => {
       e.preventDefault();
 
+      // Garante data e hora mesmo se não houver foto selecionada
+      if (!dataRecebimentoAuto || !horaRecebimentoAuto) {
+        capturarDataHoraAgora();
+      }
+
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
         apartamento: apartamentoInput.value.trim(),
         morador: moradorInput.value.trim(),
         whatsapp: whatsappInput.value.trim(),
-        dataRecebimento: dataRecebimentoInput.value,
-        horaRecebimento: horaRecebimentoInput.value,
+        dataRecebimento: dataRecebimentoAuto,
+        horaRecebimento: horaRecebimentoAuto,
         descricao: descricaoInput.value.trim(),
         foto: fotoAtualDataUrl,
         status: 'pendente',
@@ -495,7 +500,7 @@
       fotoAtualDataUrl = '';
       previewImagem.src = '';
       previewContainer.classList.add('hidden');
-      definirDataHoraPadrao();
+      resetarCapturaDataHora();
 
       if (deveAbrir) {
         window.open(linkWhats, '_blank', 'noopener,noreferrer');
@@ -505,7 +510,7 @@
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
 
     // Inicialização
-    definirDataHoraPadrao();
+    resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
     renderizarEncomendas();
