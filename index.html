@@ -238,7 +238,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
-            <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para avisar no WhatsApp ou marcar retirada</p>
+            <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para enviar foto + dados no WhatsApp ou marcar retirada</p>
           </div>
 
           <div class="flex items-center gap-2">
@@ -602,6 +602,81 @@
       return `https://wa.me/${fone}?text=${texto}`;
     }
 
+    function dataUrlParaArquivo(dataUrl, nomeArquivo) {
+      const partes = dataUrl.split(',');
+      if (partes.length < 2) return null;
+      const mimeMatch = partes[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+      const binario = atob(partes[1]);
+      const bytes = new Uint8Array(binario.length);
+      for (let i = 0; i < binario.length; i++) {
+        bytes[i] = binario.charCodeAt(i);
+      }
+      return new File([bytes], nomeArquivo, { type: mime });
+    }
+
+    function baixarFotoEncomenda(item) {
+      if (!item.foto) return false;
+      const nomeLimpo = (item.apartamento || 'encomenda').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const link = document.createElement('a');
+      link.href = item.foto;
+      link.download = `encomenda-${nomeLimpo}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return true;
+    }
+
+    window.enviarFotoEDadosWhatsApp = async function(id) {
+      const item = obterEncomendas().find(enc => enc.id === id);
+      if (!item) return;
+
+      const mensagem = montarTextoMensagem(item);
+      const linkZap = gerarLinkWhatsApp(item);
+
+      // 1. Tenta compartilhamento nativo com arquivo (foto + texto juntos quando suportado pelo aparelho/navegador)
+      if (item.foto && navigator.share && navigator.canShare) {
+        const nomeLimpo = (item.apartamento || 'encomenda').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const arquivoFoto = dataUrlParaArquivo(item.foto, `encomenda-${nomeLimpo}.jpg`);
+        if (arquivoFoto && navigator.canShare({ files: [arquivoFoto] })) {
+          try {
+            await navigator.share({
+              title: `Encomenda - ${item.apartamento}`,
+              text: mensagem,
+              files: [arquivoFoto]
+            });
+            mostrarAlerta('Foto e dados enviados pelo compartilhamento!', 'sucesso');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      }
+
+      // 2. Fallback no navegador/PC: baixa a foto, copia os dados e abre o WhatsApp
+      let copiouTexto = false;
+      try {
+        await navigator.clipboard.writeText(mensagem);
+        copiouTexto = true;
+      } catch {}
+
+      const baixouFoto = baixarFotoEncomenda(item);
+
+      if (linkZap) {
+        window.open(linkZap, '_blank', 'noopener,noreferrer');
+      }
+
+      if (baixouFoto && copiouTexto) {
+        mostrarAlerta('Foto baixada e dados copiados! Na conversa do WhatsApp aberta, envie a foto baixada e cole (Ctrl+V) os dados.', 'sucesso');
+      } else if (baixouFoto) {
+        mostrarAlerta('Foto baixada! Abra a conversa do WhatsApp, envie a foto e cole os dados da encomenda.', 'sucesso');
+      } else if (linkZap) {
+        mostrarAlerta('Encomenda sem foto registrada: WhatsApp aberto com os dados da encomenda.', 'sucesso');
+      } else if (copiouTexto) {
+        mostrarAlerta('Dados da encomenda copiados!', 'sucesso');
+      }
+    };
+
     window.copiarMensagemEncomenda = async function(id) {
       const item = obterEncomendas().find(enc => enc.id === id);
       if (!item) return;
@@ -793,7 +868,6 @@
 
       listaEncomendasEl.innerHTML = filtradas.map(item => {
         const entregue = item.status === 'entregue';
-        const linkZap = gerarLinkWhatsApp(item);
         const dataBR = formatarDataBR(item.dataRecebimento);
 
         return `
@@ -833,18 +907,11 @@
                 </div>
 
                 <div class="pt-2 flex flex-wrap items-center gap-2">
-                  ${linkZap ? `
-                    <a href="${linkZap}" target="_blank" rel="noopener noreferrer"
-                      class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-                      <i class="fab fa-whatsapp text-base"></i>
-                      <span>Avisar no WhatsApp</span>
-                    </a>
-                  ` : `
-                    <span class="inline-flex items-center space-x-1.5 bg-slate-200 text-slate-500 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl cursor-not-allowed" title="Informe um número com DDD para abrir o WhatsApp">
-                      <i class="fab fa-whatsapp text-base"></i>
-                      <span>Sem número válido</span>
-                    </span>
-                  `}
+                  <button type="button" onclick="enviarFotoEDadosWhatsApp('${item.id}')"
+                    class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span>Enviar foto + dados</span>
+                  </button>
 
                   <button type="button" onclick="copiarMensagemEncomenda('${item.id}')"
                     class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
@@ -928,7 +995,7 @@
       limparFotoEstado();
 
       if (deveAbrir && linkWhats) {
-        mostrarAlerta('Encomenda registrada! Abrindo WhatsApp para o número informado...', 'sucesso');
+        mostrarAlerta('Encomenda registrada! Use "Enviar foto + dados" no card para incluir a foto junto com os dados.', 'sucesso');
         window.open(linkWhats, '_blank', 'noopener,noreferrer');
       } else if (deveAbrir && !linkWhats) {
         mostrarAlerta('Encomenda registrada, mas o WhatsApp não abriu porque falta um número válido com DDD. Use "Copiar texto" no card se precisar.', 'aviso');
