@@ -15,7 +15,7 @@
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ========================================================== -->
-  <!-- TELA DE LOGIN (7 PORTEIROS + ADMINISTRAÇÃO)              -->
+  <!-- TELA DE LOGIN (SEM EXPOSIÇÃO DE USUÁRIOS OU SENHAS)        -->
   <!-- ========================================================== -->
   <div id="telaLogin" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 space-y-6">
@@ -25,7 +25,7 @@
         </div>
         <h1 class="text-2xl font-extrabold text-slate-900">Portaria Digital</h1>
         <p class="text-xs sm:text-sm text-slate-500">
-          Entre com o usuário do <strong>Porteiro</strong> ou da <strong>Administração</strong>
+          Acesso restrito a operadores autorizados da portaria e administração
         </p>
       </div>
 
@@ -38,7 +38,7 @@
           <label for="usuarioLogin" class="block text-sm font-semibold text-slate-700 mb-1">
             Usuário
           </label>
-          <input type="text" id="usuarioLogin" required autocomplete="username" placeholder="Ex: gabriel, moises, wesley..."
+          <input type="text" id="usuarioLogin" required autocomplete="username" placeholder="Digite seu usuário"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
 
@@ -56,22 +56,6 @@
           <span>Entrar no Sistema</span>
         </button>
       </form>
-
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1.5">
-        <div class="font-bold text-slate-800">Usuários dos Porteiros (senha <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">1234</code>):</div>
-        <div class="leading-relaxed">
-          <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">gabriel</code> •
-          <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">moises</code> •
-          <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">wesley</code> •
-          <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">roberto</code> •
-          <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">clovis</code> •
-          <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">clausivan</code> •
-          <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">adalberto</code>
-        </div>
-        <div class="pt-1 border-t border-slate-200">
-          <strong>Administração:</strong> <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">admin</code> • senha <code class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">admin123</code>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -503,7 +487,7 @@
                 <label for="documentoPessoa" class="block text-sm font-bold text-slate-800 mb-1">
                   RG ou CPF *
                 </label>
-                <input type="text" id="documentoPessoa" name="documentoPessoa" required placeholder="Digite o RG ou CPF (ex: 445547182)"
+                <input type="text" id="documentoPessoa" name="documentoPessoa" required placeholder="Digite o RG ou CPF"
                   class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
                 <p class="text-[11px] text-slate-500 mt-1">
                   Ao digitar o RG/CPF ou a placa e passar para o próximo campo, os dados já cadastrados aparecem automaticamente.
@@ -525,7 +509,7 @@
                 <label for="nomePessoa" class="block text-sm font-semibold text-slate-700 mb-1">
                   Nome Completo *
                 </label>
-                <input type="text" id="nomePessoa" required placeholder="Ex: Carlos Eduardo Almeida"
+                <input type="text" id="nomePessoa" required placeholder="Digite o nome completo"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
@@ -540,7 +524,7 @@
                   </label>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <input type="text" id="aptoCadastro" required placeholder="Ex: 00 ou 113"
+                  <input type="text" id="aptoCadastro" required placeholder="Ex: 101"
                     class="w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                   <select id="blocoCadastro" aria-label="Bloco / Torre"
                     class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
@@ -671,7 +655,7 @@
                   Autorização Rápida (escreva o prestador/visitante e o apartamento) *
                 </label>
                 <input type="text" id="textoRapidoAutorizacao" required
-                  placeholder="Ex: Prestador da Sabesp / João Silva para o Apto 102 Bloco A"
+                  placeholder="Ex: Prestador de manutenção / nome para o Apto 102 Bloco A"
                   class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
                 <p class="text-[11px] text-slate-500 mt-1">
                   Você pode escrever direto aqui ou complementar nos campos abaixo (Nome, Apartamento, Bloco, Função, Documento ou Veículo).
@@ -705,7 +689,7 @@
                   <label for="docAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
                     RG ou CPF
                   </label>
-                  <input type="text" id="docAutorizado" placeholder="Ex: 12.345.678-9"
+                  <input type="text" id="docAutorizado" placeholder="Opcional"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                 </div>
               </div>
@@ -736,7 +720,7 @@
                   <label for="veiculoAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
                     Veículo (opcional)
                   </label>
-                  <input type="text" id="veiculoAutorizado" placeholder="Ex: Corolla Branco"
+                  <input type="text" id="veiculoAutorizado" placeholder="Ex: Carro / Moto"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                 </div>
 
@@ -744,7 +728,7 @@
                   <label for="placaAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
                     Placa (opcional)
                   </label>
-                  <input type="text" id="placaAutorizado" placeholder="Ex: BRA2E19"
+                  <input type="text" id="placaAutorizado" placeholder="Ex: ABC-1D23"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
                 </div>
               </div>
@@ -753,7 +737,7 @@
                 <label for="obsAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
                   Detalhes / Observação para o Porteiro (opcional)
                 </label>
-                <input type="text" id="obsAutorizado" placeholder="Ex: Serviço hidráulico autorizado pela administração"
+                <input type="text" id="obsAutorizado" placeholder="Ex: Serviço autorizado pela administração"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
@@ -807,7 +791,7 @@
                     </label>
                   </div>
                   <div class="flex items-center gap-1.5">
-                    <input type="text" id="aptoMoradorCad" required placeholder="Ex: 00 ou 101"
+                    <input type="text" id="aptoMoradorCad" required placeholder="Ex: 101"
                       class="w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                     <select id="blocoMoradorCad" aria-label="Selecionar Bloco"
                       class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
@@ -821,7 +805,7 @@
                   <label for="nomeMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
                     Nome do Morador *
                   </label>
-                  <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do novo morador"
+                  <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do morador"
                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
                 </div>
               </div>
@@ -831,7 +815,7 @@
                   <label for="numeroMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
                     WhatsApp do Morador (com DDD) *
                   </label>
-                  <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 98888-7777"
+                  <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 90000-0000"
                     class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                 </div>
 
@@ -848,7 +832,7 @@
                 <label for="obsMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
                   Dados do Morador / Observação
                 </label>
-                <input type="text" id="obsMoradorCad" placeholder="Ex: Novo proprietário, inquilino..."
+                <input type="text" id="obsMoradorCad" placeholder="Ex: Proprietário, inquilino..."
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
 
@@ -895,17 +879,90 @@
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const NOTIFICACOES_ADMIN_KEY = 'portaria_notificacoes_admin_v1';
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
+    const LIMPEZA_INICIAL_KEY = 'portaria_zerado_condominio_v1';
+    const CREDENCIAIS_ALEATORIAS_KEY = 'portaria_credenciais_unicas_v1';
 
-    // 7 Porteiros + Administração
-    const USUARIOS_PERMITIDOS = {
-      gabriel: { senha: '1234', perfil: 'porteiro', nomeExibicao: 'Gabriel' },
-      moises: { senha: '1234', perfil: 'porteiro', nomeExibicao: 'Moisés' },
-      wesley: { senha: '1234', perfil: 'porteiro', nomeExibicao: 'Wesley' },
-      roberto: { senha: '1234', perfil: 'porteiro', nomeExibicao: 'Roberto' },
-      clovis: { senha: '1234', perfil: 'porteiro', nomeExibicao: 'Clóvis' },
-      clausivan: { senha: '1234', perfil: 'porteiro', nomeExibicao: 'Claus Ivan' },
-      adalberto: { senha: '1234', perfil: 'porteiro', nomeExibicao: 'Adalberto' },
-      admin: { senha: 'admin123', perfil: 'admin', nomeExibicao: 'Administração' }
+    // Limpa uma única vez qualquer registro anterior feito por porteiro ou administração
+    if (!localStorage.getItem(LIMPEZA_INICIAL_KEY)) {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(CADASTROS_KEY);
+      localStorage.removeItem(HISTORICO_CADASTROS_KEY);
+      localStorage.removeItem(MORADORES_KEY);
+      localStorage.removeItem(AUTORIZACOES_ADMIN_KEY);
+      localStorage.removeItem(NOTIFICACOES_ADMIN_KEY);
+      localStorage.removeItem(CREDENCIAIS_ALEATORIAS_KEY);
+      localStorage.setItem(LIMPEZA_INICIAL_KEY, 'ok');
+    }
+
+    const PERFIS_USUARIOS = [
+      { usuario: 'gabriel', perfil: 'porteiro', nomeExibicao: 'Gabriel', tamanhoSenha: 6 },
+      { usuario: 'moises', perfil: 'porteiro', nomeExibicao: 'Moisés', tamanhoSenha: 6 },
+      { usuario: 'wesley', perfil: 'porteiro', nomeExibicao: 'Wesley', tamanhoSenha: 6 },
+      { usuario: 'roberto', perfil: 'porteiro', nomeExibicao: 'Roberto', tamanhoSenha: 6 },
+      { usuario: 'clovis', perfil: 'porteiro', nomeExibicao: 'Clóvis', tamanhoSenha: 6 },
+      { usuario: 'clausivan', perfil: 'porteiro', nomeExibicao: 'Claus Ivan', tamanhoSenha: 6 },
+      { usuario: 'adalberto', perfil: 'porteiro', nomeExibicao: 'Adalberto', tamanhoSenha: 6 },
+      { usuario: 'admin', perfil: 'admin', nomeExibicao: 'Administração', tamanhoSenha: 8 }
+    ];
+
+    function gerarSenhaAleatoriaUnica(tamanho, senhasJaUsadas) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let senha = '';
+      do {
+        senha = '';
+        for (let i = 0; i < tamanho; i++) {
+          const idx = Math.floor(Math.random() * chars.length);
+          senha += chars[idx];
+        }
+      } while (senhasJaUsadas.has(senha));
+      senhasJaUsadas.add(senha);
+      return senha;
+    }
+
+    function obterCredenciaisPermitidas() {
+      let mapaSalvo = {};
+      try {
+        mapaSalvo = JSON.parse(localStorage.getItem(CREDENCIAIS_ALEATORIAS_KEY)) || {};
+      } catch {
+        mapaSalvo = {};
+      }
+
+      const senhasUsadas = new Set();
+      const resultado = {};
+      let precisaSalvar = false;
+
+      PERFIS_USUARIOS.forEach(item => {
+        let senhaAtual = mapaSalvo[item.usuario];
+        if (!senhaAtual || senhasUsadas.has(senhaAtual)) {
+          senhaAtual = gerarSenhaAleatoriaUnica(item.tamanhoSenha, senhasUsadas);
+          mapaSalvo[item.usuario] = senhaAtual;
+          precisaSalvar = true;
+        } else {
+          senhasUsadas.add(senhaAtual);
+        }
+
+        resultado[item.usuario] = {
+          senha: senhaAtual,
+          perfil: item.perfil,
+          nomeExibicao: item.nomeExibicao
+        };
+      });
+
+      if (precisaSalvar) {
+        localStorage.setItem(CREDENCIAIS_ALEATORIAS_KEY, JSON.stringify(mapaSalvo));
+      }
+
+      return resultado;
+    }
+
+    const USUARIOS_PERMITIDOS = obterCredenciaisPermitidas();
+
+    window.verCredenciaisPortaria = function() {
+      return Object.entries(USUARIOS_PERMITIDOS).map(([usuario, dados]) => ({
+        usuario,
+        perfil: dados.perfil,
+        senha: dados.senha
+      }));
     };
 
     let usuarioAtivo = null;
@@ -1377,7 +1434,7 @@
 
       formAutorizacaoAdmin.reset();
       blocoAutorizadoInput.value = 'Bloco A';
-      mostrarAlerta(`Autorização enviada! Aparece em alerta na tela do porteiro até ele ver ou registrar.`, 'sucesso');
+      mostrarAlerta('Autorização enviada! Aparece em alerta na tela do porteiro até ele ver ou registrar.', 'sucesso');
     });
 
     // ==========================================================
