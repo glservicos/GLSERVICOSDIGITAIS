@@ -317,7 +317,7 @@
                 </select>
               </div>
               <p class="text-[11px] text-slate-500 mt-1">
-                O WhatsApp não é digitado manualmente pelo porteiro: ele seleciona aqui o morador/apartamento cujo WhatsApp foi cadastrado pela <strong>Administração</strong>.
+                O WhatsApp vem da lista cadastrada pela <strong>Administração</strong>; o porteiro apenas seleciona.
               </p>
             </div>
 
@@ -352,9 +352,40 @@
                 <input type="tel" id="whatsapp" readonly placeholder="Selecione na lista acima"
                   class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 font-semibold text-sm cursor-not-allowed">
               </div>
-              <p class="text-[11px] text-slate-500 mt-1">
-                Campo bloqueado para edição manual do porteiro. Para adicionar ou alterar números, use a aba <strong>Administração • Moradores</strong>.
-              </p>
+            </div>
+
+            <!-- 3. CAMPOS EM BRANCO PARA VEÍCULO (CARRO / MOTO), MODELO E PLACA -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center space-x-1.5">
+                <i class="fas fa-car-side text-blue-600"></i>
+                <span>Veículo (se houver — deixe em branco se não tiver)</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="veiculoEncomenda" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Veículo (Carro / Moto)
+                  </label>
+                  <input type="text" id="veiculoEncomenda" placeholder=""
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                </div>
+
+                <div>
+                  <label for="modeloVeiculoEncomenda" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Modelo do Veículo
+                  </label>
+                  <input type="text" id="modeloVeiculoEncomenda" placeholder=""
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                </div>
+
+                <div>
+                  <label for="placaEncomenda" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Placa
+                  </label>
+                  <input type="text" id="placaEncomenda" placeholder=""
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+                </div>
+              </div>
             </div>
 
             <!-- 4. DESCRIÇÃO -->
@@ -390,7 +421,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <input type="text" id="buscaEncomenda" placeholder="Buscar apto, morador ou porteiro..."
+              <input type="text" id="buscaEncomenda" placeholder="Buscar apto, placa, veículo ou porteiro..."
                 class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-56">
             </div>
           </div>
@@ -480,15 +511,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="carroCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
-                  Carro (Modelo / Cor)
+                  Carro / Moto (Modelo / Cor)
                 </label>
-                <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata"
+                <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata ou CG 160"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
                 <label for="placaCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
-                  Placa do Carro
+                  Placa do Veículo
                 </label>
                 <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
@@ -734,6 +765,9 @@
     const apartamentoInput = document.getElementById('apartamento');
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
+    const veiculoEncomendaInput = document.getElementById('veiculoEncomenda');
+    const modeloVeiculoEncomendaInput = document.getElementById('modeloVeiculoEncomenda');
+    const placaEncomendaInput = document.getElementById('placaEncomenda');
     const descricaoInput = document.getElementById('descricao');
 
     const fotoArquivoInput = document.getElementById('fotoArquivoInput');
@@ -1073,7 +1107,7 @@
         abaEncomendas.className = estiloAba(true);
         atualizarListaSelecaoMoradores();
         tituloPrincipal.textContent = 'Registrar & Avisar Encomendas no WhatsApp';
-        subtituloPrincipal.innerHTML = 'Selecione na lista o <strong>Apartamento / Morador / WhatsApp</strong> cadastrado pela Administração e tire ou escolha a foto.';
+        subtituloPrincipal.innerHTML = 'Selecione na lista o <strong>Apartamento / Morador / WhatsApp</strong>, preencha veículo/modelo/placa (se houver) e tire ou escolha a foto.';
       }
     };
 
@@ -1202,13 +1236,23 @@
       return '';
     }
 
+    function montarResumoVeiculo(item) {
+      const partes = [];
+      if (item.veiculo) partes.push(item.veiculo);
+      if (item.modeloVeiculo) partes.push(item.modeloVeiculo);
+      if (item.placa) partes.push(`Placa: ${item.placa.toUpperCase()}`);
+      return partes.join(' • ');
+    }
+
     function montarTextoMensagem(item) {
       const saudacaoNome = item.morador ? `Olá, *${item.morador}*!` : 'Olá!';
       const dataFormatada = formatarDataBR(item.dataRecebimento);
+      const resumoVeiculo = montarResumoVeiculo(item);
       const linhas = [
         `${saudacaoNome} 📦`,
         `Chegou uma encomenda para o *${item.apartamento}* na portaria!`,
         `📅 *Data:* ${dataFormatada} às ${item.horaRecebimento}`,
+        resumoVeiculo ? `🚗 *Veículo:* ${resumoVeiculo}` : null,
         item.descricao ? `📝 *Detalhes:* ${item.descricao}` : null,
         `Por favor, passe na portaria para retirar.`
       ].filter(Boolean);
@@ -1440,15 +1484,20 @@
 
     btnRemoverFoto.addEventListener('click', limparFotoEstado);
 
-    btnLimparForm.addEventListener('click', () => {
+    function limparFormularioEncomenda() {
       formEncomenda.reset();
       selecaoMoradorWhats.value = '';
       apartamentoInput.value = '';
       moradorInput.value = '';
       whatsappInput.value = '';
+      veiculoEncomendaInput.value = '';
+      modeloVeiculoEncomendaInput.value = '';
+      placaEncomendaInput.value = '';
       esconderAvisoMorador();
       limparFotoEstado();
-    });
+    }
+
+    btnLimparForm.addEventListener('click', limparFormularioEncomenda);
 
     function obterEncomendas() {
       try {
@@ -1474,6 +1523,9 @@
         return (
           (item.apartamento || '').toLowerCase().includes(termo) ||
           (item.morador || '').toLowerCase().includes(termo) ||
+          (item.veiculo || '').toLowerCase().includes(termo) ||
+          (item.modeloVeiculo || '').toLowerCase().includes(termo) ||
+          (item.placa || '').toLowerCase().includes(termo) ||
           (item.descricao || '').toLowerCase().includes(termo) ||
           (item.whatsapp || '').toLowerCase().includes(termo) ||
           (item.registradoPor || '').toLowerCase().includes(termo)
@@ -1494,6 +1546,7 @@
       listaEncomendasEl.innerHTML = filtradas.map(item => {
         const entregue = item.status === 'entregue';
         const dataBR = formatarDataBR(item.dataRecebimento);
+        const resumoVeiculo = montarResumoVeiculo(item);
 
         return `
           <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition">
@@ -1528,6 +1581,7 @@
                 <div class="text-sm text-slate-700 space-y-1">
                   ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
                   <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp || 'Não informado')}</div>
+                  ${resumoVeiculo ? `<div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(resumoVeiculo)}</div>` : ''}
                   ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
                   <div><strong class="text-slate-900">Registrado por:</strong> <span class="font-semibold text-blue-700">${escapeHTML(item.registradoPor || 'Portaria')}</span></div>
                 </div>
@@ -1603,6 +1657,9 @@
         apartamento: apartamentoInput.value.trim(),
         morador: moradorInput.value.trim(),
         whatsapp: whatsappInput.value.trim(),
+        veiculo: veiculoEncomendaInput.value.trim(),
+        modeloVeiculo: modeloVeiculoEncomendaInput.value.trim(),
+        placa: placaEncomendaInput.value.trim().toUpperCase(),
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
         descricao: descricaoInput.value.trim(),
@@ -1620,13 +1677,7 @@
       const linkWhats = gerarLinkWhatsApp(novaEncomenda);
       const deveAbrir = abrirWhatsAutomatico.checked;
 
-      formEncomenda.reset();
-      selecaoMoradorWhats.value = '';
-      apartamentoInput.value = '';
-      moradorInput.value = '';
-      whatsappInput.value = '';
-      esconderAvisoMorador();
-      limparFotoEstado();
+      limparFormularioEncomenda();
 
       if (deveAbrir && linkWhats) {
         mostrarAlerta('Encomenda registrada! Use "Enviar foto + dados" no card para incluir a foto junto com os dados.', 'sucesso');
@@ -1866,7 +1917,7 @@
               <div><strong class="text-slate-900">RG / CPF:</strong> ${escapeHTML(item.documento)}</div>
               <div><strong class="text-slate-900">Apartamento:</strong> ${escapeHTML(item.apartamento)}</div>
               <div><strong class="text-slate-900">Bloco:</strong> ${escapeHTML(item.bloco || 'Não informado')}</div>
-              <div><strong class="text-slate-900">Carro:</strong> ${escapeHTML(item.carro || 'Não informado')}</div>
+              <div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(item.carro || 'Não informado')}</div>
               <div><strong class="text-slate-900">Placa:</strong> <span class="font-mono font-bold uppercase">${escapeHTML(item.placa || 'Sem placa')}</span></div>
             </div>
 
