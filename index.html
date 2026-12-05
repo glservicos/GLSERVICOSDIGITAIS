@@ -23,7 +23,7 @@
         </div>
         <div>
           <span class="text-lg sm:text-xl font-bold block leading-tight">Portaria de Encomendas</span>
-          <span class="text-xs text-emerald-400 font-medium">Foto no Topo • Data Automática • WhatsApp</span>
+          <span class="text-xs text-emerald-400 font-medium">Câmera ou Arquivo • Data Automática • WhatsApp</span>
         </div>
       </div>
 
@@ -44,13 +44,13 @@
         <div class="space-y-2">
           <span class="inline-flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/30">
             <i class="fas fa-camera"></i>
-            <span>1º Passo: Tire a Foto da Encomenda</span>
+            <span>1º Passo: Tire a Foto ou Escolha o Arquivo</span>
           </span>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Registrar & Avisar Encomendas no WhatsApp
           </h1>
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl">
-            Tire a foto primeiro — a data e a hora de recebimento são registradas automaticamente. Depois informe o apartamento e o WhatsApp do morador.
+            Escolha entre <strong>Tirar foto</strong> na câmera ou <strong>Escolher arquivo</strong>. A data e a hora de recebimento são registradas automaticamente.
           </p>
         </div>
         <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-xs sm:text-sm space-y-1 shrink-0">
@@ -77,26 +77,49 @@
 
         <form id="formEncomenda" class="space-y-4">
 
-          <!-- 1. TIRAR FOTO DA ENCOMENDA (TOPO DO FORMULÁRIO) -->
-          <div class="space-y-2">
-            <label for="fotoEncomenda" class="block text-sm font-bold text-slate-800">
+          <!-- 1. OPÇÕES SEPARADAS: TIRAR FOTO OU ESCOLHER ARQUIVO -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-bold text-slate-800">
               1. Foto da Encomenda
             </label>
 
-            <input type="file" id="fotoEncomenda" accept="image/*" class="hidden">
+            <input type="file" id="fotoArquivoInput" accept="image/*" class="hidden">
 
-            <button type="button" id="btnSelecionarFoto"
-              class="w-full flex flex-col items-center justify-center border-2 border-dashed border-blue-300 hover:border-blue-600 bg-blue-50/40 hover:bg-blue-50 rounded-2xl p-5 cursor-pointer transition text-center">
-              <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center text-xl mb-2 shadow-sm">
-                <i class="fas fa-camera"></i>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="btnAbrirCamera"
+                class="flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                <i class="fas fa-camera text-lg"></i>
+                <span>Tirar foto</span>
+              </button>
+
+              <button type="button" id="btnEscolherArquivo"
+                class="flex items-center justify-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold py-3.5 px-4 rounded-xl transition cursor-pointer">
+                <i class="fas fa-folder-open text-lg text-blue-600"></i>
+                <span>Escolher arquivo</span>
+              </button>
+            </div>
+
+            <!-- Câmera ao vivo na tela -->
+            <div id="cameraBox" class="hidden space-y-2.5 bg-slate-950 p-3 rounded-2xl border border-slate-800">
+              <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3]">
+                <video id="videoCamera" autoplay playsinline muted class="w-full h-full object-cover"></video>
               </div>
-              <span class="text-sm font-bold text-slate-800">Tirar foto ou escolher imagem</span>
-              <span class="text-xs text-slate-500 mt-0.5">Ao confirmar a foto, data e hora são registradas automaticamente</span>
-            </button>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btnCapturarFoto"
+                  class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center space-x-2 transition">
+                  <i class="fas fa-check-circle"></i>
+                  <span>Capturar foto agora</span>
+                </button>
+                <button type="button" id="btnFecharCamera"
+                  class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                  Cancelar
+                </button>
+              </div>
+            </div>
 
             <!-- Status da Foto -->
             <p id="statusFotoTexto" class="text-xs font-medium text-slate-500 px-1">
-              Nenhuma foto selecionada ainda.
+              Escolha "Tirar foto" ou "Escolher arquivo".
             </p>
 
             <!-- Prévia da Foto -->
@@ -217,14 +240,22 @@
     let fotoAtualDataUrl = '';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
+    let streamCamera = null;
 
     const formEncomenda = document.getElementById('formEncomenda');
     const apartamentoInput = document.getElementById('apartamento');
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
     const descricaoInput = document.getElementById('descricao');
-    const fotoInput = document.getElementById('fotoEncomenda');
-    const btnSelecionarFoto = document.getElementById('btnSelecionarFoto');
+
+    const fotoArquivoInput = document.getElementById('fotoArquivoInput');
+    const btnAbrirCamera = document.getElementById('btnAbrirCamera');
+    const btnEscolherArquivo = document.getElementById('btnEscolherArquivo');
+    const cameraBox = document.getElementById('cameraBox');
+    const videoCamera = document.getElementById('videoCamera');
+    const btnCapturarFoto = document.getElementById('btnCapturarFoto');
+    const btnFecharCamera = document.getElementById('btnFecharCamera');
+
     const statusFotoTexto = document.getElementById('statusFotoTexto');
     const previewContainer = document.getElementById('previewContainer');
     const previewImagem = document.getElementById('previewImagem');
@@ -253,7 +284,7 @@
     function resetarCapturaDataHora() {
       dataRecebimentoAuto = '';
       horaRecebimentoAuto = '';
-      dataHoraCapturadaTexto.textContent = 'Registrada ao tirar foto';
+      dataHoraCapturadaTexto.textContent = 'Registrada ao tirar/escolher foto';
     }
 
     function atualizarRelogio() {
@@ -301,21 +332,94 @@
       return `https://wa.me/${fone}?text=${texto}`;
     }
 
-    btnSelecionarFoto.addEventListener('click', () => {
-      fotoInput.value = '';
-      fotoInput.click();
-    });
+    function pararCamera() {
+      if (streamCamera) {
+        streamCamera.getTracks().forEach(track => track.stop());
+        streamCamera = null;
+      }
+      videoCamera.srcObject = null;
+      cameraBox.classList.add('hidden');
+    }
 
-    function processarArquivoImagem(arquivo) {
-      if (!arquivo) {
-        statusFotoTexto.textContent = 'Nenhuma foto retornou da câmera.';
-        statusFotoTexto.className = 'text-xs font-medium text-amber-600 px-1';
+    function definirFotoPronta(dataUrl, mensagemStatus) {
+      fotoAtualDataUrl = dataUrl;
+      previewImagem.src = fotoAtualDataUrl;
+      previewContainer.classList.remove('hidden');
+      capturarDataHoraAgora();
+      statusFotoTexto.textContent = mensagemStatus || 'Foto registrada com sucesso!';
+      statusFotoTexto.className = 'text-xs font-semibold text-emerald-600 px-1';
+    }
+
+    // Botão "Tirar foto" -> abre a câmera ao vivo na página
+    btnAbrirCamera.addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusFotoTexto.textContent = 'Câmera ao vivo não suportada aqui. Use "Escolher arquivo".';
+        statusFotoTexto.className = 'text-xs font-semibold text-amber-600 px-1';
         return;
       }
 
-      statusFotoTexto.textContent = 'Carregando foto e registrando data e hora...';
+      try {
+        pararCamera();
+        statusFotoTexto.textContent = 'Abrindo câmera...';
+        statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
+
+        streamCamera = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+
+        videoCamera.srcObject = streamCamera;
+        cameraBox.classList.remove('hidden');
+        statusFotoTexto.textContent = 'Aponte para a encomenda e toque em "Capturar foto agora".';
+        statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
+      } catch (err) {
+        pararCamera();
+        statusFotoTexto.textContent = 'Não foi possível abrir a câmera (verifique a permissão ou use "Escolher arquivo").';
+        statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
+      }
+    });
+
+    btnCapturarFoto.addEventListener('click', () => {
+      if (!videoCamera.videoWidth || !videoCamera.videoHeight) {
+        statusFotoTexto.textContent = 'Aguarde o vídeo da câmera aparecer.';
+        statusFotoTexto.className = 'text-xs font-semibold text-amber-600 px-1';
+        return;
+      }
+
+      const maxLargura = 800;
+      const escala = videoCamera.videoWidth > maxLargura ? maxLargura / videoCamera.videoWidth : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(videoCamera.videoWidth * escala));
+      canvas.height = Math.max(1, Math.round(videoCamera.videoHeight * escala));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoCamera, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+      pararCamera();
+      definirFotoPronta(dataUrl, 'Foto tirada na câmera e data/hora registradas!');
+    });
+
+    btnFecharCamera.addEventListener('click', () => {
+      pararCamera();
+      if (!fotoAtualDataUrl) {
+        statusFotoTexto.textContent = 'Câmera fechada. Escolha "Tirar foto" ou "Escolher arquivo".';
+        statusFotoTexto.className = 'text-xs font-medium text-slate-500 px-1';
+      }
+    });
+
+    // Botão "Escolher arquivo" -> abre arquivos/galeria
+    btnEscolherArquivo.addEventListener('click', () => {
+      pararCamera();
+      fotoArquivoInput.value = '';
+      fotoArquivoInput.click();
+    });
+
+    fotoArquivoInput.addEventListener('change', (e) => {
+      const arquivo = e.target.files && e.target.files[0];
+      if (!arquivo) return;
+
+      statusFotoTexto.textContent = 'Carregando arquivo...';
       statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
-      capturarDataHoraAgora();
 
       const objectUrl = URL.createObjectURL(arquivo);
       const img = new Image();
@@ -330,13 +434,10 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-          fotoAtualDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-          previewImagem.src = fotoAtualDataUrl;
-          previewContainer.classList.remove('hidden');
-          statusFotoTexto.textContent = 'Foto carregada com sucesso!';
-          statusFotoTexto.className = 'text-xs font-semibold text-emerald-600 px-1';
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          definirFotoPronta(dataUrl, 'Arquivo carregado e data/hora registradas!');
         } catch (err) {
-          statusFotoTexto.textContent = 'Erro ao processar a foto. Tente novamente.';
+          statusFotoTexto.textContent = 'Erro ao carregar o arquivo.';
           statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
         } finally {
           URL.revokeObjectURL(objectUrl);
@@ -345,24 +446,20 @@
 
       img.onerror = () => {
         URL.revokeObjectURL(objectUrl);
-        statusFotoTexto.textContent = 'Não foi possível ler essa imagem. Tente tirar outra foto.';
+        statusFotoTexto.textContent = 'Não foi possível ler esse arquivo.';
         statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
       };
 
       img.src = objectUrl;
-    }
-
-    fotoInput.addEventListener('change', (e) => {
-      const arquivo = e.target.files && e.target.files[0];
-      processarArquivoImagem(arquivo);
     });
 
     function limparFotoEstado() {
+      pararCamera();
       fotoAtualDataUrl = '';
-      fotoInput.value = '';
+      fotoArquivoInput.value = '';
       previewImagem.src = '';
       previewContainer.classList.add('hidden');
-      statusFotoTexto.textContent = 'Nenhuma foto selecionada ainda.';
+      statusFotoTexto.textContent = 'Escolha "Tirar foto" ou "Escolher arquivo".';
       statusFotoTexto.className = 'text-xs font-medium text-slate-500 px-1';
       resetarCapturaDataHora();
     }
@@ -408,7 +505,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
             <i class="fas fa-box text-3xl text-slate-300"></i>
             <p class="font-semibold text-slate-700">Nenhuma encomenda encontrada</p>
-            <p class="text-xs text-slate-500">Tire a foto no topo do formulário para registrar uma nova encomenda com data automática e WhatsApp.</p>
+            <p class="text-xs text-slate-500">Use "Tirar foto" ou "Escolher arquivo" para registrar uma encomenda.</p>
           </div>
         `;
         return;
