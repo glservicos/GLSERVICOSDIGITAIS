@@ -574,11 +574,11 @@
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div>
                   <h2 class="text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
-                  <p class="text-xs text-slate-500">Veja qual porteiro autorizou cada acesso • Digite o RG, CPF ou placa para puxar dados</p>
+                  <p class="text-xs text-slate-500">Veja qual porteiro autorizou cada acesso • Filtre ou busque por porteiro, RG, CPF ou placa</p>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                 <select id="filtroTipoCadastro"
                   class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                   <option value="todos">Visitantes e Prestadores</option>
@@ -591,6 +591,18 @@
                   <option value="ativos_e_buscas">Ativos (e histórico ao buscar)</option>
                   <option value="ativo">Apenas ativos</option>
                   <option value="saiu">Apenas que já saíram</option>
+                </select>
+
+                <select id="filtroPorteiroCadastro"
+                  class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                  <option value="todos">Todos os porteiros</option>
+                  <option value="Gabriel">Gabriel</option>
+                  <option value="Moisés">Moisés</option>
+                  <option value="Wesley">Wesley</option>
+                  <option value="Roberto">Roberto</option>
+                  <option value="Clóvis">Clóvis</option>
+                  <option value="Claus Ivan">Claus Ivan</option>
+                  <option value="Adalberto">Adalberto</option>
                 </select>
 
                 <input type="text" id="buscaCadastro" placeholder="Buscar RG, CPF, placa ou porteiro..."
@@ -1078,6 +1090,7 @@
     const btnLimparCadastro = document.getElementById('btnLimparCadastro');
     const filtroTipoCadastroInput = document.getElementById('filtroTipoCadastro');
     const filtroStatusCadastroInput = document.getElementById('filtroStatusCadastro');
+    const filtroPorteiroCadastroInput = document.getElementById('filtroPorteiroCadastro');
     const buscaCadastroInput = document.getElementById('buscaCadastro');
     const listaCadastrosEl = document.getElementById('listaCadastros');
 
@@ -2446,16 +2459,23 @@
 
       const tipoFiltro = filtroTipoCadastroInput.value;
       const statusFiltro = filtroStatusCadastroInput.value;
+      const porteiroFiltro = (filtroPorteiroCadastroInput.value || 'todos').toLowerCase();
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
       const termoLimpo = normalizarCodigo(termo);
+      const haFiltroAtivo = Boolean(termo) || porteiroFiltro !== 'todos';
 
       const filtrados = baseCompleta.filter(item => {
         const bateTipo = tipoFiltro === 'todos' || item.tipo === tipoFiltro;
         if (!bateTipo) return false;
 
+        const porteiroItem = (item.autorizadoPor || 'Portaria').toLowerCase();
+        if (porteiroFiltro !== 'todos' && porteiroItem !== porteiroFiltro) {
+          return false;
+        }
+
         const jaSaiu = item.saiu === true;
 
-        if (!termo) {
+        if (!haFiltroAtivo) {
           if (statusFiltro === 'ativo') return !jaSaiu;
           if (statusFiltro === 'saiu') return jaSaiu;
           return !jaSaiu;
@@ -2463,6 +2483,8 @@
 
         if (statusFiltro === 'ativo' && jaSaiu) return false;
         if (statusFiltro === 'saiu' && !jaSaiu) return false;
+
+        if (!termo) return true;
 
         const camposTexto = [
           item.nome,
@@ -2473,7 +2495,8 @@
           item.placa,
           item.tipo,
           item.observacao,
-          item.autorizadoPor
+          item.autorizadoPor,
+          item.baixaPor
         ].join(' ').toLowerCase();
 
         const camposLimpos = normalizarCodigo([
@@ -2486,8 +2509,8 @@
       });
 
       if (filtrados.length === 0) {
-        const mensagemVazia = termo
-          ? 'Nenhum cadastro encontrado para esse RG, CPF, placa ou porteiro.'
+        const mensagemVazia = haFiltroAtivo
+          ? 'Nenhum cadastro encontrado para esse porteiro, RG, CPF ou placa.'
           : (statusFiltro === 'saiu'
               ? 'Nenhum cadastro com saída registrada no momento.'
               : 'Nenhum visitante ou prestador ativo no momento.');
@@ -2675,6 +2698,7 @@
 
     filtroTipoCadastroInput.addEventListener('change', renderizarCadastros);
     filtroStatusCadastroInput.addEventListener('change', renderizarCadastros);
+    filtroPorteiroCadastroInput.addEventListener('change', renderizarCadastros);
     buscaCadastroInput.addEventListener('input', renderizarCadastros);
 
     // ==========================================================
