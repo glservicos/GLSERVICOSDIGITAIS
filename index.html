@@ -15,45 +15,57 @@
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ========================================================== -->
-  <!-- TELA DE LOGIN (USUÁRIO E SENHA)                            -->
+  <!-- TELA DE LOGIN (CLIQUE NO NOME + DIGITE SOMENTE A SENHA)    -->
   <!-- ========================================================== -->
   <div id="telaLogin" class="min-h-screen flex items-center justify-center bg-slate-900 px-4 py-8">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-md">
           <i class="fas fa-building-shield"></i>
         </div>
         <h1 class="text-2xl font-extrabold text-slate-900">Portaria Digital</h1>
-        <p class="text-xs sm:text-sm text-slate-500">Entre com seu usuário e senha para acessar o sistema</p>
+        <p class="text-xs sm:text-sm text-slate-500">Clique no seu nome e digite somente a senha para entrar</p>
       </div>
 
-      <div id="erroLogin" class="hidden rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-2.5 text-xs sm:text-sm font-semibold">
-        Usuário ou senha inválidos. Verifique e tente novamente.
+      <!-- 1. LISTA CLICÁVEL COM TODOS OS NOMES -->
+      <div class="space-y-2">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Selecione seu nome:</p>
+        <div id="listaNomesLogin" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
+          <!-- Renderizado via JS -->
+        </div>
       </div>
 
-      <form id="formLogin" class="space-y-4">
-        <div>
-          <label for="usuarioLogin" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-            Usuário *
-          </label>
-          <input type="text" id="usuarioLogin" required autocomplete="username" placeholder="Ex: antonio, andre, luis..."
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+      <!-- 2. CAMPO DE SENHA MANUAL (APARECE AO CLICAR NO NOME) -->
+      <div id="painelSenhaLogin" class="hidden pt-3 border-t border-slate-200 space-y-3">
+        <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl px-3.5 py-2">
+          <span class="text-xs font-semibold text-blue-900">
+            Entrando como: <strong id="nomeUsuarioSelecionadoLogin" class="font-extrabold"></strong>
+          </span>
+          <button type="button" onclick="limparSelecaoNomeLogin()" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
+            Trocar nome
+          </button>
         </div>
 
-        <div>
-          <label for="senhaLogin" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-            Senha *
-          </label>
-          <input type="password" id="senhaLogin" required autocomplete="current-password" placeholder="Digite sua senha"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+        <div id="erroLogin" class="hidden rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-2.5 text-xs sm:text-sm font-semibold">
+          Senha incorreta. Tente novamente.
         </div>
 
-        <button type="submit"
-          class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2 cursor-pointer">
-          <i class="fas fa-sign-in-alt"></i>
-          <span>Entrar no Sistema</span>
-        </button>
-      </form>
+        <form id="formLogin" class="space-y-3.5">
+          <div>
+            <label for="senhaLogin" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+              Senha *
+            </label>
+            <input type="password" id="senhaLogin" required autocomplete="current-password" placeholder="Digite sua senha"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+          </div>
+
+          <button type="submit"
+            class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2 cursor-pointer">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Entrar no Sistema</span>
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -594,7 +606,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Parte de Autorizações</span>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Escrever e Enviar Autorização para a Portaria</h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Escreva quem vai vir (prestador, corretor, engenheiro etc.) e o apartamento. Chega como alerta na tela do porteiro até ele marcar como vista ou limpar.
+                Preencha os dados da autorização e o apartamento. Chega como alerta na tela do porteiro até ele marcar como vista ou limpar.
               </p>
             </div>
             <button type="button" id="btnLimparAutorizacao" class="text-xs text-slate-500 hover:text-slate-800 underline">
@@ -603,18 +615,6 @@
           </div>
 
           <form id="formAutorizacaoAdmin" class="space-y-3.5">
-            <div>
-              <label for="textoRapidoAutorizacao" class="block text-xs sm:text-sm font-extrabold text-blue-900 mb-1">
-                Autorização Rápida (escreva o prestador/visitante e o apartamento) *
-              </label>
-              <input type="text" id="textoRapidoAutorizacao" required
-                placeholder="Ex: Prestador de manutenção / nome para o Apto 102 Bloco A"
-                class="w-full px-3 py-2 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
-              <p class="text-[11px] text-slate-500 mt-0.5">
-                Você pode escrever direto aqui ou complementar nos campos abaixo (Tipo / Função, Nome, Apartamento, Bloco, Documento ou Veículo).
-              </p>
-            </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label for="funcaoAutorizacao" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
@@ -626,9 +626,9 @@
 
               <div>
                 <label for="nomeAutorizado" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                  Nome do Prestador / Pessoa
+                  Nome do Prestador / Pessoa *
                 </label>
-                <input type="text" id="nomeAutorizado" placeholder="Se não colocar aqui, puxa do texto acima"
+                <input type="text" id="nomeAutorizado" required placeholder="Ex: João da Manutenção"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
@@ -917,6 +917,7 @@
       .map(([chave, conta]) => ({ usuario: chave, nomeExibicao: conta.nomeExibicao }));
 
     let usuarioAtivo = null;
+    let chaveNomeLoginSelecionado = '';
     let abaAtual = 'portaria_acessos';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
@@ -924,9 +925,11 @@
     let moradorSubstituirId = null;
 
     const telaLogin = document.getElementById('telaLogin');
+    const listaNomesLogin = document.getElementById('listaNomesLogin');
+    const painelSenhaLogin = document.getElementById('painelSenhaLogin');
+    const nomeUsuarioSelecionadoLogin = document.getElementById('nomeUsuarioSelecionadoLogin');
     const erroLogin = document.getElementById('erroLogin');
     const formLogin = document.getElementById('formLogin');
-    const usuarioLoginInput = document.getElementById('usuarioLogin');
     const senhaLoginInput = document.getElementById('senhaLogin');
 
     const sistemaPrincipal = document.getElementById('sistemaPrincipal');
@@ -984,7 +987,6 @@
     const relogioAtualEl = document.getElementById('relogioAtual');
 
     const formAutorizacaoAdmin = document.getElementById('formAutorizacaoAdmin');
-    const textoRapidoAutorizacaoInput = document.getElementById('textoRapidoAutorizacao');
     const funcaoAutorizacaoInput = document.getElementById('funcaoAutorizacao');
     const nomeAutorizadoInput = document.getElementById('nomeAutorizado');
     const docAutorizadoInput = document.getElementById('docAutorizado');
@@ -1044,29 +1046,44 @@
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
 
-    function normalizarChaveUsuario(valor) {
-      return String(valor || '')
-        .trim()
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]/g, '');
+    function renderizarListaNomesLogin() {
+      listaNomesLogin.innerHTML = Object.entries(USUARIOS_PERMITIDOS).map(([chave, conta]) => {
+        const selecionado = chaveNomeLoginSelecionado === chave;
+        const estilo = selecionado
+          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+          : (conta.perfil === 'admin'
+              ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300'
+              : 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200 hover:border-blue-300');
+
+        return `
+          <button type="button" onclick="selecionarNomeLogin('${chave}')"
+            class="px-3 py-2 rounded-xl border text-xs font-bold text-left transition flex items-center gap-1.5 cursor-pointer ${estilo}">
+            <i class="fas ${conta.perfil === 'admin' ? 'fa-user-shield' : 'fa-user'} text-[11px] shrink-0"></i>
+            <span class="truncate">${escapeHTML(conta.nomeExibicao)}</span>
+          </button>
+        `;
+      }).join('');
     }
 
-    function resolverUsuarioPorEntrada(entrada) {
-      const limpa = normalizarChaveUsuario(entrada);
-      if (!limpa) return '';
-      if (USUARIOS_PERMITIDOS[limpa]) return limpa;
+    window.selecionarNomeLogin = function(chave) {
+      const conta = USUARIOS_PERMITIDOS[chave];
+      if (!conta) return;
+      chaveNomeLoginSelecionado = chave;
+      renderizarListaNomesLogin();
+      nomeUsuarioSelecionadoLogin.textContent = conta.nomeExibicao;
+      erroLogin.classList.add('hidden');
+      senhaLoginInput.value = '';
+      painelSenhaLogin.classList.remove('hidden');
+      setTimeout(() => senhaLoginInput.focus(), 40);
+    };
 
-      const encontrados = Object.entries(USUARIOS_PERMITIDOS).filter(([chave, conta]) => {
-        const chaveNorm = normalizarChaveUsuario(chave);
-        const nomeNorm = normalizarChaveUsuario(conta.nomeExibicao);
-        const primeiroNome = nomeNorm.split(/\s+/)[0] || '';
-        return chaveNorm === limpa || nomeNorm === limpa || primeiroNome === limpa;
-      });
-
-      return encontrados.length === 1 ? encontrados[0][0] : '';
-    }
+    window.limparSelecaoNomeLogin = function() {
+      chaveNomeLoginSelecionado = '';
+      senhaLoginInput.value = '';
+      erroLogin.classList.add('hidden');
+      painelSenhaLogin.classList.add('hidden');
+      renderizarListaNomesLogin();
+    };
 
     function alternarCamposVeiculoMorador(marcado) {
       if (marcado) {
@@ -1326,7 +1343,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
-                <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(aut.textoRapido || aut.nome)}</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(aut.nome)}</span>
               </div>
               <span class="text-[11px] font-bold ${detalhes.length > 0 ? 'text-emerald-700' : 'text-amber-700'}">
                 ${detalhes.length > 0 ? `${detalhes.length} de ${LISTA_PORTEIROS.length} porteiros visualizaram` : 'Aguardando visualização dos porteiros'}
@@ -1403,8 +1420,7 @@
               </div>
 
               <div class="text-sm text-slate-800 space-y-0.5">
-                ${aut.textoRapido ? `<div class="font-bold text-blue-950">${escapeHTML(aut.textoRapido)}</div>` : ''}
-                ${aut.nome ? `<div class="${aut.textoRapido ? 'text-xs text-slate-700' : ''}"><strong>Nome:</strong> ${escapeHTML(aut.nome)}</div>` : ''}
+                <div><strong>Nome:</strong> ${escapeHTML(aut.nome)}</div>
                 ${aut.documento ? `<div class="text-xs text-slate-600"><strong>RG / CPF:</strong> ${escapeHTML(aut.documento)}</div>` : ''}
                 ${(aut.veiculo || aut.placa) ? `
                   <div class="text-xs text-slate-600">
@@ -1456,14 +1472,13 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="bg-blue-100 text-blue-800 font-bold text-xs px-2.5 py-0.5 rounded-lg">${escapeHTML(aut.funcao)}</span>
                   <span class="bg-slate-900 text-white font-bold text-xs px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
-                  <strong class="text-slate-900">${escapeHTML(aut.textoRapido || aut.nome)}</strong>
+                  <strong class="text-slate-900">${escapeHTML(aut.nome)}</strong>
                   ${pendente
                     ? `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Em alerta na portaria</span>`
                     : `<span class="bg-slate-200 text-slate-700 text-[11px] font-semibold px-2 py-0.5 rounded-full">Limpa / Concluída</span>`
                   }
                 </div>
                 <div class="text-xs text-slate-600">
-                  ${aut.nome && aut.textoRapido ? `<strong>Nome:</strong> ${escapeHTML(aut.nome)} • ` : ''}
                   ${aut.documento ? `<strong>RG/CPF:</strong> ${escapeHTML(aut.documento)} • ` : ''}
                   ${aut.observacao ? `<strong>Obs.:</strong> ${escapeHTML(aut.observacao)}` : 'Autorizada pela Administração'}
                 </div>
@@ -1517,37 +1532,22 @@
         return;
       }
 
-      const textoRapido = textoRapidoAutorizacaoInput.value.trim();
       const funcao = funcaoAutorizacaoInput.value.trim() || 'Autorização';
-      const nomeInformado = nomeAutorizadoInput.value.trim();
+      const nome = nomeAutorizadoInput.value.trim();
       const documento = docAutorizadoInput.value.trim();
-      let apartamento = aptoAutorizadoInput.value.trim();
-      let bloco = normalizarBlocoSelecionavel(blocoAutorizadoInput.value);
+      const apartamento = aptoAutorizadoInput.value.trim();
+      const bloco = normalizarBlocoSelecionavel(blocoAutorizadoInput.value);
       const veiculo = veiculoAutorizadoInput.value.trim();
       const placa = placaAutorizadoInput.value.trim().toUpperCase();
       const observacao = obsAutorizadoInput.value.trim();
 
-      if (!apartamento && textoRapido) {
-        const matchApto = textoRapido.match(/(?:apto|apartamento|ap\.?)\s*([0-9a-zA-Z-]+)/i);
-        if (matchApto) {
-          apartamento = matchApto[1];
-        }
-      }
-
-      if (textoRapido && /\bbloco\s*b\b|\btorre\s*b\b/i.test(textoRapido)) {
-        bloco = 'Bloco B';
-      }
-
-      const nome = nomeInformado || textoRapido;
-
-      if (!textoRapido && !nome) {
-        mostrarAlerta('Escreva a autorização no campo ou informe o nome.', 'aviso');
+      if (!nome) {
+        mostrarAlerta('Informe o nome do prestador ou pessoa.', 'aviso');
         return;
       }
 
       const novaAut = {
         id: 'aut_' + Date.now(),
-        textoRapido,
         funcao,
         nome,
         documento,
@@ -1566,9 +1566,7 @@
       salvarAutorizacoesAdmin(atualizadas);
 
       const unidadeLabel = formatarAptoComBloco(novaAut.apartamento, bloco);
-      const descricaoNotif = textoRapido
-        ? `${unidadeLabel}: ${textoRapido}${observacao ? ' (' + observacao + ')' : ''}`
-        : `${unidadeLabel}: ${funcao} "${nome}" autorizado pela Administração.${observacao ? ' Obs: ' + observacao : ''}`;
+      const descricaoNotif = `${unidadeLabel}: ${funcao} "${nome}" autorizado pela Administração.${observacao ? ' Obs: ' + observacao : ''}`;
 
       criarNotificacaoParaPorteiros(
         `Autorização: ${funcao} — ${nome}`,
@@ -1866,22 +1864,19 @@
       atualizarEstadoAbasNavegacao(false);
       sistemaPrincipal.classList.add('hidden');
       telaLogin.classList.remove('hidden');
-      usuarioLoginInput.value = '';
-      senhaLoginInput.value = '';
-      erroLogin.classList.add('hidden');
-      usuarioLoginInput.focus();
+      limparSelecaoNomeLogin();
     };
 
     formLogin.addEventListener('submit', (e) => {
       e.preventDefault();
-      const chaveEncontrada = resolverUsuarioPorEntrada(usuarioLoginInput.value);
+      const conta = chaveNomeLoginSelecionado ? USUARIOS_PERMITIDOS[chaveNomeLoginSelecionado] : null;
       const pass = String(senhaLoginInput.value || '').trim();
-      const conta = chaveEncontrada ? USUARIOS_PERMITIDOS[chaveEncontrada] : null;
 
       if (conta && conta.senha === pass) {
-        ativarSessao(chaveEncontrada);
+        ativarSessao(chaveNomeLoginSelecionado);
       } else {
         erroLogin.classList.remove('hidden');
+        senhaLoginInput.focus();
       }
     });
 
@@ -2963,6 +2958,7 @@
 
     buscaMoradorInput.addEventListener('input', renderizarMoradores);
 
+    renderizarListaNomesLogin();
     resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
