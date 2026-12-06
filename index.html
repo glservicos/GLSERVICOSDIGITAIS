@@ -824,6 +824,48 @@
                 </div>
               </div>
 
+              <!-- OPÇÃO DE MARCAR SE O MORADOR TEM VEÍCULO (CARRO / MOTO) -->
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+                <label class="flex items-center space-x-2.5 text-sm font-bold text-slate-800 cursor-pointer select-none">
+                  <input type="checkbox" id="possuiVeiculoMorador"
+                    class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                  <i class="fas fa-car text-emerald-700"></i>
+                  <span>Marcar se o morador possui veículo (Carro / Moto)</span>
+                </label>
+                <p class="text-[11px] text-slate-500 pl-6">
+                  Marque apenas se o morador tiver veículo. Se não tiver, deixe desmarcado.
+                </p>
+
+                <div id="camposVeiculoMorador" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                  <div>
+                    <label for="tipoVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
+                      Tipo de Veículo
+                    </label>
+                    <select id="tipoVeiculoMorador"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold">
+                      <option value="Carro">Carro</option>
+                      <option value="Moto">Moto</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="modeloVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
+                      Modelo / Cor
+                    </label>
+                    <input type="text" id="modeloVeiculoMorador" placeholder="Ex: Onix Prata / CG 160"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                  </div>
+
+                  <div>
+                    <label for="placaVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
+                      Placa do Veículo
+                    </label>
+                    <input type="text" id="placaVeiculoMorador" placeholder="Ex: ABC-1D23"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
+                  </div>
+                </div>
+              </div>
+
               <div>
                 <label for="obsMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
                   Dados do Morador / Observação
@@ -843,8 +885,8 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <h3 class="text-base font-bold text-slate-900">Moradores e WhatsApps Cadastrados pela Administração</h3>
-              <input type="text" id="buscaMorador" placeholder="Filtrar apto, nome ou número..."
-                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-60">
+              <input type="text" id="buscaMorador" placeholder="Filtrar apto, nome, número ou placa..."
+                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-64">
             </div>
 
             <div id="listaMoradores" class="divide-y divide-slate-100"></div>
@@ -1021,11 +1063,49 @@
     const aptoMoradorCadInput = document.getElementById('aptoMoradorCad');
     const blocoMoradorCadInput = document.getElementById('blocoMoradorCad');
     const rgCpfMoradorCadInput = document.getElementById('rgCpfMoradorCad');
+    const possuiVeiculoMoradorCheckbox = document.getElementById('possuiVeiculoMorador');
+    const camposVeiculoMoradorDiv = document.getElementById('camposVeiculoMorador');
+    const tipoVeiculoMoradorSelect = document.getElementById('tipoVeiculoMorador');
+    const modeloVeiculoMoradorInput = document.getElementById('modeloVeiculoMorador');
+    const placaVeiculoMoradorInput = document.getElementById('placaVeiculoMorador');
     const obsMoradorCadInput = document.getElementById('obsMoradorCad');
     const btnSalvarMorador = document.getElementById('btnSalvarMorador');
     const btnLimparMorador = document.getElementById('btnLimparMorador');
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
+
+    function alternarCamposVeiculoMorador(marcado) {
+      if (marcado) {
+        camposVeiculoMoradorDiv.classList.remove('hidden');
+        camposVeiculoMoradorDiv.classList.add('grid');
+      } else {
+        camposVeiculoMoradorDiv.classList.add('hidden');
+        camposVeiculoMoradorDiv.classList.remove('grid');
+        tipoVeiculoMoradorSelect.value = 'Carro';
+        modeloVeiculoMoradorInput.value = '';
+        placaVeiculoMoradorInput.value = '';
+      }
+    }
+
+    possuiVeiculoMoradorCheckbox.addEventListener('change', () => {
+      alternarCamposVeiculoMorador(possuiVeiculoMoradorCheckbox.checked);
+    });
+
+    function resetarFormMorador() {
+      formMorador.reset();
+      blocoMoradorCadInput.value = 'Bloco A';
+      possuiVeiculoMoradorCheckbox.checked = false;
+      alternarCamposVeiculoMorador(false);
+    }
+
+    function formatarResumoVeiculoMorador(m) {
+      if (!m || !m.possuiVeiculo) return '';
+      const partes = [];
+      if (m.tipoVeiculo) partes.push(m.tipoVeiculo);
+      if (m.modeloVeiculo) partes.push(m.modeloVeiculo);
+      if (m.placaVeiculo) partes.push(`Placa: ${String(m.placaVeiculo).toUpperCase()}`);
+      return partes.join(' • ') || 'Veículo cadastrado';
+    }
 
     function normalizarBlocoSelecionavel(blocoValor) {
       const limpo = String(blocoValor || '').trim().toUpperCase();
@@ -2665,6 +2745,10 @@
       const apartamento = aptoMoradorCadInput.value.trim();
       const bloco = normalizarBlocoSelecionavel(blocoMoradorCadInput.value);
       const rgCpf = rgCpfMoradorCadInput.value.trim();
+      const possuiVeiculo = possuiVeiculoMoradorCheckbox.checked;
+      const tipoVeiculo = possuiVeiculo ? tipoVeiculoMoradorSelect.value : '';
+      const modeloVeiculo = possuiVeiculo ? modeloVeiculoMoradorInput.value.trim() : '';
+      const placaVeiculo = possuiVeiculo ? placaVeiculoMoradorInput.value.trim().toUpperCase() : '';
       const observacao = obsMoradorCadInput.value.trim();
 
       if (!nome || !numero || !apartamento) {
@@ -2687,6 +2771,10 @@
         apartamento,
         bloco,
         rgCpf,
+        possuiVeiculo,
+        tipoVeiculo,
+        modeloVeiculo,
+        placaVeiculo,
         observacao,
         criadoEm: new Date().toISOString()
       };
@@ -2694,20 +2782,22 @@
       lista.unshift(novoMorador);
       salvarMoradores(lista);
       renderizarMoradores();
-      formMorador.reset();
-      blocoMoradorCadInput.value = 'Bloco A';
+      resetarFormMorador();
       esconderAvisoAptoOcupado();
 
       const unidadeLabel = formatarAptoComBloco(apartamento, bloco);
+      const resumoVeic = formatarResumoVeiculoMorador(novoMorador);
+      const extraVeic = resumoVeic ? ` • Veículo: ${resumoVeic}` : '';
+
       if (moradorAntigo) {
         criarNotificacaoParaPorteiros(
           'Troca de morador e WhatsApp autorizada',
-          `${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}).`
+          `${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
         );
       } else {
         criarNotificacaoParaPorteiros(
           'Novo morador e WhatsApp cadastrado',
-          `${unidadeLabel}: ${nome} autorizado pela Administração (WhatsApp: ${numero}).`
+          `${unidadeLabel}: ${nome} autorizado pela Administração (WhatsApp: ${numero}${extraVeic}).`
         );
       }
 
@@ -2762,6 +2852,8 @@
       nomeMoradorCadInput.value = '';
       numeroMoradorCadInput.value = '';
       rgCpfMoradorCadInput.value = '';
+      possuiVeiculoMoradorCheckbox.checked = false;
+      alternarCamposVeiculoMorador(false);
       obsMoradorCadInput.value = '';
       moradorSubstituirId = alvo.id;
 
@@ -2781,6 +2873,7 @@
       const filtrados = todos.filter(m => {
         if (!termo) return true;
         const unidadeCompleta = formatarAptoComBloco(m.apartamento, m.bloco).toLowerCase();
+        const resumoVeic = formatarResumoVeiculoMorador(m).toLowerCase();
         return (
           unidadeCompleta.includes(termo) ||
           (m.nome || '').toLowerCase().includes(termo) ||
@@ -2788,6 +2881,7 @@
           (m.apartamento || '').toLowerCase().includes(termo) ||
           (m.bloco || '').toLowerCase().includes(termo) ||
           (m.rgCpf || '').toLowerCase().includes(termo) ||
+          resumoVeic.includes(termo) ||
           (m.observacao || '').toLowerCase().includes(termo)
         );
       });
@@ -2803,6 +2897,7 @@
 
       listaMoradoresEl.innerHTML = filtrados.map(m => {
         const unidade = formatarAptoComBloco(m.apartamento, m.bloco);
+        const resumoVeic = formatarResumoVeiculoMorador(m);
 
         return `
           <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2810,6 +2905,7 @@
               <div class="flex flex-wrap items-center gap-2">
                 <span class="bg-slate-900 text-white font-bold text-xs px-2.5 py-1 rounded-lg">${escapeHTML(unidade)}</span>
                 <strong class="text-slate-900">${escapeHTML(m.nome)}</strong>
+                ${resumoVeic ? `<span class="bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold px-2.5 py-0.5 rounded-full"><i class="fas fa-car mr-1"></i>${escapeHTML(resumoVeic)}</span>` : ''}
               </div>
               <div class="text-xs text-slate-600">
                 <strong>WhatsApp:</strong> <span class="font-semibold text-emerald-700">${escapeHTML(m.numero)}</span>
@@ -2836,8 +2932,7 @@
     }
 
     btnLimparMorador.addEventListener('click', () => {
-      formMorador.reset();
-      blocoMoradorCadInput.value = 'Bloco A';
+      resetarFormMorador();
       esconderAvisoAptoOcupado();
     });
 
