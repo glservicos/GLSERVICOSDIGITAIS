@@ -666,7 +666,7 @@
               <div>
                 <h2 class="text-base font-extrabold text-slate-900">Visualizações dos Porteiros (Retorno para Administração)</h2>
                 <p class="text-xs text-slate-500">
-                  Exclusivo da Administração: mostra quando cada porteiro apertou para marcar que visualizou a autorização.
+                  Exclusivo da Administração: mostra todos os porteiros que apertaram para visualizar ou marcar como vista cada autorização.
                 </p>
               </div>
             </div>
@@ -990,6 +990,10 @@
       admin:     { senha: 'adm2026', perfil: 'admin', nomeExibicao: 'Administração' }
     };
 
+    const LISTA_PORTEIROS = Object.entries(USUARIOS_PERMITIDOS)
+      .filter(([, conta]) => conta.perfil === 'porteiro')
+      .map(([chave, conta]) => ({ usuario: chave, nomeExibicao: conta.nomeExibicao }));
+
     let usuarioAtivo = null;
     let abaAtual = 'portaria_acessos';
     let dataRecebimentoAuto = '';
@@ -1261,15 +1265,29 @@
       const detalhesAtuais = Array.isArray(aut.detalhesVisualizacao) ? aut.detalhesVisualizacao : [];
 
       detalhesAtuais.forEach(item => {
-        if (!item || !item.usuario) return;
-        const chave = String(item.usuario).toLowerCase();
+        if (!item) return;
+        const chave = String(item.usuario || '').trim().toLowerCase();
         const conta = USUARIOS_PERMITIDOS[chave];
-        if (!conta || conta.perfil !== 'porteiro') return;
+        if (!chave || !conta || conta.perfil !== 'porteiro') return;
         mapa.set(chave, {
           usuario: chave,
           nomePorteiro: item.nomePorteiro || conta.nomeExibicao,
           visualizadoEm: item.visualizadoEm || aut.criadoEm || new Date().toISOString()
         });
+      });
+
+      const vistaPorLegado = Array.isArray(aut.vistaPor) ? aut.vistaPor : [];
+      vistaPorLegado.forEach(chaveBruta => {
+        const chave = String(chaveBruta || '').trim().toLowerCase();
+        const conta = USUARIOS_PERMITIDOS[chave];
+        if (!chave || !conta || conta.perfil !== 'porteiro') return;
+        if (!mapa.has(chave)) {
+          mapa.set(chave, {
+            usuario: chave,
+            nomePorteiro: conta.nomeExibicao,
+            visualizadoEm: aut.criadoEm || new Date().toISOString()
+          });
+        }
       });
 
       return Array.from(mapa.values());
@@ -1300,7 +1318,6 @@
         if (aut.id !== id) return aut;
         const detalhes = normalizarDetalhesVisualizacao(aut);
         const jaViu = detalhes.some(v => v.usuario === user);
-        const vistas = detalhes.map(v => v.usuario);
 
         if (!jaViu) {
           detalhes.push({
@@ -1308,13 +1325,12 @@
             nomePorteiro,
             visualizadoEm: agoraISO
           });
-          vistas.push(user);
           alterou = true;
         }
 
         return {
           ...aut,
-          vistaPor: vistas,
+          vistaPor: detalhes.map(v => v.usuario),
           detalhesVisualizacao: detalhes
         };
       });
@@ -1408,7 +1424,7 @@
       if (todasAutorizacoes.length === 0) {
         listaVisualizacoesAdminEl.innerHTML = `
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-xs text-slate-500">
-            Envie uma autorização para acompanhar quando cada porteiro apertar para marcar como vista.
+            Envie uma autorização para acompanhar quando cada porteiro apertar para visualizar ou marcar como vista.
           </div>
         `;
         return;
@@ -1417,6 +1433,7 @@
       listaVisualizacoesAdminEl.innerHTML = todasAutorizacoes.map(aut => {
         const unidade = formatarAptoComBloco(aut.apartamento, aut.bloco);
         const detalhes = normalizarDetalhesVisualizacao(aut);
+        const nomesPorteiros = detalhes.map(v => v.nomePorteiro).join(', ');
 
         return `
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2">
@@ -1425,26 +1442,29 @@
                 <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
                 <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(aut.textoRapido || aut.nome)}</span>
               </div>
-              <span class="text-[11px] font-semibold ${detalhes.length > 0 ? 'text-emerald-700' : 'text-amber-700'}">
-                ${detalhes.length > 0 ? `${detalhes.length} porteiro(s) marcaram como vista` : 'Aguardando confirmação de visualização'}
+              <span class="text-[11px] font-bold ${detalhes.length > 0 ? 'text-emerald-700' : 'text-amber-700'}">
+                ${detalhes.length > 0 ? `${detalhes.length} de ${LISTA_PORTEIROS.length} porteiros visualizaram` : 'Aguardando visualização dos porteiros'}
               </span>
             </div>
 
             ${detalhes.length > 0 ? `
-              <div class="space-y-1.5 pt-0.5">
+              <div class="text-xs font-bold text-slate-800 bg-white border border-slate-200 rounded-lg px-3 py-1.5">
+                Porteiros que visualizaram: <span class="text-emerald-700">${escapeHTML(nomesPorteiros)}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-0.5">
                 ${detalhes.map(v => `
-                  <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-lg px-3 py-1.5 text-xs">
+                  <div class="flex items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 text-emerald-950 rounded-lg px-3 py-1.5 text-xs">
                     <span class="font-bold">
                       <i class="fas fa-check-circle text-emerald-600 mr-1.5"></i>
-                      O porteiro <strong>${escapeHTML(v.nomePorteiro)}</strong> visualizou a sua autorização.
+                      ${escapeHTML(v.nomePorteiro)} visualizou
                     </span>
-                    <span class="text-[11px] text-emerald-800 font-medium">${escapeHTML(formatarDataHoraRegistro(v.visualizadoEm))}</span>
+                    <span class="text-[11px] text-emerald-800 font-medium shrink-0">${escapeHTML(formatarDataHoraRegistro(v.visualizadoEm))}</span>
                   </div>
                 `).join('')}
               </div>
             ` : `
               <div class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
-                Nenhum porteiro marcou esta autorização como vista ainda.
+                Nenhum porteiro apertou para visualizar esta autorização ainda.
               </div>
             `}
           </div>
@@ -1717,6 +1737,9 @@
 
       const atualizadas = obterNotificacoesAdmin().map(notif => {
         if (notif.id === id) {
+          if (notif.autorizacaoId) {
+            registrarCliqueVisualizacaoPorteiro(notif.autorizacaoId, true);
+          }
           const lidas = Array.isArray(notif.lidaPor) ? notif.lidaPor : [];
           if (!lidas.includes(user)) {
             return { ...notif, lidaPor: [...lidas, user] };
@@ -1727,6 +1750,7 @@
 
       salvarNotificacoesAdmin(atualizadas);
       renderizarNotificacoes();
+      renderizarAutorizacoes();
     };
 
     window.marcarTodasNotificacoesLidas = function() {
@@ -1735,6 +1759,9 @@
       if (!user || user === 'admin') return;
 
       const atualizadas = obterNotificacoesAdmin().map(notif => {
+        if (notif.autorizacaoId) {
+          registrarCliqueVisualizacaoPorteiro(notif.autorizacaoId, true);
+        }
         const lidas = Array.isArray(notif.lidaPor) ? notif.lidaPor : [];
         if (!lidas.includes(user)) {
           return { ...notif, lidaPor: [...lidas, user] };
@@ -1744,6 +1771,7 @@
 
       salvarNotificacoesAdmin(atualizadas);
       renderizarNotificacoes();
+      renderizarAutorizacoes();
     };
 
     window.alternarPainelNotificacoes = function() {
