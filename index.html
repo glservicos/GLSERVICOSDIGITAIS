@@ -150,24 +150,24 @@
         </div>
       </div>
 
-      <!-- Navegação entre Módulos (visível somente quando a Administração fizer login) -->
+      <!-- Navegação entre Módulos (visível quando um operador ou a Administração faz login) -->
       <div id="barraAbasNavegacao" class="hidden bg-slate-950/80 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 py-1.5 flex-wrap items-center justify-between">
           <div class="flex gap-2 flex-wrap">
-            <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
-              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-              <i class="fas fa-box-open"></i>
-              <span>Encomendas</span>
-            </button>
-
             <button type="button" id="abaPortariaAcessos" onclick="trocarAba('portaria_acessos')"
-              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition cursor-pointer">
               <i class="fas fa-door-open"></i>
               <span>Visitantes e Prestadores</span>
             </button>
 
+            <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+              <i class="fas fa-box-open"></i>
+              <span id="rotuloAbaEncomendas">Encomendas</span>
+            </button>
+
             <button type="button" id="abaAutorizacoes" onclick="trocarAba('autorizacoes')"
-              class="aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
               <i class="fas fa-key"></i>
               <span>Autorizações</span>
               <span id="badgeAbaAutorizacoes"
@@ -177,7 +177,7 @@
             </button>
 
             <button type="button" id="abaMoradores" onclick="trocarAba('moradores')"
-              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
               <i class="fas fa-users"></i>
               <span>Moradores</span>
             </button>
@@ -290,7 +290,7 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 2: VISITANTES E PRESTADORES                         -->
+      <!-- MÓDULO 2: VISITANTES E PRESTADORES (+ ENCOMENDAS NO FLUXO) -->
       <!-- ========================================================== -->
       <div id="secaoPortariaAcessos" class="space-y-5">
 
@@ -311,9 +311,16 @@
               </div>
             </div>
 
-            <button type="button" id="btnLimparCadastro" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
-              Limpar campos
-            </button>
+            <div class="flex items-center gap-3">
+              <button type="button" id="btnIrParaEncomendasPorteiro" onclick="irParaEncomendasDoPorteiro()"
+                class="hidden bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1.5 cursor-pointer">
+                <i class="fas fa-box-open"></i>
+                <span>Cadastrar Encomenda</span>
+              </button>
+              <button type="button" id="btnLimparCadastro" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
+                Limpar campos
+              </button>
+            </div>
           </div>
 
           <!-- Aviso de preenchimento automático do histórico -->
@@ -450,16 +457,16 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS (COM CAIXINHA E ENVIO WHATSAPP)      -->
+      <!-- MÓDULO 1: ENCOMENDAS (CADASTRO NO PORTEIRO / CONSULTA ADMIN) -->
       <!-- ========================================================== -->
       <div id="secaoEncomendas" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- Coluna Esquerda: Formulário de Cadastro (5 colunas) -->
-        <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <!-- Coluna Esquerda: Formulário de Cadastro (exclusivo do fluxo do porteiro) -->
+        <section id="painelCadastroEncomendaPorteiro" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
           <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
             <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
               <i class="fas fa-plus-circle text-blue-600"></i>
-              <span>Nova Encomenda</span>
+              <span>Nova Encomenda (Porteiro)</span>
             </h2>
             <button type="button" id="btnLimparForm" class="text-xs text-slate-500 hover:text-slate-800 underline">
               Limpar tudo
@@ -596,17 +603,17 @@
           </form>
         </section>
 
-        <!-- Coluna Direita: Lista de Encomendas Registradas (7 colunas) -->
-        <section class="lg:col-span-7 space-y-3">
+        <!-- Coluna Direita / Pesquisa de Encomendas (Porteiro + Pesquisa da Administração) -->
+        <section id="painelListaEncomendas" class="lg:col-span-7 space-y-3">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
-              <p class="text-xs text-slate-500">Salvas neste dispositivo • Reenvie pelo WhatsApp ou marque retirada com 1 clique</p>
+              <h2 id="tituloListaEncomendas" class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
+              <p id="subtituloListaEncomendas" class="text-xs text-slate-500">Pesquise encomendas por apartamento, morador, remetente ou porteiro</p>
             </div>
 
             <div class="flex items-center gap-2">
-              <input type="text" id="buscaEncomenda" placeholder="Buscar apto, morador, remetente ou porteiro..."
-                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-56">
+              <input type="text" id="buscaEncomenda" placeholder="Pesquisar apto, morador, remetente ou porteiro..."
+                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-64">
             </div>
           </div>
 
@@ -1016,6 +1023,7 @@
     const contadorMoradoresTopo = document.getElementById('contadorMoradoresTopo');
     const badgeAbaAutorizacoes = document.getElementById('badgeAbaAutorizacoes');
     const barraAbasNavegacao = document.getElementById('barraAbasNavegacao');
+    const rotuloAbaEncomendas = document.getElementById('rotuloAbaEncomendas');
 
     const wrapperSinoNotificacao = document.getElementById('wrapperSinoNotificacao');
     const btnSinoNotificacao = document.getElementById('btnSinoNotificacao');
@@ -1038,6 +1046,12 @@
     const secaoAutorizacoes = document.getElementById('secaoAutorizacoes');
     const secaoMoradores = document.getElementById('secaoMoradores');
     const subtituloPrincipal = document.getElementById('subtituloPrincipal');
+    const btnIrParaEncomendasPorteiro = document.getElementById('btnIrParaEncomendasPorteiro');
+
+    const painelCadastroEncomendaPorteiro = document.getElementById('painelCadastroEncomendaPorteiro');
+    const painelListaEncomendas = document.getElementById('painelListaEncomendas');
+    const tituloListaEncomendas = document.getElementById('tituloListaEncomendas');
+    const subtituloListaEncomendas = document.getElementById('subtituloListaEncomendas');
 
     const formEncomenda = document.getElementById('formEncomenda');
     const selecaoMoradorWhats = document.getElementById('selecaoMoradorWhats');
@@ -1405,6 +1419,11 @@
       painelNotificacoes.classList.add('hidden');
       trocarAba('autorizacoes');
       painelAutorizacoesPorteiro.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    window.irParaEncomendasDoPorteiro = function() {
+      if (!exigirOperadorAutenticado('abrir encomendas')) return;
+      trocarAba('encomendas');
     };
 
     function renderizarPainelVisualizacoesAdmin(todasAutorizacoes) {
@@ -1866,39 +1885,66 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === NOTIFICACOES_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY) {
+      if (e.key === NOTIFICACOES_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY) {
         renderizarNotificacoes();
         renderizarAutorizacoes();
         renderizarMoradores();
         atualizarListaSelecaoMoradores();
+        renderizarEncomendas();
         renderizarCadastros();
       }
     });
 
     function atualizarEstadoAbasNavegacao(autenticado) {
-      const ehAdmin = Boolean(autenticado && usuarioAtivo && usuarioAtivo.perfil === 'admin');
-      if (ehAdmin) {
-        barraAbasNavegacao.classList.remove('hidden');
-      } else {
+      if (!autenticado || !usuarioAtivo) {
         barraAbasNavegacao.classList.add('hidden');
+        return;
+      }
+
+      barraAbasNavegacao.classList.remove('hidden');
+      const ehAdmin = usuarioAtivo.perfil === 'admin';
+
+      abaPortariaAcessos.classList.remove('hidden');
+      abaEncomendas.classList.remove('hidden');
+
+      if (ehAdmin) {
+        rotuloAbaEncomendas.textContent = 'Pesquisar Encomendas';
+        abaAutorizacoes.classList.remove('hidden');
+        abaMoradores.classList.remove('hidden');
+      } else {
+        rotuloAbaEncomendas.textContent = 'Encomendas';
+        abaAutorizacoes.classList.add('hidden');
+        abaMoradores.classList.add('hidden');
       }
 
       const abas = document.querySelectorAll('.aba-navegacao');
       abas.forEach(btn => {
-        btn.disabled = !ehAdmin;
-        if (!ehAdmin) {
-          btn.setAttribute('aria-disabled', 'true');
-          btn.classList.add('cursor-not-allowed', 'opacity-50', 'pointer-events-none');
-        } else {
-          btn.removeAttribute('aria-disabled');
-          btn.classList.remove('cursor-not-allowed', 'opacity-50', 'pointer-events-none');
-        }
+        btn.disabled = false;
+        btn.removeAttribute('aria-disabled');
+        btn.classList.remove('cursor-not-allowed', 'opacity-50', 'pointer-events-none');
       });
+    }
+
+    function aplicarModoModuloEncomendas() {
+      const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
+      if (ehAdmin) {
+        painelCadastroEncomendaPorteiro.classList.add('hidden');
+        painelListaEncomendas.className = 'lg:col-span-12 space-y-3';
+        tituloListaEncomendas.textContent = 'Pesquisar Encomendas (Administração)';
+        subtituloListaEncomendas.textContent = 'Consulte e pesquise encomendas registradas por apartamento, morador, remetente ou porteiro';
+      } else {
+        painelCadastroEncomendaPorteiro.classList.remove('hidden');
+        painelListaEncomendas.className = 'lg:col-span-7 space-y-3';
+        tituloListaEncomendas.textContent = 'Encomendas Registradas';
+        subtituloListaEncomendas.textContent = 'Salvas neste dispositivo • Reenvie pelo WhatsApp ou marque retirada com 1 clique';
+      }
     }
 
     function aplicarBloqueioEscritaGeral() {
       const autenticado = Boolean(usuarioAtivo);
       atualizarEstadoAbasNavegacao(autenticado);
+      aplicarModoModuloEncomendas();
+
       const campos = document.querySelectorAll('.campo-editavel');
 
       campos.forEach(campo => {
@@ -1927,6 +1973,7 @@
       if (!autenticado) {
         bannerBloqueioEscrita.classList.remove('hidden');
         btnBloquearSessao.classList.add('hidden');
+        btnIrParaEncomendasPorteiro.classList.add('hidden');
         badgePerfilAtivo.textContent = 'Sem operador ativo';
         badgePerfilAtivo.className = 'bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs font-bold px-2.5 py-1 rounded-full';
         subtituloPerfilHeader.textContent = 'Bloqueado • Clique no seu nome e digite a senha para escrever';
@@ -1949,7 +1996,8 @@
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
-        subtituloPerfilHeader.textContent = 'Administração • Encomendas, Acessos, Autorizações e Moradores';
+        subtituloPerfilHeader.textContent = 'Administração • Acessos, Consulta de Encomendas, Autorizações e Moradores';
+        btnIrParaEncomendasPorteiro.classList.add('hidden');
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
         btnSalvarMorador.disabled = false;
@@ -1958,7 +2006,8 @@
         btnEnviarAutorizacao.classList.remove('opacity-50', 'cursor-not-allowed');
       } else {
         badgePerfilAtivo.textContent = `Porteiro: ${nomeOperadorAtual()}`;
-        subtituloPerfilHeader.textContent = `Operador logado: ${nomeOperadorAtual()} • Clique em outro nome para trocar de turno`;
+        subtituloPerfilHeader.textContent = `Operador logado: ${nomeOperadorAtual()} • Visitantes e Encomendas disponíveis`;
+        btnIrParaEncomendasPorteiro.classList.remove('hidden');
         avisoBloqueioMorador.classList.remove('hidden');
         avisoBloqueioAutorizacoes.classList.remove('hidden');
         btnSalvarMorador.disabled = true;
@@ -1984,7 +2033,7 @@
 
       const destinoAba = conta.perfil === 'admin'
         ? (opcoes.manterAbaAtual ? abaAtual : 'moradores')
-        : 'portaria_acessos';
+        : (opcoes.manterAbaAtual && ['portaria_acessos', 'encomendas'].includes(abaAtual) ? abaAtual : 'portaria_acessos');
 
       trocarAba(destinoAba);
       renderizarAutorizacoes();
@@ -2034,13 +2083,16 @@
 
     function estiloAba(ativa) {
       return ativa
-        ? 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition'
-        : 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        ? 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition cursor-pointer'
+        : 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer';
     }
 
     window.trocarAba = function(aba) {
       if (!usuarioAtivo) return;
-      const abaPermitida = usuarioAtivo.perfil === 'admin' ? aba : 'portaria_acessos';
+      const ehAdmin = usuarioAtivo.perfil === 'admin';
+      const abasPorteiro = ['portaria_acessos', 'encomendas'];
+      const abaPermitida = ehAdmin ? aba : (abasPorteiro.includes(aba) ? aba : 'portaria_acessos');
+
       abaAtual = abaPermitida;
       secaoEncomendas.classList.add('hidden');
       secaoPortariaAcessos.classList.add('hidden');
@@ -2051,6 +2103,8 @@
       abaPortariaAcessos.className = estiloAba(false);
       abaAutorizacoes.className = estiloAba(false);
       abaMoradores.className = estiloAba(false);
+
+      aplicarModoModuloEncomendas();
 
       if (abaPermitida === 'portaria_acessos') {
         secaoPortariaAcessos.classList.remove('hidden');
@@ -2069,6 +2123,7 @@
         secaoEncomendas.classList.remove('hidden');
         abaEncomendas.className = estiloAba(true);
         atualizarListaSelecaoMoradores();
+        renderizarEncomendas();
       }
       atualizarEstadoAbasNavegacao(true);
     };
@@ -2245,6 +2300,7 @@
     function renderizarEncomendas() {
       const todas = obterEncomendas();
       const termo = (buscaEncomendaInput.value || '').trim().toLowerCase();
+      const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
 
       const pendentes = todas.filter(item => item.status !== 'entregue').length;
       contadorPendentesEl.textContent = `${pendentes} ${pendentes === 1 ? 'pendente' : 'pendentes'}`;
@@ -2264,7 +2320,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
             <i class="fas fa-box text-3xl text-slate-300"></i>
             <p class="font-semibold text-slate-700">Nenhuma encomenda encontrada</p>
-            <p class="text-xs text-slate-500">Selecione na lista o apartamento / morador e registre a encomenda.</p>
+            <p class="text-xs text-slate-500">${ehAdmin ? 'Nenhuma encomenda corresponde à pesquisa.' : 'Selecione na lista o apartamento / morador e registre a encomenda.'}</p>
           </div>
         `;
         return;
@@ -2299,22 +2355,24 @@
             </div>
 
             <div class="pt-2 flex flex-wrap items-center gap-2">
-              <a href="${linkWhats}" target="whatsapp_web_portaria" rel="noopener noreferrer"
-                class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-                <i class="fab fa-whatsapp text-base"></i>
-                <span>WhatsApp</span>
-              </a>
+              ${!ehAdmin ? `
+                <a href="${linkWhats}" target="whatsapp_web_portaria" rel="noopener noreferrer"
+                  class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                  <i class="fab fa-whatsapp text-base"></i>
+                  <span>WhatsApp</span>
+                </a>
 
-              <button type="button" onclick="alternarStatus('${item.id}')"
-                class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-                <i class="fas ${entregue ? 'fa-undo' : 'fa-check-double'}"></i>
-                <span>${entregue ? 'Marcar Pendente' : 'Marcar Retirada'}</span>
-              </button>
+                <button type="button" onclick="alternarStatus('${item.id}')"
+                  class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                  <i class="fas ${entregue ? 'fa-undo' : 'fa-check-double'}"></i>
+                  <span>${entregue ? 'Marcar Pendente' : 'Marcar Retirada'}</span>
+                </button>
 
-              <button type="button" onclick="excluirEncomenda('${item.id}')" title="Excluir registro"
-                class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ml-auto">
-                <i class="fas fa-trash-alt"></i>
-              </button>
+                <button type="button" onclick="excluirEncomenda('${item.id}')" title="Excluir registro"
+                  class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ml-auto">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
@@ -2352,6 +2410,10 @@
     formEncomenda.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!exigirOperadorAutenticado('registrar encomenda')) return;
+      if (usuarioAtivo.perfil === 'admin') {
+        mostrarAlerta('O cadastro de encomendas é feito pelo porteiro.', 'aviso');
+        return;
+      }
 
       aplicarSelecaoMorador();
       capturarDataHoraAgora();
