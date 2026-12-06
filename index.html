@@ -158,29 +158,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-8">
-
-      <!-- Topo / Resumo Rápido -->
-      <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-800">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="space-y-2">
-            <span class="inline-flex items-center space-x-1.5 bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1 rounded-full border border-emerald-500/30">
-              <i class="fas fa-shield-halved"></i>
-              <span>Controle da Portaria e Administração</span>
-            </span>
-            <h1 id="tituloPrincipal" class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Registrar & Avisar Encomendas no WhatsApp
-            </h1>
-            <p id="subtituloPrincipal" class="text-slate-300 text-sm sm:text-base max-w-2xl">
-              Escolha entre <strong>Tirar foto</strong> na câmera ou <strong>Escolher arquivo</strong>. A data e a hora de recebimento são registradas automaticamente.
-            </p>
-          </div>
-          <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 text-xs sm:text-sm space-y-1 shrink-0">
-            <div class="text-slate-400">Horário do sistema:</div>
-            <div id="relogioAtual" class="font-bold text-emerald-400 text-sm sm:text-base">Carregando...</div>
-          </div>
-        </div>
-      </section>
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
       <!-- Banner de aviso rápido quando houver atualização ou autorização da Administração não vista -->
       <div id="bannerNotificacaoNaoLida" class="hidden rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 px-4 py-3.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -191,7 +169,7 @@
         <div class="flex items-center gap-2">
           <button type="button" onclick="irParaAutorizacoesPorteiro()"
             class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
-            Ver na tela de cadastro
+            Ver autorização
           </button>
           <button type="button" onclick="abrirNotificacoesPeloBanner()"
             class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
@@ -204,6 +182,205 @@
       <div id="alertaSistema" class="hidden rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
         <span id="alertaSistemaTexto"></span>
         <button type="button" onclick="ocultarAlerta()" class="text-xs underline opacity-80 hover:opacity-100">Fechar</button>
+      </div>
+
+      <!-- ========================================================== -->
+      <!-- MÓDULO 2: VISITANTES E PRESTADORES (CADASTRO NO TOPO)      -->
+      <!-- ========================================================== -->
+      <div id="secaoPortariaAcessos" class="hidden space-y-8">
+
+        <!-- 1. FORMULÁRIO DE CADASTRO PRINCIPAL NO TOPO -->
+        <section class="bg-white rounded-2xl border-2 border-blue-200 shadow-md p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">
+                <i class="fas fa-user-plus"></i>
+              </div>
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                  Cadastro de Visitante / Prestador de Serviço
+                </h1>
+                <p id="subtituloPrincipal" class="text-xs sm:text-sm text-slate-500">
+                  Preencha os dados para liberar o acesso na portaria.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" id="btnLimparCadastro" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
+              Limpar campos
+            </button>
+          </div>
+
+          <!-- Aviso de preenchimento automático do histórico ou autorização da admin -->
+          <div id="avisoAutoPreenchimento" class="hidden mb-4 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900 flex items-center justify-between gap-2">
+            <span id="avisoAutoPreenchimentoTexto" class="font-medium"></span>
+            <button type="button" id="btnDesvincularAuto" class="text-[11px] font-bold underline text-blue-700 hover:text-blue-900 shrink-0">
+              Novo registro separado
+            </button>
+          </div>
+
+          <form id="formCadastroPessoa" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="documentoPessoa" class="block text-sm font-bold text-slate-800 mb-1">
+                  RG ou CPF *
+                </label>
+                <input type="text" id="documentoPessoa" name="documentoPessoa" required placeholder="Digite o RG ou CPF"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                <p class="text-[11px] text-slate-500 mt-1">
+                  Ao digitar o RG/CPF ou a placa e passar para o próximo campo, os dados já cadastrados aparecem automaticamente.
+                </p>
+              </div>
+
+              <div>
+                <label for="tipoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Tipo de Acesso *
+                </label>
+                <select id="tipoPessoa" required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                  <option value="Visitante">Visitante</option>
+                  <option value="Prestador de Serviço">Prestador de Serviço</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+              <div>
+                <label for="nomePessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Nome Completo *
+                </label>
+                <input type="text" id="nomePessoa" required placeholder="Digite o nome completo"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              </div>
+
+              <!-- APARTAMENTO + BLOCO BEM PRÓXIMOS -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="aptoCadastro" class="text-sm font-semibold text-slate-700">
+                    Apartamento *
+                  </label>
+                  <label for="blocoCadastro" class="text-xs font-semibold text-slate-600">
+                    Bloco / Torre
+                  </label>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="aptoCadastro" required placeholder="Ex: 101"
+                    class="w-36 sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  <select id="blocoCadastro" aria-label="Bloco / Torre"
+                    class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
+                    <option value="Bloco A" selected>Bloco A</option>
+                    <option value="Bloco B">Bloco B</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="carroCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Carro / Moto (Modelo / Cor)
+                </label>
+                <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata ou CG 160"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              </div>
+
+              <div>
+                <label for="placaCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Placa do Veículo
+                </label>
+                <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+              </div>
+
+              <div>
+                <label for="obsCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Observação / Empresa (opcional)
+                </label>
+                <input type="text" id="obsCadastro" placeholder="Ex: Corretor, engenheiro, manutenção..."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-blue-600/20 transition duration-200 flex items-center justify-center space-x-2">
+              <i class="fas fa-save text-lg"></i>
+              <span>Salvar Entrada</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- 2. AUTORIZAÇÕES DA ADMINISTRAÇÃO LOGO ABAIXO DO CADASTRO -->
+        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-amber-400 bg-amber-50/90 shadow-sm p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i class="fas fa-bullhorn"></i>
+              </span>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>Autorizações da Administração (Corretor, Engenheiro, Vistoria...)</span>
+                  <span id="contadorAutorizacoesNaoVistas"
+                    class="hidden bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                    0 novas
+                  </span>
+                </h2>
+                <p class="text-xs text-amber-900">
+                  Ficam em alerta até você visualizar e clicar em <strong>Preencher cadastro</strong> ou <strong>Marcar como vista</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="listaAutorizacoesPorteiro" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <!-- 3. ENTRADAS, SAÍDAS E HISTÓRICO ABAIXO -->
+        <section class="space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
+                <p class="text-xs text-slate-500">Veja qual porteiro autorizou cada acesso • Filtre ou busque por porteiro, RG, CPF ou placa</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              <select id="filtroTipoCadastro"
+                class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="todos">Visitantes e Prestadores</option>
+                <option value="Visitante">Apenas Visitantes</option>
+                <option value="Prestador de Serviço">Apenas Prestadores de Serviço</option>
+              </select>
+
+              <select id="filtroStatusCadastro"
+                class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="ativos_e_buscas">Ativos (e histórico ao buscar)</option>
+                <option value="ativo">Apenas ativos</option>
+                <option value="saiu">Apenas que já saíram</option>
+              </select>
+
+              <select id="filtroPorteiroCadastro"
+                class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="todos">Todos os porteiros</option>
+                <option value="Gabriel">Gabriel</option>
+                <option value="Moisés">Moisés</option>
+                <option value="Wesley">Wesley</option>
+                <option value="Roberto">Roberto</option>
+                <option value="Clóvis">Clóvis</option>
+                <option value="Claus Ivan">Claus Ivan</option>
+                <option value="Adalberto">Adalberto</option>
+              </select>
+
+              <input type="text" id="buscaCadastro" placeholder="Buscar RG, CPF, placa ou porteiro..."
+                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+          </div>
+
+          <div id="listaCadastros" class="space-y-4"></div>
+        </section>
+
       </div>
 
       <!-- ========================================================== -->
@@ -429,195 +606,6 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 2: VISITANTES E PRESTADORES (PORTARIA)              -->
-      <!-- ========================================================== -->
-      <div id="secaoPortariaAcessos" class="hidden space-y-6">
-
-        <!-- ALERTA / NOTIFICAÇÃO DE AUTORIZAÇÕES DA ADMINISTRAÇÃO ATÉ O PORTEIRO VER -->
-        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-amber-400 bg-amber-50/90 shadow-sm p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
-                <i class="fas fa-bullhorn"></i>
-              </span>
-              <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                  <span>Autorizações da Administração (Corretor, Engenheiro, Vistoria...)</span>
-                  <span id="contadorAutorizacoesNaoVistas"
-                    class="hidden bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                    0 novas
-                  </span>
-                </h2>
-                <p class="text-xs text-amber-900">
-                  Ficam em alerta até você visualizar e clicar em <strong>Preencher cadastro</strong> ou <strong>Marcar como vista</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="listaAutorizacoesPorteiro" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Renderizado via JS -->
-          </div>
-        </section>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-          <!-- Coluna Esquerda: Formulário de Visitantes e Prestadores (5 colunas) -->
-          <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-              <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
-                <i class="fas fa-user-plus text-blue-600"></i>
-                <span>Novo Acesso (Visitante / Prestador)</span>
-              </h2>
-              <button type="button" id="btnLimparCadastro" class="text-xs text-slate-500 hover:text-slate-800 underline">
-                Limpar campos
-              </button>
-            </div>
-
-            <!-- Aviso de preenchimento automático do histórico ou autorização da admin -->
-            <div id="avisoAutoPreenchimento" class="hidden mb-4 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900 flex items-center justify-between gap-2">
-              <span id="avisoAutoPreenchimentoTexto" class="font-medium"></span>
-              <button type="button" id="btnDesvincularAuto" class="text-[11px] font-bold underline text-blue-700 hover:text-blue-900 shrink-0">
-                Novo registro separado
-              </button>
-            </div>
-
-            <form id="formCadastroPessoa" class="space-y-4">
-              <div>
-                <label for="documentoPessoa" class="block text-sm font-bold text-slate-800 mb-1">
-                  RG ou CPF *
-                </label>
-                <input type="text" id="documentoPessoa" name="documentoPessoa" required placeholder="Digite o RG ou CPF"
-                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
-                <p class="text-[11px] text-slate-500 mt-1">
-                  Ao digitar o RG/CPF ou a placa e passar para o próximo campo, os dados já cadastrados aparecem automaticamente.
-                </p>
-              </div>
-
-              <div>
-                <label for="tipoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
-                  Tipo de Acesso *
-                </label>
-                <select id="tipoPessoa" required
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
-                  <option value="Visitante">Visitante</option>
-                  <option value="Prestador de Serviço">Prestador de Serviço</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="nomePessoa" class="block text-sm font-semibold text-slate-700 mb-1">
-                  Nome Completo *
-                </label>
-                <input type="text" id="nomePessoa" required placeholder="Digite o nome completo"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-              </div>
-
-              <!-- APARTAMENTO + BLOCO BEM PRÓXIMOS -->
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label for="aptoCadastro" class="text-sm font-semibold text-slate-700">
-                    Apartamento *
-                  </label>
-                  <label for="blocoCadastro" class="text-xs font-semibold text-slate-600">
-                    Bloco / Torre
-                  </label>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <input type="text" id="aptoCadastro" required placeholder="Ex: 101"
-                    class="w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                  <select id="blocoCadastro" aria-label="Bloco / Torre"
-                    class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
-                    <option value="Bloco A" selected>Bloco A</option>
-                    <option value="Bloco B">Bloco B</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="carroCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
-                    Carro / Moto (Modelo / Cor)
-                  </label>
-                  <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata ou CG 160"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                </div>
-
-                <div>
-                  <label for="placaCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
-                    Placa do Veículo
-                  </label>
-                  <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
-                </div>
-              </div>
-
-              <div>
-                <label for="obsCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
-                  Observação / Empresa (opcional)
-                </label>
-                <input type="text" id="obsCadastro" placeholder="Ex: Corretor, engenheiro, manutenção..."
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-              </div>
-
-              <button type="submit"
-                class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-blue-600/20 transition duration-200 flex items-center justify-center space-x-2">
-                <i class="fas fa-save text-lg"></i>
-                <span>Salvar Entrada</span>
-              </button>
-            </form>
-          </section>
-
-          <!-- Coluna Direita: Lista de Visitantes e Prestadores (7 colunas) -->
-          <section class="lg:col-span-7 space-y-4">
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div>
-                  <h2 class="text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
-                  <p class="text-xs text-slate-500">Veja qual porteiro autorizou cada acesso • Filtre ou busque por porteiro, RG, CPF ou placa</p>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                <select id="filtroTipoCadastro"
-                  class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="todos">Visitantes e Prestadores</option>
-                  <option value="Visitante">Apenas Visitantes</option>
-                  <option value="Prestador de Serviço">Apenas Prestadores de Serviço</option>
-                </select>
-
-                <select id="filtroStatusCadastro"
-                  class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="ativos_e_buscas">Ativos (e histórico ao buscar)</option>
-                  <option value="ativo">Apenas ativos</option>
-                  <option value="saiu">Apenas que já saíram</option>
-                </select>
-
-                <select id="filtroPorteiroCadastro"
-                  class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="todos">Todos os porteiros</option>
-                  <option value="Gabriel">Gabriel</option>
-                  <option value="Moisés">Moisés</option>
-                  <option value="Wesley">Wesley</option>
-                  <option value="Roberto">Roberto</option>
-                  <option value="Clóvis">Clóvis</option>
-                  <option value="Claus Ivan">Claus Ivan</option>
-                  <option value="Adalberto">Adalberto</option>
-                </select>
-
-                <input type="text" id="buscaCadastro" placeholder="Buscar RG, CPF, placa ou porteiro..."
-                  class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-            </div>
-
-            <div id="listaCadastros" class="space-y-4"></div>
-          </section>
-
-        </div>
-
-      </div>
-
-      <!-- ========================================================== -->
       <!-- MÓDULO 3: ADMINISTRAÇÃO (ABAS: AUTORIZAÇÕES / MORADORES)  -->
       <!-- ========================================================== -->
       <div id="secaoAdministracao" class="hidden max-w-4xl mx-auto space-y-6">
@@ -661,7 +649,6 @@
             </div>
 
             <form id="formAutorizacaoAdmin" class="space-y-4">
-              <!-- CAMPINHO RÁPIDO PARA O ADMINISTRADOR ESCREVER LIVREMENTE PRESTADOR + APARTAMENTO -->
               <div>
                 <label for="textoRapidoAutorizacao" class="block text-sm font-extrabold text-blue-900 mb-1">
                   Autorização Rápida (escreva o prestador/visitante e o apartamento) *
@@ -707,7 +694,6 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
-                <!-- APARTAMENTO + BLOCO COLADOS -->
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <label for="aptoAutorizado" class="text-sm font-semibold text-slate-700">
@@ -781,7 +767,6 @@
               </button>
             </div>
 
-            <!-- Aviso quando o apartamento já tem morador -->
             <div id="avisoAptoOcupado" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3">
               <span id="avisoAptoOcupadoTexto" class="font-medium"></span>
               <button type="button" id="btnSubstituirMoradorApto"
@@ -792,7 +777,6 @@
 
             <form id="formMorador" class="space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-                <!-- APARTAMENTO + BLOCO COLADOS -->
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <label for="aptoMoradorCad" class="text-sm font-bold text-slate-800">
@@ -856,7 +840,6 @@
             </form>
           </div>
 
-          <!-- Lista simples para apagar morador antigo ou consultar -->
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <h3 class="text-base font-bold text-slate-900">Moradores e WhatsApps Cadastrados pela Administração</h3>
@@ -876,7 +859,7 @@
     <footer class="bg-slate-950 text-slate-400 py-6 px-4 border-t border-slate-800 text-center text-xs sm:text-sm mt-12">
       <div class="max-w-6xl mx-auto space-y-1">
         <p class="font-semibold text-slate-300">Portaria Digital — Encomendas e Cadastros</p>
-        <p class="text-slate-500">&copy; 2026 Todos os direitos reservados.</p>
+        <p class="text-slate-500">Horário atual: <span id="relogioAtual">--</span> • &copy; 2026 Todos os direitos reservados.</p>
       </div>
     </footer>
 
@@ -893,7 +876,6 @@
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
     const LIMPEZA_INICIAL_KEY = 'portaria_zerado_condominio_v1';
 
-    // Limpa uma única vez qualquer registro anterior feito por porteiro ou administração
     if (!localStorage.getItem(LIMPEZA_INICIAL_KEY)) {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CADASTROS_KEY);
@@ -904,7 +886,6 @@
       localStorage.setItem(LIMPEZA_INICIAL_KEY, 'ok');
     }
 
-    // Usuários e senhas individuais fixas
     const USUARIOS_PERMITIDOS = {
       gabriel:   { senha: '1010', perfil: 'porteiro', nomeExibicao: 'Gabriel' },
       moises:    { senha: '2020', perfil: 'porteiro', nomeExibicao: 'Moisés' },
@@ -937,7 +918,6 @@
     const contadorMoradoresTopo = document.getElementById('contadorMoradoresTopo');
     const badgeAbaAutorizacoes = document.getElementById('badgeAbaAutorizacoes');
 
-    // Elementos de Notificação (Sininho)
     const wrapperSinoNotificacao = document.getElementById('wrapperSinoNotificacao');
     const btnSinoNotificacao = document.getElementById('btnSinoNotificacao');
     const badgeNotificacaoSino = document.getElementById('badgeNotificacaoSino');
@@ -955,7 +935,6 @@
     const secaoEncomendas = document.getElementById('secaoEncomendas');
     const secaoPortariaAcessos = document.getElementById('secaoPortariaAcessos');
     const secaoAdministracao = document.getElementById('secaoAdministracao');
-    const tituloPrincipal = document.getElementById('tituloPrincipal');
     const subtituloPrincipal = document.getElementById('subtituloPrincipal');
 
     const subAbaAutorizacoesBtn = document.getElementById('subAbaAutorizacoes');
@@ -996,7 +975,6 @@
     const contadorCadastrosEl = document.getElementById('contadorCadastros');
     const relogioAtualEl = document.getElementById('relogioAtual');
 
-    // Autorizações da Administração
     const formAutorizacaoAdmin = document.getElementById('formAutorizacaoAdmin');
     const textoRapidoAutorizacaoInput = document.getElementById('textoRapidoAutorizacao');
     const funcaoAutorizacaoInput = document.getElementById('funcaoAutorizacao');
@@ -1092,9 +1070,6 @@
       }
     };
 
-    // ==========================================================
-    // AUTORIZAÇÕES PRÉVIAS DA ADMINISTRAÇÃO -> PORTEIROS
-    // ==========================================================
     function obterAutorizacoesAdmin() {
       try {
         return JSON.parse(localStorage.getItem(AUTORIZACOES_ADMIN_KEY)) || [];
@@ -1389,9 +1364,6 @@
       mostrarAlerta('Autorização enviada! Aparece em alerta na tela do porteiro até ele ver ou registrar.', 'sucesso');
     });
 
-    // ==========================================================
-    // SISTEMA DE NOTIFICAÇÕES (ADMINISTRAÇÃO -> PORTEIROS)
-    // ==========================================================
     function obterNotificacoesAdmin() {
       try {
         return JSON.parse(localStorage.getItem(NOTIFICACOES_ADMIN_KEY)) || [];
@@ -1665,21 +1637,16 @@
       if (aba === 'portaria_acessos') {
         secaoPortariaAcessos.classList.remove('hidden');
         abaPortariaAcessos.className = estiloAba(true);
-        tituloPrincipal.textContent = 'Visitantes e Prestadores de Serviço';
-        subtituloPrincipal.innerHTML = `Autorizações registradas com o usuário de <strong>${escapeHTML(nomeOperadorAtual())}</strong>. Confira os alertas da Administração acima e registre o acesso.`;
+        subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
         renderizarAutorizacoes();
       } else if (aba === 'administracao') {
         secaoAdministracao.classList.remove('hidden');
         abaAdministracao.className = estiloAba(true);
-        tituloPrincipal.textContent = 'Administração — Autorizações e Moradores';
-        subtituloPrincipal.innerHTML = 'Use a aba <strong>Autorizações (Admin)</strong> para enviar autorizações ou a aba <strong>Moradores e WhatsApp</strong> para gerenciar moradores.';
         renderizarAutorizacoes();
       } else {
         secaoEncomendas.classList.remove('hidden');
         abaEncomendas.className = estiloAba(true);
         atualizarListaSelecaoMoradores();
-        tituloPrincipal.textContent = 'Registrar & Avisar Encomendas no WhatsApp';
-        subtituloPrincipal.innerHTML = 'Selecione na lista o <strong>Apartamento / Morador / WhatsApp</strong>, preencha veículo/modelo/placa (se houver) e tire ou escolha a foto.';
       }
     };
 
@@ -1705,7 +1672,7 @@
     function atualizarRelogio() {
       const agora = new Date();
       relogioAtualEl.textContent = agora.toLocaleString('pt-BR', {
-        dateStyle: 'full',
+        dateStyle: 'short',
         timeStyle: 'short'
       });
     }
@@ -2261,9 +2228,6 @@
 
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
 
-    // ==========================================================
-    // VISITANTES E PRESTADORES (PORTARIA)
-    // ==========================================================
     function obterCadastrosAtivos() {
       try {
         return JSON.parse(localStorage.getItem(CADASTROS_KEY)) || [];
@@ -2640,9 +2604,6 @@
     filtroPorteiroCadastroInput.addEventListener('change', renderizarCadastros);
     buscaCadastroInput.addEventListener('input', renderizarCadastros);
 
-    // ==========================================================
-    // ADMINISTRAÇÃO — MORADORES (CADASTRO / TROCA / EXCLUSÃO)
-    // ==========================================================
     function obterMoradores() {
       try {
         return JSON.parse(localStorage.getItem(MORADORES_KEY)) || [];
@@ -2887,7 +2848,6 @@
 
     buscaMoradorInput.addEventListener('input', renderizarMoradores);
 
-    // Inicialização
     resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
