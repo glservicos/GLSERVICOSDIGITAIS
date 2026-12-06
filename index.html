@@ -78,9 +78,9 @@
         </div>
 
         <div class="flex items-center space-x-2 flex-wrap gap-y-1">
-          <!-- SININHO DE ALERTAS DA ADMINISTRAÇÃO / ZELADOR FRANCISCO -->
+          <!-- SININHO DE ALERTAS ATIVOS (PERMANECE ATÉ O ZELADOR EXCLUIR) -->
           <div id="wrapperSinoNotificacao" class="relative hidden">
-            <button type="button" id="btnSinoNotificacao" onclick="alternarPainelNotificacoes()" title="Alertas ativos (excluídos apenas pelo zelador Francisco / Administração)"
+            <button type="button" id="btnSinoNotificacao" onclick="alternarPainelNotificacoes()" title="Alertas ativos (permanecem até exclusão do zelador)"
               class="relative bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer">
               <i class="fas fa-bell text-sm"></i>
               <span id="badgeNotificacaoSino"
@@ -98,7 +98,7 @@
                   <span class="text-xs sm:text-sm font-extrabold">Alertas Ativos • Zelador Francisco</span>
                 </div>
                 <span class="text-[10px] font-bold uppercase tracking-wider bg-red-600/90 text-white px-2 py-0.5 rounded-full">
-                  Alerta Fixo
+                  Alerta
                 </span>
               </div>
 
@@ -173,15 +173,15 @@
           <span class="w-6 h-6 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
             <i class="fas fa-triangle-exclamation text-xs"></i>
           </span>
-          <span class="font-extrabold uppercase text-[11px] bg-red-600 text-white px-2 py-0.5 rounded-full">Alerta</span>
+          <span id="seloBannerTipo" class="font-extrabold uppercase text-[11px] bg-red-600 text-white px-2 py-0.5 rounded-full">Alerta</span>
           <span id="bannerNotificacaoTexto"></span>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="irParaAutorizacoesPorteiro()"
-            class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
+          <button type="button" id="btnAcaoBannerAutorizacao" onclick="irParaAutorizacoesPorteiro()"
+            class="hidden bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
             Ver autorização
           </button>
-          <button type="button" onclick="abrirNotificacoesPeloBanner()"
+          <button type="button" id="btnAcaoBannerAlerta" onclick="abrirNotificacoesPeloBanner()"
             class="bg-red-700 hover:bg-red-600 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
             Abrir alertas
           </button>
@@ -536,28 +536,28 @@
       <div id="secaoAutorizacoes" class="hidden max-w-4xl mx-auto space-y-5">
 
         <div id="avisoBloqueioAutorizacoes" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-3.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
-          <span>Enviar novas autorizações é exclusivo da <strong>Administração</strong>. Aqui na portaria você visualiza os alertas e faz o cadastro manual na aba <strong>Visitantes e Prestadores</strong>.</span>
+          <span>Enviar novas autorizações é exclusivo da <strong>Administração</strong>. Aqui na portaria você visualiza as autorizações e faz o cadastro manual na aba <strong>Visitantes e Prestadores</strong>.</span>
           <button type="button" onclick="sairDoSistema()" class="bg-amber-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
             Trocar para Administração
           </button>
         </div>
 
-        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-amber-400 bg-amber-50/90 shadow-sm p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2.5">
+        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-blue-300 bg-blue-50/70 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-200 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
-                <i class="fas fa-bullhorn"></i>
+              <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i class="fas fa-key"></i>
               </span>
               <div>
                 <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                  <span>Autorizações Pendentes para a Portaria</span>
+                  <span>Autorizações para a Portaria (Zelador Francisco)</span>
                   <span id="contadorAutorizacoesNaoVistas"
-                    class="hidden bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                    class="hidden bg-blue-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
                     0 novas
                   </span>
                 </h2>
-                <p class="text-xs text-amber-900">
-                  Ficam em alerta até você apertar <strong>Marcar como vista</strong> ou <strong>Limpar</strong>. O cadastro é feito manualmente pelo porteiro em <strong>Visitantes e Prestadores</strong>.
+                <p class="text-xs text-blue-950">
+                  Autorizações enviadas em nome do zelador <strong>Francisco</strong>. Você pode marcar como vista ou limpar após o cadastro em <strong>Visitantes e Prestadores</strong>.
                 </p>
               </div>
             </div>
@@ -598,7 +598,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Parte de Autorizações</span>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Escrever e Enviar Autorização para a Portaria</h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Preencha os dados da autorização e o apartamento. As autorizações saem no nome do zelador <strong>Francisco</strong> e chegam em alerta para a portaria.
+                Preencha os dados da autorização e o apartamento. Todas as autorizações saem no nome do zelador <strong>Francisco</strong>.
               </p>
             </div>
             <button type="button" id="btnLimparAutorizacao" class="text-xs text-slate-500 hover:text-slate-800 underline">
@@ -682,7 +682,7 @@
             <button type="submit" id="btnEnviarAutorizacao"
               class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
               <i class="fas fa-paper-plane"></i>
-              <span>Enviar Autorização (Francisco) e Alertar Portaria</span>
+              <span>Enviar Autorização (Francisco)</span>
             </button>
           </form>
 
@@ -937,7 +937,10 @@
     const painelNotificacoes = document.getElementById('painelNotificacoes');
     const listaNotificacoesPainel = document.getElementById('listaNotificacoesPainel');
     const bannerNotificacaoNaoLida = document.getElementById('bannerNotificacaoNaoLida');
+    const seloBannerTipo = document.getElementById('seloBannerTipo');
     const bannerNotificacaoTexto = document.getElementById('bannerNotificacaoTexto');
+    const btnAcaoBannerAutorizacao = document.getElementById('btnAcaoBannerAutorizacao');
+    const btnAcaoBannerAlerta = document.getElementById('btnAcaoBannerAlerta');
 
     const alertaSistema = document.getElementById('alertaSistema');
     const alertaSistemaTexto = document.getElementById('alertaSistemaTexto');
@@ -1248,7 +1251,7 @@
       });
 
       salvarAutorizacoesAdmin(atualizadas);
-      mostrarAlerta('Autorização limpa da lista pendente. Faça o cadastro manualmente na aba Visitantes e Prestadores.', 'sucesso');
+      mostrarAlerta('Autorização limpa da lista. Faça o cadastro manualmente na aba Visitantes e Prestadores.', 'sucesso');
     };
 
     window.concluirAutorizacaoAdmin = function(id) {
@@ -1366,7 +1369,7 @@
 
       if (pendentes.length === 0) {
         listaAutorizacoesPorteiroEl.innerHTML = `
-          <div class="col-span-full bg-white/80 rounded-xl border border-amber-200 p-4 text-center text-xs text-slate-600">
+          <div class="col-span-full bg-white/80 rounded-xl border border-blue-200 p-4 text-center text-xs text-slate-600">
             Nenhuma autorização pendente da Administração no momento.
           </div>
         `;
@@ -1379,10 +1382,11 @@
           const autorizadaPor = aut.autorizadoPor || RESPONSAVEL_AUTORIZACAO_ADMIN;
 
           return `
-            <div class="rounded-xl border-2 ${naoVista ? 'border-amber-500 bg-white ring-2 ring-amber-300/60' : 'border-amber-200 bg-white/95'} p-4 space-y-2.5 shadow-sm">
+            <div class="rounded-xl border-2 ${naoVista ? 'border-blue-500 bg-white ring-2 ring-blue-200/70' : 'border-blue-200 bg-white/95'} p-4 space-y-2.5 shadow-sm">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
-                  ${naoVista ? `<span class="bg-red-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">Alerta não visto</span>` : `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Marcado como visto</span>`}
+                  <span class="bg-blue-700 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">Autorização</span>
+                  ${naoVista ? `<span class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">Não vista</span>` : `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Vista</span>`}
                   <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(aut.funcao)}</span>
                   <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
                 </div>
@@ -1399,7 +1403,7 @@
                     ${aut.placa ? ` • <span class="font-mono font-bold uppercase">${escapeHTML(aut.placa)}</span>` : ''}
                   </div>
                 ` : ''}
-                ${aut.observacao ? `<div class="text-xs text-slate-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mt-1"><strong>Obs.:</strong> ${escapeHTML(aut.observacao)}</div>` : ''}
+                ${aut.observacao ? `<div class="text-xs text-slate-700 bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 mt-1"><strong>Obs.:</strong> ${escapeHTML(aut.observacao)}</div>` : ''}
               </div>
 
               ${(ehAdmin && visualizacoes.length > 0) ? `
@@ -1447,7 +1451,7 @@
                   <strong class="text-slate-900">${escapeHTML(aut.nome)}</strong>
                   <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded-full">Autorizado por: ${escapeHTML(autorizadaPor)}</span>
                   ${pendente
-                    ? `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Em alerta na portaria</span>`
+                    ? `<span class="bg-blue-100 text-blue-900 text-[11px] font-bold px-2 py-0.5 rounded-full">Autorização ativa</span>`
                     : `<span class="bg-slate-200 text-slate-700 text-[11px] font-semibold px-2 py-0.5 rounded-full">Limpa / Concluída</span>`
                   }
                 </div>
@@ -1541,17 +1545,18 @@
       salvarAutorizacoesAdmin(atualizadas);
 
       const unidadeLabel = formatarAptoComBloco(novaAut.apartamento, bloco);
-      const descricaoNotif = `${unidadeLabel}: ${funcao} "${nome}" autorizado por ${RESPONSAVEL_AUTORIZACAO_ADMIN}.${observacao ? ' Obs: ' + observacao : ''}`;
+      const descricaoAutorizacao = `${unidadeLabel}: ${funcao} "${nome}" autorizado por ${RESPONSAVEL_AUTORIZACAO_ADMIN}.${observacao ? ' Obs: ' + observacao : ''}`;
 
-      criarNotificacaoParaPorteiros(
-        `ALERTA (${RESPONSAVEL_AUTORIZACAO_ADMIN}): ${funcao} — ${nome}`,
-        descricaoNotif,
-        novaAut.id
-      );
+      criarRegistroNotificacao({
+        tipoRegistro: 'autorizacao',
+        titulo: `AUTORIZAÇÃO (${RESPONSAVEL_AUTORIZACAO_ADMIN}): ${funcao} — ${nome}`,
+        mensagem: descricaoAutorizacao,
+        autorizacaoId: novaAut.id
+      });
 
       formAutorizacaoAdmin.reset();
       blocoAutorizadoInput.value = 'Bloco A';
-      mostrarAlerta(`Alerta enviado no nome de ${RESPONSAVEL_AUTORIZACAO_ADMIN}! Fica ativo até o zelador excluir.`, 'sucesso');
+      mostrarAlerta(`Autorização enviada no nome de ${RESPONSAVEL_AUTORIZACAO_ADMIN}!`, 'sucesso');
     });
 
     function obterNotificacoesAdmin() {
@@ -1566,10 +1571,11 @@
       localStorage.setItem(NOTIFICACOES_ADMIN_KEY, JSON.stringify(lista));
     }
 
-    function criarNotificacaoParaPorteiros(titulo, mensagem, autorizacaoId = '') {
+    function criarRegistroNotificacao({ tipoRegistro = 'alerta', titulo, mensagem, autorizacaoId = '' }) {
       const lista = obterNotificacoesAdmin();
       lista.unshift({
         id: 'notif_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        tipoRegistro,
         titulo,
         mensagem,
         autorizacaoId,
@@ -1613,17 +1619,34 @@
 
       wrapperSinoNotificacao.classList.remove('hidden');
 
-      const qtdAlertas = todas.length;
+      const qtdRegistros = todas.length;
 
-      if (qtdAlertas > 0) {
-        badgeNotificacaoSino.textContent = String(qtdAlertas);
+      if (qtdRegistros > 0) {
+        badgeNotificacaoSino.textContent = String(qtdRegistros);
         badgeNotificacaoSino.classList.remove('hidden');
         btnSinoNotificacao.classList.add('ring-2', 'ring-red-500', 'bg-red-950', 'text-amber-300');
 
         const maisRecente = todas[0];
-        bannerNotificacaoTexto.textContent = qtdAlertas === 1
-          ? `Alerta ativo (zelador ${RESPONSAVEL_AUTORIZACAO_ADMIN}): ${maisRecente.mensagem}`
-          : `${qtdAlertas} alertas ativos (zelador ${RESPONSAVEL_AUTORIZACAO_ADMIN}) — mais recente: ${maisRecente.mensagem}`;
+        const ehAutorizacao = maisRecente.tipoRegistro === 'autorizacao';
+
+        if (ehAutorizacao) {
+          bannerNotificacaoNaoLida.className = 'rounded-xl border-2 border-blue-400 bg-blue-50 text-blue-950 px-3.5 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 shadow-sm';
+          seloBannerTipo.className = 'font-extrabold uppercase text-[11px] bg-blue-600 text-white px-2 py-0.5 rounded-full';
+          seloBannerTipo.textContent = 'Autorização';
+          bannerNotificacaoTexto.textContent = `Autorização (${RESPONSAVEL_AUTORIZACAO_ADMIN}): ${maisRecente.mensagem}`;
+          btnAcaoBannerAutorizacao.classList.remove('hidden');
+          btnAcaoBannerAlerta.classList.add('hidden');
+        } else {
+          bannerNotificacaoNaoLida.className = 'rounded-xl border-2 border-red-500 bg-red-50 text-red-950 px-3.5 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 shadow-sm';
+          seloBannerTipo.className = 'font-extrabold uppercase text-[11px] bg-red-600 text-white px-2 py-0.5 rounded-full';
+          seloBannerTipo.textContent = 'Alerta';
+          bannerNotificacaoTexto.textContent = qtdRegistros === 1
+            ? `Alerta ativo (zelador ${RESPONSAVEL_AUTORIZACAO_ADMIN}): ${maisRecente.mensagem}`
+            : `${qtdRegistros} alertas ativos (zelador ${RESPONSAVEL_AUTORIZACAO_ADMIN}) — mais recente: ${maisRecente.mensagem}`;
+          btnAcaoBannerAutorizacao.classList.add('hidden');
+          btnAcaoBannerAlerta.classList.remove('hidden');
+        }
+
         bannerNotificacaoNaoLida.classList.remove('hidden');
       } else {
         badgeNotificacaoSino.textContent = '0';
@@ -1644,30 +1667,39 @@
       listaNotificacoesPainel.innerHTML = todas.map(notif => {
         const dataHora = formatarDataHoraRegistro(notif.criadoEm);
         const responsavel = notif.responsavel || RESPONSAVEL_AUTORIZACAO_ADMIN;
+        const ehAutorizacao = notif.tipoRegistro === 'autorizacao';
 
         return `
-          <div class="p-3.5 bg-red-50/80 border-l-4 border-red-600 space-y-2 transition">
+          <div class="p-3.5 ${ehAutorizacao ? 'bg-blue-50/80 border-l-4 border-blue-600' : 'bg-red-50/80 border-l-4 border-red-600'} space-y-2 transition">
             <div class="flex items-start justify-between gap-2">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="bg-red-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
-                  <i class="fas fa-triangle-exclamation mr-1"></i>Alerta
+                <span class="${ehAutorizacao ? 'bg-blue-600' : 'bg-red-600'} text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">
+                  <i class="fas ${ehAutorizacao ? 'fa-key' : 'fa-triangle-exclamation'} mr-1"></i>${ehAutorizacao ? 'Autorização' : 'Alerta'}
                 </span>
-                <span class="text-xs font-extrabold text-red-950">${escapeHTML(notif.titulo)}</span>
+                <span class="text-xs font-extrabold ${ehAutorizacao ? 'text-blue-950' : 'text-red-950'}">${escapeHTML(notif.titulo)}</span>
               </div>
               <span class="text-[11px] text-slate-500 shrink-0">${escapeHTML(dataHora)}</span>
             </div>
 
             <p class="text-xs text-slate-800 font-medium leading-relaxed">${escapeHTML(notif.mensagem)}</p>
 
-            <div class="flex items-center justify-between gap-2 pt-1">
-              <span class="text-[11px] font-bold text-red-900">
+            <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+              <span class="text-[11px] font-bold ${ehAutorizacao ? 'text-blue-900' : 'text-red-900'}">
                 Zelador: ${escapeHTML(responsavel)} • Ativo até excluir
               </span>
-              <button type="button" onclick="excluirAlertaNotificacao('${notif.id}')"
-                class="bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer inline-flex items-center gap-1">
-                <i class="fas fa-trash-alt"></i>
-                <span>Excluir alerta</span>
-              </button>
+              <div class="flex items-center gap-1.5">
+                ${ehAutorizacao ? `
+                  <button type="button" onclick="irParaAutorizacoesPorteiro()"
+                    class="bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer">
+                    Ver autorização
+                  </button>
+                ` : ''}
+                <button type="button" onclick="excluirAlertaNotificacao('${notif.id}')"
+                  class="bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg transition cursor-pointer inline-flex items-center gap-1">
+                  <i class="fas fa-trash-alt"></i>
+                  <span>Excluir</span>
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -2743,21 +2775,23 @@
       const extraVeic = resumoVeic ? ` • Veículo: ${resumoVeic}` : '';
 
       if (moradorAntigo) {
-        criarNotificacaoParaPorteiros(
-          `ALERTA (${RESPONSAVEL_AUTORIZACAO_ADMIN}): Troca de morador e WhatsApp`,
-          `${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
-        );
+        criarRegistroNotificacao({
+          tipoRegistro: 'alerta',
+          titulo: `ALERTA (${RESPONSAVEL_AUTORIZACAO_ADMIN}): Troca de morador e WhatsApp`,
+          mensagem: `${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
+        });
       } else {
-        criarNotificacaoParaPorteiros(
-          `ALERTA (${RESPONSAVEL_AUTORIZACAO_ADMIN}): Novo morador e WhatsApp`,
-          `${unidadeLabel}: ${nome} autorizado (WhatsApp: ${numero}${extraVeic}).`
-        );
+        criarRegistroNotificacao({
+          tipoRegistro: 'alerta',
+          titulo: `ALERTA (${RESPONSAVEL_AUTORIZACAO_ADMIN}): Novo morador e WhatsApp`,
+          mensagem: `${unidadeLabel}: ${nome} (WhatsApp: ${numero}${extraVeic}).`
+        });
       }
 
       mostrarAlerta(
         substituirAntigoId
-          ? `Morador anterior removido e ${nome} (${numero}) cadastrado em ${unidadeLabel}! Alerta enviado até exclusão do zelador.`
-          : `Morador ${nome} (${numero}) cadastrado em ${unidadeLabel}! Alerta enviado até exclusão do zelador.`,
+          ? `Morador anterior removido e ${nome} (${numero}) cadastrado em ${unidadeLabel}! Alerta ativo até exclusão do zelador.`
+          : `Morador ${nome} (${numero}) cadastrado em ${unidadeLabel}! Alerta ativo até exclusão do zelador.`,
         'sucesso'
       );
     }
@@ -2782,13 +2816,14 @@
 
       if (removido) {
         const unidadeLabel = formatarAptoComBloco(removido.apartamento, removido.bloco);
-        criarNotificacaoParaPorteiros(
-          `ALERTA (${RESPONSAVEL_AUTORIZACAO_ADMIN}): Morador removido`,
-          `${unidadeLabel}: cadastro de ${removido.nome} foi apagado.`
-        );
+        criarRegistroNotificacao({
+          tipoRegistro: 'alerta',
+          titulo: `ALERTA (${RESPONSAVEL_AUTORIZACAO_ADMIN}): Morador removido`,
+          mensagem: `${unidadeLabel}: cadastro de ${removido.nome} foi apagado.`
+        });
       }
 
-      mostrarAlerta('Morador apagado e alerta enviado até exclusão do zelador.', 'sucesso');
+      mostrarAlerta('Morador apagado e alerta ativo até exclusão do zelador.', 'sucesso');
     };
 
     window.prepararTrocaMorador = function(id) {
