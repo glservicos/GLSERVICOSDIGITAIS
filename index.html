@@ -15,57 +15,47 @@
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ========================================================== -->
-  <!-- TELA DE LOGIN (CLIQUE NO NOME + DIGITE SOMENTE A SENHA)    -->
+  <!-- TELA DE LOGIN (CAIXINHA DE SELEÇÃO + SENHA MANUAL)         -->
   <!-- ========================================================== -->
   <div id="telaLogin" class="min-h-screen flex items-center justify-center bg-slate-900 px-4 py-8">
-    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-md">
           <i class="fas fa-building-shield"></i>
         </div>
         <h1 class="text-2xl font-extrabold text-slate-900">Portaria Digital</h1>
-        <p class="text-xs sm:text-sm text-slate-500">Clique no seu nome e digite somente a senha para entrar</p>
+        <p class="text-xs sm:text-sm text-slate-500">Selecione seu nome na lista e digite somente a senha</p>
       </div>
 
-      <!-- 1. LISTA CLICÁVEL COM TODOS OS NOMES -->
-      <div class="space-y-2">
-        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Selecione seu nome:</p>
-        <div id="listaNomesLogin" class="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-60 overflow-y-auto pr-1">
-          <!-- Renderizado via JS -->
-        </div>
+      <div id="erroLogin" class="hidden rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-2.5 text-xs sm:text-sm font-semibold">
+        Selecione seu nome e digite a senha correta.
       </div>
 
-      <!-- 2. CAMPO DE SENHA MANUAL (APARECE AO CLICAR NO NOME) -->
-      <div id="painelSenhaLogin" class="hidden pt-3 border-t border-slate-200 space-y-3">
-        <div class="flex items-center justify-between bg-blue-50 border border-blue-200 rounded-xl px-3.5 py-2">
-          <span class="text-xs font-semibold text-blue-900">
-            Entrando como: <strong id="nomeUsuarioSelecionadoLogin" class="font-extrabold"></strong>
-          </span>
-          <button type="button" onclick="limparSelecaoNomeLogin()" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
-            Trocar nome
-          </button>
+      <form id="formLogin" class="space-y-4">
+        <div>
+          <label for="selectUsuarioLogin" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+            Selecione seu nome *
+          </label>
+          <select id="selectUsuarioLogin" required
+            class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800 cursor-pointer">
+            <option value="">Selecione seu nome...</option>
+          </select>
         </div>
 
-        <div id="erroLogin" class="hidden rounded-xl border border-red-200 bg-red-50 text-red-700 px-4 py-2.5 text-xs sm:text-sm font-semibold">
-          Senha incorreta. Tente novamente.
+        <div>
+          <label for="senhaLogin" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+            Senha *
+          </label>
+          <input type="password" id="senhaLogin" required autocomplete="current-password" placeholder="Digite sua senha"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
 
-        <form id="formLogin" class="space-y-3.5">
-          <div>
-            <label for="senhaLogin" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-              Senha *
-            </label>
-            <input type="password" id="senhaLogin" required autocomplete="current-password" placeholder="Digite sua senha"
-              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-          </div>
-
-          <button type="submit"
-            class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2 cursor-pointer">
-            <i class="fas fa-sign-in-alt"></i>
-            <span>Entrar no Sistema</span>
-          </button>
-        </form>
-      </div>
+        <button type="submit"
+          class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2 cursor-pointer">
+          <i class="fas fa-sign-in-alt"></i>
+          <span>Entrar no Sistema</span>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -890,7 +880,7 @@
       antonio:     { senha: '1101', perfil: 'porteiro', nomeExibicao: 'Antônio Ferreira' },
       andre:       { senha: '1102', perfil: 'porteiro', nomeExibicao: 'André' },
       claudiosena: { senha: '1103', perfil: 'porteiro', nomeExibicao: 'Cláudio Sena' },
-      claudionor:  { senha: '1104', perfil: 'porteiro', nomeExibicao: 'Cláudio Nor' },
+      claudionur:  { senha: '1104', perfil: 'porteiro', nomeExibicao: 'Cláudio Nur' },
       thiago:      { senha: '1105', perfil: 'porteiro', nomeExibicao: 'Thiago' },
       luis:        { senha: '1106', perfil: 'porteiro', nomeExibicao: 'Luís' },
       valdemir:    { senha: '1107', perfil: 'porteiro', nomeExibicao: 'Valdemir' },
@@ -917,7 +907,6 @@
       .map(([chave, conta]) => ({ usuario: chave, nomeExibicao: conta.nomeExibicao }));
 
     let usuarioAtivo = null;
-    let chaveNomeLoginSelecionado = '';
     let abaAtual = 'portaria_acessos';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
@@ -925,9 +914,7 @@
     let moradorSubstituirId = null;
 
     const telaLogin = document.getElementById('telaLogin');
-    const listaNomesLogin = document.getElementById('listaNomesLogin');
-    const painelSenhaLogin = document.getElementById('painelSenhaLogin');
-    const nomeUsuarioSelecionadoLogin = document.getElementById('nomeUsuarioSelecionadoLogin');
+    const selectUsuarioLogin = document.getElementById('selectUsuarioLogin');
     const erroLogin = document.getElementById('erroLogin');
     const formLogin = document.getElementById('formLogin');
     const senhaLoginInput = document.getElementById('senhaLogin');
@@ -1046,44 +1033,20 @@
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
 
-    function renderizarListaNomesLogin() {
-      listaNomesLogin.innerHTML = Object.entries(USUARIOS_PERMITIDOS).map(([chave, conta]) => {
-        const selecionado = chaveNomeLoginSelecionado === chave;
-        const estilo = selecionado
-          ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-          : (conta.perfil === 'admin'
-              ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-300'
-              : 'bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200 hover:border-blue-300');
-
-        return `
-          <button type="button" onclick="selecionarNomeLogin('${chave}')"
-            class="px-3 py-2 rounded-xl border text-xs font-bold text-left transition flex items-center gap-1.5 cursor-pointer ${estilo}">
-            <i class="fas ${conta.perfil === 'admin' ? 'fa-user-shield' : 'fa-user'} text-[11px] shrink-0"></i>
-            <span class="truncate">${escapeHTML(conta.nomeExibicao)}</span>
-          </button>
-        `;
+    function popularSelectUsuariosLogin() {
+      const opcoes = Object.entries(USUARIOS_PERMITIDOS).map(([chave, conta]) => {
+        return `<option value="${escapeHTML(chave)}">${escapeHTML(conta.nomeExibicao)}</option>`;
       }).join('');
+      selectUsuarioLogin.innerHTML = `<option value="">Selecione seu nome...</option>${opcoes}`;
     }
 
-    window.selecionarNomeLogin = function(chave) {
-      const conta = USUARIOS_PERMITIDOS[chave];
-      if (!conta) return;
-      chaveNomeLoginSelecionado = chave;
-      renderizarListaNomesLogin();
-      nomeUsuarioSelecionadoLogin.textContent = conta.nomeExibicao;
+    selectUsuarioLogin.addEventListener('change', () => {
       erroLogin.classList.add('hidden');
-      senhaLoginInput.value = '';
-      painelSenhaLogin.classList.remove('hidden');
-      setTimeout(() => senhaLoginInput.focus(), 40);
-    };
-
-    window.limparSelecaoNomeLogin = function() {
-      chaveNomeLoginSelecionado = '';
-      senhaLoginInput.value = '';
-      erroLogin.classList.add('hidden');
-      painelSenhaLogin.classList.add('hidden');
-      renderizarListaNomesLogin();
-    };
+      if (selectUsuarioLogin.value) {
+        senhaLoginInput.value = '';
+        senhaLoginInput.focus();
+      }
+    });
 
     function alternarCamposVeiculoMorador(marcado) {
       if (marcado) {
@@ -1864,16 +1827,19 @@
       atualizarEstadoAbasNavegacao(false);
       sistemaPrincipal.classList.add('hidden');
       telaLogin.classList.remove('hidden');
-      limparSelecaoNomeLogin();
+      selectUsuarioLogin.value = '';
+      senhaLoginInput.value = '';
+      erroLogin.classList.add('hidden');
     };
 
     formLogin.addEventListener('submit', (e) => {
       e.preventDefault();
-      const conta = chaveNomeLoginSelecionado ? USUARIOS_PERMITIDOS[chaveNomeLoginSelecionado] : null;
+      const chaveSelecionada = selectUsuarioLogin.value;
+      const conta = chaveSelecionada ? USUARIOS_PERMITIDOS[chaveSelecionada] : null;
       const pass = String(senhaLoginInput.value || '').trim();
 
       if (conta && conta.senha === pass) {
-        ativarSessao(chaveNomeLoginSelecionado);
+        ativarSessao(chaveSelecionada);
       } else {
         erroLogin.classList.remove('hidden');
         senhaLoginInput.focus();
@@ -2958,7 +2924,7 @@
 
     buscaMoradorInput.addEventListener('input', renderizarMoradores);
 
-    renderizarListaNomesLogin();
+    popularSelectUsuariosLogin();
     resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
