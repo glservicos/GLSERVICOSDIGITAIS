@@ -351,7 +351,7 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS (SEM VEÍCULO E SEM WHATSAPP EXPOSTO)   -->
+      <!-- MÓDULO 1: ENCOMENDAS (REGISTRO DIRETO + CÓPIA RÁPIDA)      -->
       <!-- ========================================================== -->
       <div id="secaoEncomendas" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -415,7 +415,7 @@
               </div>
             </div>
 
-            <!-- Número interno usado no envio do WhatsApp (oculto na tela do porteiro) -->
+            <!-- Número interno do morador (oculto na tela do porteiro) -->
             <input type="hidden" id="whatsapp" value="">
 
             <!-- 2. DESCRIÇÃO -->
@@ -427,16 +427,10 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
 
-            <!-- Opção de abrir WhatsApp automaticamente -->
-            <label class="flex items-center space-x-2.5 text-sm text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 cursor-pointer">
-              <input type="checkbox" id="abrirWhatsAutomatico" checked class="w-4 h-4 accent-emerald-600 rounded">
-              <span class="font-medium">Abrir WhatsApp do morador assim que registrar</span>
-            </label>
-
-            <!-- Botão Enviar -->
+            <!-- Botão Registrar Direto -->
             <button type="submit"
               class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
-              <i class="fab fa-whatsapp text-xl"></i>
+              <i class="fas fa-check-circle text-lg"></i>
               <span>Registrar Encomenda</span>
             </button>
           </form>
@@ -447,7 +441,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
-              <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para enviar no WhatsApp ou marcar retirada</p>
+              <p class="text-xs text-slate-500">Salvas neste dispositivo • Copie a mensagem ou marque retirada com rapidez</p>
             </div>
 
             <div class="flex items-center gap-2">
@@ -790,6 +784,13 @@
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
     const LIMPEZA_INICIAL_KEY = 'portaria_zerado_condominio_v1';
 
+    // Gancho opcional para envio via API externa sem abrir o WhatsApp (ex.: Evolution API / webhook)
+    const WHATSAPP_API_CONFIG = {
+      enabled: false,
+      endpointUrl: '',
+      apiKey: ''
+    };
+
     if (!localStorage.getItem(LIMPEZA_INICIAL_KEY)) {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CADASTROS_KEY);
@@ -862,7 +863,6 @@
 
     const dataHoraCapturadaTexto = document.getElementById('dataHoraCapturadaTexto');
     const btnLimparForm = document.getElementById('btnLimparForm');
-    const abrirWhatsAutomatico = document.getElementById('abrirWhatsAutomatico');
     const listaEncomendasEl = document.getElementById('listaEncomendas');
     const buscaEncomendaInput = document.getElementById('buscaEncomenda');
     const contadorPendentesEl = document.getElementById('contadorPendentes');
@@ -1717,34 +1717,50 @@
       return linhas.join('\n');
     }
 
-    function gerarLinkWhatsApp(item) {
+    // Envio silencioso via API externa (quando WHATSAPP_API_CONFIG.enabled = true)
+    async function enviarMensagemDiretaAPI(item) {
       const fone = normalizarTelefoneWhatsApp(item.whatsapp);
-      if (!fone) return '';
-      const texto = encodeURIComponent(montarTextoMensagem(item));
-      return `https://wa.me/${fone}?text=${texto}`;
+      if (!WHATSAPP_API_CONFIG.enabled || !WHATSAPP_API_CONFIG.endpointUrl || !fone) {
+        return { enviado: false };
+      }
+
+      try {
+        const resp = await fetch(WHATSAPP_API_CONFIG.endpointUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(WHATSAPP_API_CONFIG.apiKey ? { 'Authorization': `Bearer ${WHATSAPP_API_CONFIG.apiKey}` } : {})
+          },
+          body: JSON.stringify({
+            phone: fone,
+            message: montarTextoMensagem(item),
+            apartment: item.apartamento,
+            resident: item.morador
+          })
+        });
+        return { enviado: resp.ok };
+      } catch {
+        return { enviado: false };
+      }
     }
 
-    window.enviarDadosWhatsApp = function(id) {
-      const item = obterEncomendas().find(enc => enc.id === id);
-      if (!item) return;
-
-      const linkZap = gerarLinkWhatsApp(item);
-      if (linkZap) {
-        window.open(linkZap, '_blank', 'noopener,noreferrer');
-        mostrarAlerta('WhatsApp aberto com os dados da encomenda!', 'sucesso');
-      } else {
-        copiarMensagemEncomenda(id);
+    async function copiarTextoSilencioso(texto) {
+      try {
+        await navigator.clipboard.writeText(texto);
+        return true;
+      } catch {
+        return false;
       }
-    };
+    }
 
     window.copiarMensagemEncomenda = async function(id) {
       const item = obterEncomendas().find(enc => enc.id === id);
       if (!item) return;
       const texto = montarTextoMensagem(item);
-      try {
-        await navigator.clipboard.writeText(texto);
-        mostrarAlerta('Mensagem copiada! Agora você pode colar direto na conversa do WhatsApp.', 'sucesso');
-      } catch {
+      const copiou = await copiarTextoSilencioso(texto);
+      if (copiou) {
+        mostrarAlerta('Mensagem copiada! Cole direto na conversa do morador sem precisar esperar o app abrir.', 'sucesso');
+      } else {
         mostrarAlerta('Não foi possível copiar automaticamente neste navegador.', 'aviso');
       }
     };
@@ -1829,16 +1845,10 @@
             </div>
 
             <div class="pt-2 flex flex-wrap items-center gap-2">
-              <button type="button" onclick="enviarDadosWhatsApp('${item.id}')"
-                class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
-                <i class="fab fa-whatsapp text-base"></i>
-                <span>Enviar no WhatsApp</span>
-              </button>
-
               <button type="button" onclick="copiarMensagemEncomenda('${item.id}')"
-                class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
+                class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
                 <i class="far fa-copy"></i>
-                <span>Copiar texto</span>
+                <span>Copiar mensagem</span>
               </button>
 
               <button type="button" onclick="alternarStatus('${item.id}')"
@@ -1883,7 +1893,7 @@
       renderizarEncomendas();
     };
 
-    formEncomenda.addEventListener('submit', (e) => {
+    formEncomenda.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       aplicarSelecaoMorador();
@@ -1907,16 +1917,18 @@
       salvarEncomendas(listaAtual);
       renderizarEncomendas();
 
-      const linkWhats = gerarLinkWhatsApp(novaEncomenda);
-      const deveAbrir = abrirWhatsAutomatico.checked;
-
+      const mensagemTexto = montarTextoMensagem(novaEncomenda);
       limparFormularioEncomenda();
 
-      if (deveAbrir && linkWhats) {
-        mostrarAlerta('Encomenda registrada e WhatsApp aberto!', 'sucesso');
-        window.open(linkWhats, '_blank', 'noopener,noreferrer');
-      } else if (deveAbrir && !linkWhats) {
-        mostrarAlerta('Encomenda registrada, mas o WhatsApp não abriu porque falta um número cadastrado pela Administração para este morador.', 'aviso');
+      const apiResultado = await enviarMensagemDiretaAPI(novaEncomenda);
+      if (apiResultado.enviado) {
+        mostrarAlerta('Encomenda registrada e mensagem enviada direto via API!', 'sucesso');
+        return;
+      }
+
+      const copiou = await copiarTextoSilencioso(mensagemTexto);
+      if (copiou) {
+        mostrarAlerta('Encomenda registrada e mensagem copiada na hora (sem abrir o WhatsApp no PC)!', 'sucesso');
       } else {
         mostrarAlerta('Encomenda registrada com sucesso!', 'sucesso');
       }
