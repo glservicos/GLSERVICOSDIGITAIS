@@ -87,23 +87,23 @@
 
     <!-- Header / Navbar -->
     <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md">
-      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-lg tracking-wider shrink-0">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-base tracking-wider shrink-0">
             <i class="fas fa-building-shield"></i>
           </div>
           <div>
-            <span class="text-lg sm:text-xl font-bold block leading-tight">Portaria Digital</span>
-            <span id="subtituloPerfilHeader" class="text-xs text-amber-300 font-medium">Bloqueado • Clique no seu nome e digite a senha para escrever</span>
+            <span class="text-base sm:text-lg font-bold block leading-tight">Portaria Digital</span>
+            <span id="subtituloPerfilHeader" class="text-[11px] text-amber-300 font-medium">Bloqueado • Clique no seu nome e digite a senha para escrever</span>
           </div>
         </div>
 
-        <div class="flex items-center space-x-2 sm:space-x-3 flex-wrap gap-y-1">
+        <div class="flex items-center space-x-2 flex-wrap gap-y-1">
           <!-- SININHO DE NOTIFICAÇÕES DA ADMINISTRAÇÃO -->
           <div id="wrapperSinoNotificacao" class="relative hidden">
             <button type="button" id="btnSinoNotificacao" onclick="alternarPainelNotificacoes()" title="Avisos e Autorizações da Administração"
-              class="relative bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition cursor-pointer">
-              <i class="fas fa-bell text-base"></i>
+              class="relative bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer">
+              <i class="fas fa-bell text-sm"></i>
               <span id="badgeNotificacaoSino"
                 class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1.5 rounded-full bg-red-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow ring-2 ring-slate-900">
                 0
@@ -130,20 +130,20 @@
             </div>
           </div>
 
-          <span id="contadorPendentes" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
+          <span id="contadorPendentes" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold px-2.5 py-1 rounded-full">
             0 pendentes
           </span>
-          <span id="contadorMoradoresTopo" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
+          <span id="contadorMoradoresTopo" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-2.5 py-1 rounded-full">
             0 moradores
           </span>
-          <span id="contadorCadastros" class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
+          <span id="contadorCadastros" class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-semibold px-2.5 py-1 rounded-full">
             0 ativos
           </span>
-          <span id="badgePerfilAtivo" class="bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full">
+          <span id="badgePerfilAtivo" class="bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs font-bold px-2.5 py-1 rounded-full">
             Sem operador ativo
           </span>
           <button type="button" id="btnBloquearSessao" onclick="sairDoSistema()"
-            class="hidden bg-red-600/90 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full transition inline-flex items-center space-x-1.5">
+            class="hidden bg-red-600/90 hover:bg-red-500 text-white text-xs font-semibold px-2.5 py-1 rounded-full transition inline-flex items-center space-x-1">
             <i class="fas fa-lock"></i>
             <span>Bloquear</span>
           </button>
@@ -152,22 +152,22 @@
 
       <!-- Navegação entre Módulos (bloqueada até entrar com usuário e senha) -->
       <div id="barraAbasNavegacao" class="bg-slate-950/80 border-t border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 flex gap-2 py-2 flex-wrap items-center justify-between">
+        <div class="max-w-6xl mx-auto px-4 flex gap-2 py-1.5 flex-wrap items-center justify-between">
           <div class="flex gap-2 flex-wrap">
             <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
-              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
               <i class="fas fa-box-open"></i>
               <span>Encomendas</span>
             </button>
 
             <button type="button" id="abaPortariaAcessos" onclick="trocarAba('portaria_acessos')"
-              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition">
               <i class="fas fa-door-open"></i>
               <span>Visitantes e Prestadores</span>
             </button>
 
             <button type="button" id="abaAutorizacoes" onclick="trocarAba('autorizacoes')"
-              class="aba-navegacao relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
               <i class="fas fa-key"></i>
               <span>Autorizações</span>
               <span id="badgeAbaAutorizacoes"
@@ -177,7 +177,7 @@
             </button>
 
             <button type="button" id="abaMoradores" onclick="trocarAba('moradores')"
-              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
               <i class="fas fa-users"></i>
               <span>Moradores</span>
             </button>
@@ -187,62 +187,62 @@
 
       <!-- Barra Clicável de Operadores / Troca de Turno com Senha -->
       <div class="bg-slate-900/95 border-t border-slate-800/90">
-        <div class="max-w-6xl mx-auto px-4 py-2 flex gap-2 flex-wrap items-center">
+        <div class="max-w-6xl mx-auto px-4 py-1.5 flex gap-1.5 flex-wrap items-center">
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1.5">
             <i class="fas fa-user-clock text-emerald-400"></i>
             <span>Operador (clique + senha):</span>
           </span>
 
           <button type="button" data-operador="gabriel" onclick="abrirModalOperador('gabriel')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Gabriel</span>
           </button>
 
           <button type="button" data-operador="wesley" onclick="abrirModalOperador('wesley')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Wesley</span>
           </button>
 
           <button type="button" data-operador="moises" onclick="abrirModalOperador('moises')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Moisés</span>
           </button>
 
           <button type="button" data-operador="adalberto" onclick="abrirModalOperador('adalberto')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Adalberto</span>
           </button>
 
           <button type="button" data-operador="clausivan" onclick="abrirModalOperador('clausivan')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Clausivan</span>
           </button>
 
           <button type="button" data-operador="clovis" onclick="abrirModalOperador('clovis')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Clóvis</span>
           </button>
 
           <button type="button" data-operador="roberto" onclick="abrirModalOperador('roberto')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Roberto</span>
           </button>
 
           <button type="button" data-operador="cicero" onclick="abrirModalOperador('cicero')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user"></i>
             <span>Cícero</span>
           </button>
 
           <button type="button" data-operador="admin" onclick="abrirModalOperador('admin')"
-            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition cursor-pointer">
+            class="btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user-shield"></i>
             <span>Admin</span>
           </button>
@@ -251,40 +251,40 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-3.5 space-y-4">
 
       <!-- Banner de bloqueio quando não há operador autenticado -->
-      <div id="bannerBloqueioEscrita" class="rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 px-4 py-3.5 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center space-x-2.5">
-          <i class="fas fa-lock text-amber-600 text-base"></i>
+      <div id="bannerBloqueioEscrita" class="rounded-xl border border-amber-400 bg-amber-50 text-amber-950 px-3.5 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center space-x-2">
+          <i class="fas fa-lock text-amber-600 text-sm"></i>
           <span>Sistema bloqueado para escrita: clique no seu nome na barra de operadores acima e digite sua senha para liberar os campos e as abas.</span>
         </div>
         <button type="button" onclick="abrirModalOperador('gabriel')"
-          class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
+          class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
           Entrar com senha
         </button>
       </div>
 
       <!-- Banner de aviso rápido quando houver atualização ou autorização da Administração não vista -->
-      <div id="bannerNotificacaoNaoLida" class="hidden rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 px-4 py-3.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-3 shadow-sm">
-        <div class="flex items-center space-x-2.5">
-          <i class="fas fa-bell text-amber-600 text-base"></i>
+      <div id="bannerNotificacaoNaoLida" class="hidden rounded-xl border border-amber-400 bg-amber-50 text-amber-950 px-3.5 py-2.5 text-xs font-medium flex flex-wrap items-center justify-between gap-2 shadow-sm">
+        <div class="flex items-center space-x-2">
+          <i class="fas fa-bell text-amber-600 text-sm"></i>
           <span id="bannerNotificacaoTexto"></span>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="irParaAutorizacoesPorteiro()"
-            class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
+            class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
             Ver autorização
           </button>
           <button type="button" onclick="abrirNotificacoesPeloBanner()"
-            class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
+            class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer">
             Abrir avisos
           </button>
         </div>
       </div>
 
       <!-- Aviso de status / alerta -->
-      <div id="alertaSistema" class="hidden rounded-2xl border px-4 py-3 text-sm font-medium flex items-center justify-between gap-3">
+      <div id="alertaSistema" class="hidden rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-3">
         <span id="alertaSistemaTexto"></span>
         <button type="button" onclick="ocultarAlerta()" class="text-xs underline opacity-80 hover:opacity-100">Fechar</button>
       </div>
@@ -292,20 +292,20 @@
       <!-- ========================================================== -->
       <!-- MÓDULO 2: VISITANTES E PRESTADORES                         -->
       <!-- ========================================================== -->
-      <div id="secaoPortariaAcessos" class="space-y-8">
+      <div id="secaoPortariaAcessos" class="space-y-5">
 
         <!-- 1. FORMULÁRIO DE CADASTRO PRINCIPAL NO TOPO -->
-        <section class="bg-white rounded-2xl border-2 border-blue-200 shadow-md p-6 sm:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">
+        <section class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base shadow-sm shrink-0">
                 <i class="fas fa-user-plus"></i>
               </div>
               <div>
-                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
                   Cadastro de Visitante / Prestador de Serviço
                 </h1>
-                <p id="subtituloPrincipal" class="text-xs sm:text-sm text-slate-500">
+                <p id="subtituloPrincipal" class="text-xs text-slate-500">
                   Selecione um operador e informe a senha para liberar o cadastro.
                 </p>
               </div>
@@ -317,51 +317,51 @@
           </div>
 
           <!-- Aviso de preenchimento automático do histórico ou autorização da admin -->
-          <div id="avisoAutoPreenchimento" class="hidden mb-4 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2.5 text-xs text-blue-900 flex items-center justify-between gap-2">
+          <div id="avisoAutoPreenchimento" class="hidden mb-3 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900 flex items-center justify-between gap-2">
             <span id="avisoAutoPreenchimentoTexto" class="font-medium"></span>
             <button type="button" id="btnDesvincularAuto" class="text-[11px] font-bold underline text-blue-700 hover:text-blue-900 shrink-0">
               Novo registro separado
             </button>
           </div>
 
-          <form id="formCadastroPessoa" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form id="formCadastroPessoa" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="documentoPessoa" class="block text-sm font-bold text-slate-800 mb-1">
+                <label for="documentoPessoa" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                   RG ou CPF *
                 </label>
                 <input type="text" id="documentoPessoa" name="documentoPessoa" required placeholder="Digite o RG ou CPF"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
-                <p class="text-[11px] text-slate-500 mt-1">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                <p class="text-[11px] text-slate-500 mt-0.5">
                   Ao digitar o RG/CPF ou a placa e passar para o próximo campo, os dados já cadastrados aparecem automaticamente.
                 </p>
               </div>
 
               <div>
-                <label for="tipoPessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="tipoPessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Tipo de Acesso *
                 </label>
                 <select id="tipoPessoa" required
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
                   <option value="Visitante">Visitante</option>
                   <option value="Prestador de Serviço">Prestador de Serviço</option>
                 </select>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
               <div>
-                <label for="nomePessoa" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="nomePessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Nome Completo *
                 </label>
                 <input type="text" id="nomePessoa" required placeholder="Digite o nome completo"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <!-- APARTAMENTO + BLOCO BEM PRÓXIMOS -->
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label for="aptoCadastro" class="text-sm font-semibold text-slate-700">
+                  <label for="aptoCadastro" class="text-xs sm:text-sm font-semibold text-slate-700">
                     Apartamento *
                   </label>
                   <label for="blocoCadastro" class="text-xs font-semibold text-slate-600">
@@ -370,9 +370,9 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <input type="text" id="aptoCadastro" required placeholder="Ex: 101"
-                    class="campo-editavel w-36 sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                    class="campo-editavel w-36 sm:w-44 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                   <select id="blocoCadastro" aria-label="Bloco / Torre"
-                    class="campo-editavel w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
+                    class="campo-editavel w-28 shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
                     <option value="Bloco A" selected>Bloco A</option>
                     <option value="Bloco B">Bloco B</option>
                   </select>
@@ -380,46 +380,46 @@
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label for="carroCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="carroCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Carro / Moto (Modelo / Cor)
                 </label>
                 <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata ou CG 160"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
-                <label for="placaCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="placaCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Placa do Veículo
                 </label>
                 <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
               </div>
 
               <div>
-                <label for="obsCadastro" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="obsCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Observação / Empresa (opcional)
                 </label>
                 <input type="text" id="obsCadastro" placeholder="Ex: Corretor, engenheiro, manutenção..."
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
             </div>
 
             <button type="submit" id="btnSalvarEntrada"
-              class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-blue-600/20 transition duration-200 flex items-center justify-center space-x-2">
-              <i class="fas fa-save text-lg"></i>
+              class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-6 rounded-xl shadow-md hover:shadow-blue-600/20 transition duration-200 flex items-center justify-center space-x-2">
+              <i class="fas fa-save text-base"></i>
               <span>Salvar Entrada</span>
             </button>
           </form>
         </section>
 
         <!-- 2. ENTRADAS, SAÍDAS E HISTÓRICO ABAIXO -->
-        <section class="space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
+        <section class="space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col gap-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
-                <h2 class="text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
                 <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busca em visitantes, prestadores, moradores e veículos de moradores</p>
               </div>
             </div>
@@ -444,7 +444,7 @@
             </div>
           </div>
 
-          <div id="listaCadastros" class="space-y-4"></div>
+          <div id="listaCadastros" class="space-y-3"></div>
         </section>
 
       </div>
@@ -452,11 +452,11 @@
       <!-- ========================================================== -->
       <!-- MÓDULO 1: ENCOMENDAS (COM CAIXINHA E ENVIO WHATSAPP)      -->
       <!-- ========================================================== -->
-      <div id="secaoEncomendas" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div id="secaoEncomendas" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         <!-- Coluna Esquerda: Formulário de Cadastro (5 colunas) -->
-        <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+        <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
             <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
               <i class="fas fa-plus-circle text-blue-600"></i>
               <span>Nova Encomenda</span>
@@ -467,50 +467,50 @@
           </div>
 
           <!-- Aviso de morador cadastrado selecionado -->
-          <div id="avisoMoradorEncontrado" class="hidden mb-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 px-3.5 py-2.5 text-xs font-medium">
+          <div id="avisoMoradorEncontrado" class="hidden mb-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 px-3 py-2 text-xs font-medium">
             <span id="avisoMoradorEncontradoTexto"></span>
           </div>
 
-          <form id="formEncomenda" class="space-y-4">
+          <form id="formEncomenda" class="space-y-3">
 
             <!-- Data e Hora Registradas Automaticamente -->
-            <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 border border-slate-800">
-              <div class="flex items-center space-x-2 text-xs sm:text-sm">
+            <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 border border-slate-800">
+              <div class="flex items-center space-x-2 text-xs">
                 <i class="fas fa-clock text-emerald-400"></i>
                 <span class="text-slate-300">Recebimento automático:</span>
               </div>
-              <span id="dataHoraCapturadaTexto" class="text-xs sm:text-sm font-bold text-emerald-400">
+              <span id="dataHoraCapturadaTexto" class="text-xs font-bold text-emerald-400">
                 Registrada ao salvar
               </span>
             </div>
 
             <!-- 1. SELECIONAR MORADOR / APARTAMENTO -->
             <div>
-              <label for="selecaoMoradorWhats" class="block text-sm font-bold text-slate-800 mb-1">
+              <label for="selecaoMoradorWhats" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                 1. Selecionar Apartamento / Morador *
               </label>
               <select id="selecaoMoradorWhats" required
-                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                class="campo-editavel w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                 <option value="">selecione</option>
               </select>
             </div>
 
             <!-- APARTAMENTO E MORADOR (PREENCHIDOS PELA SELEÇÃO) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="apartamento" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="apartamento" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Apartamento / Unidade *
                 </label>
                 <input type="text" id="apartamento" required placeholder="Selecionado na lista acima"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
-                <label for="morador" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Nome do Morador
                 </label>
                 <input type="text" id="morador" placeholder="Selecionado na lista acima"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
             </div>
 
@@ -519,34 +519,34 @@
 
             <!-- 2. DESCRIÇÃO -->
             <div>
-              <label for="descricao" class="block text-sm font-semibold text-slate-700 mb-1">
+              <label for="descricao" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                 Descrição / Origem
               </label>
               <input type="text" id="descricao" placeholder="Ex: Caixa Mercado Livre, Pacote Correios, Sacola..."
-                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
 
             <!-- Opção de abrir WhatsApp automaticamente -->
-            <div class="flex items-center space-x-2 pt-1">
+            <div class="flex items-center space-x-2">
               <input type="checkbox" id="abrirWhatsAuto" checked
                 class="campo-editavel w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
-              <label for="abrirWhatsAuto" class="text-xs sm:text-sm text-slate-700 select-none">
+              <label for="abrirWhatsAuto" class="text-xs text-slate-700 select-none">
                 Abrir WhatsApp do morador assim que registrar
               </label>
             </div>
 
             <!-- Botão Registrar e Enviar WhatsApp -->
             <button type="submit" id="btnRegistrarEncomenda"
-              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
-              <i class="fab fa-whatsapp text-xl"></i>
+              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl shadow-md hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
+              <i class="fab fa-whatsapp text-lg"></i>
               <span>Registrar e Enviar WhatsApp</span>
             </button>
           </form>
         </section>
 
         <!-- Coluna Direita: Lista de Encomendas Registradas (7 colunas) -->
-        <section class="lg:col-span-7 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <section class="lg:col-span-7 space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
               <h2 class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
               <p class="text-xs text-slate-500">Salvas neste dispositivo • Reenvie pelo WhatsApp ou marque retirada com 1 clique</p>
@@ -559,7 +559,7 @@
           </div>
 
           <!-- Container dos Cards -->
-          <div id="listaEncomendas" class="space-y-4">
+          <div id="listaEncomendas" class="space-y-3">
             <!-- Renderizado via JavaScript -->
           </div>
         </section>
@@ -569,23 +569,23 @@
       <!-- ========================================================== -->
       <!-- MÓDULO 3: AUTORIZAÇÕES (PARTE SEPARADA)                    -->
       <!-- ========================================================== -->
-      <div id="secaoAutorizacoes" class="hidden max-w-4xl mx-auto space-y-6">
+      <div id="secaoAutorizacoes" class="hidden max-w-4xl mx-auto space-y-5">
 
-        <div id="avisoBloqueioAutorizacoes" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-4 text-sm flex flex-wrap items-center justify-between gap-3">
+        <div id="avisoBloqueioAutorizacoes" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-3.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
           <span>Enviar novas autorizações é exclusivo da <strong>Administração</strong>. Aqui na portaria você visualiza os alertas e preenche o cadastro.</span>
-          <button type="button" onclick="abrirModalOperador('admin')" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+          <button type="button" onclick="abrirModalOperador('admin')" class="bg-amber-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
             Entrar como Administração
           </button>
         </div>
 
-        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-amber-400 bg-amber-50/90 shadow-sm p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
+        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-amber-400 bg-amber-50/90 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2.5">
             <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+              <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
                 <i class="fas fa-bullhorn"></i>
               </span>
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
                   <span>Autorizações Pendentes para a Portaria</span>
                   <span id="contadorAutorizacoesNaoVistas"
                     class="hidden bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
@@ -604,11 +604,11 @@
           </div>
         </section>
 
-        <div class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-6 sm:p-8 space-y-6">
-          <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Parte de Autorizações</span>
-              <h2 class="text-xl font-extrabold text-slate-900">Escrever e Enviar Autorização para a Portaria</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Escrever e Enviar Autorização para a Portaria</h2>
               <p class="text-xs text-slate-500 mt-0.5">
                 Escreva quem vai vir (prestador, corretor, engenheiro etc.) e o apartamento. Chega como alerta na tela do porteiro até ele ver ou registrar.
               </p>
@@ -618,49 +618,49 @@
             </button>
           </div>
 
-          <form id="formAutorizacaoAdmin" class="space-y-4">
+          <form id="formAutorizacaoAdmin" class="space-y-3.5">
             <div>
-              <label for="textoRapidoAutorizacao" class="block text-sm font-extrabold text-blue-900 mb-1">
+              <label for="textoRapidoAutorizacao" class="block text-xs sm:text-sm font-extrabold text-blue-900 mb-1">
                 Autorização Rápida (escreva o prestador/visitante e o apartamento) *
               </label>
               <input type="text" id="textoRapidoAutorizacao" required
                 placeholder="Ex: Prestador de manutenção / nome para o Apto 102 Bloco A"
-                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
-              <p class="text-[11px] text-slate-500 mt-1">
+                class="campo-editavel w-full px-3 py-2 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
+              <p class="text-[11px] text-slate-500 mt-0.5">
                 Você pode escrever direto aqui ou complementar nos campos abaixo (Tipo / Função, Nome, Apartamento, Bloco, Documento ou Veículo).
               </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label for="funcaoAutorizacao" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="funcaoAutorizacao" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Tipo / Função
                 </label>
                 <input type="text" id="funcaoAutorizacao" placeholder=""
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
               </div>
 
               <div>
-                <label for="nomeAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="nomeAutorizado" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Nome do Prestador / Pessoa
                 </label>
                 <input type="text" id="nomeAutorizado" placeholder="Se não colocar aqui, puxa do texto acima"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
-                <label for="docAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="docAutorizado" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   RG ou CPF
                 </label>
                 <input type="text" id="docAutorizado" placeholder="Opcional"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label for="aptoAutorizado" class="text-sm font-semibold text-slate-700">
+                  <label for="aptoAutorizado" class="text-xs sm:text-sm font-semibold text-slate-700">
                     Apartamento
                   </label>
                   <label for="blocoAutorizado" class="text-xs font-semibold text-slate-600">
@@ -669,9 +669,9 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <input type="text" id="aptoAutorizado" placeholder="Ex: 102"
-                    class="campo-editavel w-32 px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                    class="campo-editavel w-32 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
                   <select id="blocoAutorizado" aria-label="Bloco da autorização"
-                    class="campo-editavel w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
+                    class="campo-editavel w-28 shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
                     <option value="Bloco A" selected>Bloco A</option>
                     <option value="Bloco B">Bloco B</option>
                   </select>
@@ -679,39 +679,39 @@
               </div>
 
               <div>
-                <label for="veiculoAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="veiculoAutorizado" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Veículo (opcional)
                 </label>
                 <input type="text" id="veiculoAutorizado" placeholder="Ex: Carro / Moto"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
-                <label for="placaAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="placaAutorizado" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Placa (opcional)
                 </label>
                 <input type="text" id="placaAutorizado" placeholder="Ex: ABC-1D23"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
               </div>
             </div>
 
             <div>
-              <label for="obsAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+              <label for="obsAutorizado" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                 Detalhes / Observação para o Porteiro (opcional)
               </label>
               <input type="text" id="obsAutorizado" placeholder="Ex: Serviço autorizado pela administração"
-                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
 
             <button type="submit" id="btnEnviarAutorizacao"
-              class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
+              class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
               <i class="fas fa-paper-plane"></i>
               <span>Enviar Autorização e Alertar Portaria</span>
             </button>
           </form>
 
           <!-- Lista de Autorizações Enviadas -->
-          <div class="pt-4 border-t border-slate-100 space-y-3">
+          <div class="pt-3 border-t border-slate-100 space-y-2">
             <h3 class="text-sm font-bold text-slate-800">Autorizações Enviadas pela Administração</h3>
             <div id="listaAutorizacoesAdmin" class="divide-y divide-slate-100"></div>
           </div>
@@ -722,39 +722,39 @@
       <!-- ========================================================== -->
       <!-- MÓDULO 4: MORADORES (PARTE SEPARADA)                        -->
       <!-- ========================================================== -->
-      <div id="secaoMoradores" class="hidden max-w-4xl mx-auto space-y-6">
+      <div id="secaoMoradores" class="hidden max-w-4xl mx-auto space-y-5">
 
-        <div id="avisoBloqueioMorador" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-4 text-sm flex flex-wrap items-center justify-between gap-3">
+        <div id="avisoBloqueioMorador" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-3.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
           <span>Cadastrar ou alterar moradores e WhatsApps é exclusivo da <strong>Administração</strong>.</span>
-          <button type="button" onclick="abrirModalOperador('admin')" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+          <button type="button" onclick="abrirModalOperador('admin')" class="bg-amber-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
             Entrar como Administração
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-          <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Parte de Moradores</span>
-              <h2 class="text-xl font-extrabold text-slate-900">Cadastro e Troca de Morador e WhatsApp por Apartamento</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Cadastro e Troca de Morador e WhatsApp por Apartamento</h2>
             </div>
             <button type="button" id="btnLimparMorador" class="text-xs text-slate-500 hover:text-slate-800 underline">
               Limpar campos
             </button>
           </div>
 
-          <div id="avisoAptoOcupado" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3">
+          <div id="avisoAptoOcupado" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2">
             <span id="avisoAptoOcupadoTexto" class="font-medium"></span>
             <button type="button" id="btnSubstituirMoradorApto"
-              class="bg-amber-700 hover:bg-amber-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition cursor-pointer">
+              class="bg-amber-700 hover:bg-amber-600 text-white font-bold px-3 py-1.5 rounded-xl text-xs transition cursor-pointer">
               Apagar morador antigo e salvar novo
             </button>
           </div>
 
-          <form id="formMorador" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+          <form id="formMorador" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label for="aptoMoradorCad" class="text-sm font-bold text-slate-800">
+                  <label for="aptoMoradorCad" class="text-xs sm:text-sm font-bold text-slate-800">
                     Apartamento *
                   </label>
                   <label for="blocoMoradorCad" class="text-xs font-bold text-slate-600">
@@ -763,9 +763,9 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <input type="text" id="aptoMoradorCad" required placeholder="Ex: 101"
-                    class="campo-editavel w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                    class="campo-editavel w-36 sm:w-40 px-3 py-2 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                   <select id="blocoMoradorCad" aria-label="Selecionar Bloco"
-                    class="campo-editavel w-28 shrink-0 px-2.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
+                    class="campo-editavel w-28 shrink-0 px-2.5 py-2 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
                     <option value="Bloco A" selected>Bloco A</option>
                     <option value="Bloco B">Bloco B</option>
                   </select>
@@ -773,35 +773,35 @@
               </div>
 
               <div>
-                <label for="nomeMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
+                <label for="nomeMoradorCad" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                   Nome do Morador *
                 </label>
                 <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do morador"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="numeroMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
+                <label for="numeroMoradorCad" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                   WhatsApp do Morador (com DDD) *
                 </label>
                 <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 90000-0000"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
               </div>
 
               <div>
-                <label for="rgCpfMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
+                <label for="rgCpfMoradorCad" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   RG ou CPF
                 </label>
                 <input type="text" id="rgCpfMoradorCad" placeholder="Opcional"
-                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                  class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
             </div>
 
             <!-- OPÇÃO DE MARCAR SE O MORADOR TEM VEÍCULO (CARRO / MOTO) -->
-            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-              <label class="flex items-center space-x-2.5 text-sm font-bold text-slate-800 cursor-pointer select-none">
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
+              <label class="flex items-center space-x-2 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer select-none">
                 <input type="checkbox" id="possuiVeiculoMorador"
                   class="campo-editavel w-4 h-4 accent-emerald-600 rounded cursor-pointer">
                 <i class="fas fa-car text-emerald-700"></i>
@@ -842,23 +842,23 @@
             </div>
 
             <div>
-              <label for="obsMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
+              <label for="obsMoradorCad" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                 Dados do Morador / Observação
               </label>
               <input type="text" id="obsMoradorCad" placeholder="Ex: Proprietário, inquilino..."
-                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
             </div>
 
             <button type="submit" id="btnSalvarMorador"
-              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
-              <i class="fas fa-check-circle text-lg"></i>
+              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
+              <i class="fas fa-check-circle text-base"></i>
               <span>Salvar Morador e WhatsApp</span>
             </button>
           </form>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <h3 class="text-base font-bold text-slate-900">Moradores e WhatsApps Cadastrados pela Administração</h3>
             <input type="text" id="buscaMorador" placeholder="Filtrar apto, nome, número ou placa..."
               class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-64">
@@ -872,8 +872,8 @@
     </main>
 
     <!-- Rodapé -->
-    <footer class="bg-slate-950 text-slate-400 py-6 px-4 border-t border-slate-800 text-center text-xs sm:text-sm mt-12">
-      <div class="max-w-6xl mx-auto space-y-1">
+    <footer class="bg-slate-950 text-slate-400 py-4 px-4 border-t border-slate-800 text-center text-xs mt-8">
+      <div class="max-w-6xl mx-auto space-y-0.5">
         <p class="font-semibold text-slate-300">Portaria Digital — Encomendas e Cadastros</p>
         <p class="text-slate-500">Horário atual: <span id="relogioAtual">--</span> • &copy; 2026 Todos os direitos reservados.</p>
       </div>
@@ -1084,7 +1084,6 @@
 
       fecharModalOperador();
       ativarSessao(user, { manterAbaAtual: true });
-      mostrarAlerta(`Operador alterado para ${conta.nomeExibicao}. Campos e abas liberados!`, 'sucesso');
     });
 
     function atualizarBotoesOperadores() {
@@ -1093,11 +1092,11 @@
         const chave = btn.getAttribute('data-operador');
         const ativo = usuarioAtivo && usuarioAtivo.usuario === chave;
         if (ativo) {
-          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white ring-2 ring-blue-300 transition cursor-pointer';
+          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-extrabold bg-blue-600 text-white ring-2 ring-blue-300 transition cursor-pointer';
         } else if (chave === 'admin') {
-          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition cursor-pointer';
+          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition cursor-pointer';
         } else {
-          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer';
+          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer';
         }
       });
     }
@@ -1692,17 +1691,17 @@
         bannerBloqueioEscrita.classList.remove('hidden');
         btnBloquearSessao.classList.add('hidden');
         badgePerfilAtivo.textContent = 'Sem operador ativo';
-        badgePerfilAtivo.className = 'bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full';
+        badgePerfilAtivo.className = 'bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs font-bold px-2.5 py-1 rounded-full';
         subtituloPerfilHeader.textContent = 'Bloqueado • Clique no seu nome e digite a senha para escrever';
-        subtituloPerfilHeader.className = 'text-xs text-amber-300 font-medium';
+        subtituloPerfilHeader.className = 'text-[11px] text-amber-300 font-medium';
         subtituloPrincipal.innerHTML = 'Clique no seu nome na barra de operadores e informe a senha para liberar o cadastro e as abas.';
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
       } else {
         bannerBloqueioEscrita.classList.add('hidden');
         btnBloquearSessao.classList.remove('hidden');
-        badgePerfilAtivo.className = 'bg-slate-700 text-slate-100 border border-slate-600 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full';
-        subtituloPerfilHeader.className = 'text-xs text-emerald-400 font-medium';
+        badgePerfilAtivo.className = 'bg-slate-700 text-slate-100 border border-slate-600 text-xs font-bold px-2.5 py-1 rounded-full';
+        subtituloPerfilHeader.className = 'text-[11px] text-emerald-400 font-medium';
         aplicarPermissoesPorPerfil();
       }
     }
@@ -1780,15 +1779,14 @@
       renderizarNotificacoes();
       renderizarCadastros();
       renderizarMoradores();
-      mostrarAlerta('Sessão bloqueada. Clique em um operador e informe a senha para voltar a escrever.', 'aviso');
     };
 
     function mostrarAlerta(mensagem, tipo) {
       alertaSistemaTexto.textContent = mensagem;
       if (tipo === 'aviso') {
-        alertaSistema.className = 'rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 px-4 py-3 text-sm font-medium flex items-center justify-between gap-3';
+        alertaSistema.className = 'rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-3';
       } else {
-        alertaSistema.className = 'rounded-2xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-4 py-3 text-sm font-medium flex items-center justify-between gap-3';
+        alertaSistema.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-3';
       }
       alertaSistema.classList.remove('hidden');
     }
@@ -1799,8 +1797,8 @@
 
     function estiloAba(ativa) {
       return ativa
-        ? 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition'
-        : 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        ? 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white transition'
+        : 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
     }
 
     window.trocarAba = function(aba) {
