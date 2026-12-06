@@ -1179,7 +1179,7 @@
       }
 
       fecharModalOperador();
-      ativarSessao(user, { manterAbaAtual: conta.perfil === 'admin' });
+      ativarSessao(user, { manterAbaAtual: false });
     });
 
     function atualizarBotoesOperadores() {
@@ -1904,15 +1904,16 @@
       barraAbasNavegacao.classList.remove('hidden');
       const ehAdmin = usuarioAtivo.perfil === 'admin';
 
-      abaPortariaAcessos.classList.remove('hidden');
-      abaEncomendas.classList.remove('hidden');
-
       if (ehAdmin) {
+        abaPortariaAcessos.classList.add('hidden');
         rotuloAbaEncomendas.textContent = 'Pesquisar Encomendas';
+        abaEncomendas.classList.remove('hidden');
         abaAutorizacoes.classList.remove('hidden');
         abaMoradores.classList.remove('hidden');
       } else {
+        abaPortariaAcessos.classList.remove('hidden');
         rotuloAbaEncomendas.textContent = 'Encomendas';
+        abaEncomendas.classList.remove('hidden');
         abaAutorizacoes.classList.add('hidden');
         abaMoradores.classList.add('hidden');
       }
@@ -1996,7 +1997,7 @@
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
-        subtituloPerfilHeader.textContent = 'Administração • Acessos, Consulta de Encomendas, Autorizações e Moradores';
+        subtituloPerfilHeader.textContent = 'Administração • Pesquisar Encomendas, Autorizações e Moradores';
         btnIrParaEncomendasPorteiro.classList.add('hidden');
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
@@ -2031,9 +2032,11 @@
       atualizarBotoesOperadores();
       aplicarBloqueioEscritaGeral();
 
+      const abasAdmin = ['encomendas', 'autorizacoes', 'moradores'];
+      const abasPorteiro = ['portaria_acessos', 'encomendas'];
       const destinoAba = conta.perfil === 'admin'
-        ? (opcoes.manterAbaAtual ? abaAtual : 'moradores')
-        : (opcoes.manterAbaAtual && ['portaria_acessos', 'encomendas'].includes(abaAtual) ? abaAtual : 'portaria_acessos');
+        ? (opcoes.manterAbaAtual && abasAdmin.includes(abaAtual) ? abaAtual : 'encomendas')
+        : (opcoes.manterAbaAtual && abasPorteiro.includes(abaAtual) ? abaAtual : 'portaria_acessos');
 
       trocarAba(destinoAba);
       renderizarAutorizacoes();
@@ -2090,8 +2093,11 @@
     window.trocarAba = function(aba) {
       if (!usuarioAtivo) return;
       const ehAdmin = usuarioAtivo.perfil === 'admin';
+      const abasAdmin = ['encomendas', 'autorizacoes', 'moradores'];
       const abasPorteiro = ['portaria_acessos', 'encomendas'];
-      const abaPermitida = ehAdmin ? aba : (abasPorteiro.includes(aba) ? aba : 'portaria_acessos');
+      const abaPermitida = ehAdmin
+        ? (abasAdmin.includes(aba) ? aba : 'encomendas')
+        : (abasPorteiro.includes(aba) ? aba : 'portaria_acessos');
 
       abaAtual = abaPermitida;
       secaoEncomendas.classList.add('hidden');
