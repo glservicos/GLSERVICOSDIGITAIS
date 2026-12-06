@@ -506,31 +506,76 @@
             <!-- Número interno do morador (oculto na tela do porteiro) -->
             <input type="hidden" id="whatsapp" value="">
 
-            <!-- 2. REMETENTE (SELEÇÃO RÁPIDA + CAIXA LIVRE MANUAL) -->
-            <div class="space-y-2">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="remetenteSelect" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                    Remetente (seleção rápida)
-                  </label>
-                  <select id="remetenteSelect"
-                    class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
-                    <option value="">Outro / Escrever manualmente</option>
-                    <option value="Mercado Livre">Mercado Livre</option>
-                    <option value="Shopee">Shopee</option>
-                    <option value="TikTok">TikTok</option>
-                    <option value="Kawaii">Kawaii</option>
-                  </select>
-                </div>
+            <!-- 2. REMETENTE (SELEÇÃO RÁPIDA COM LOJAS, MERCADOS E DELIVERY) -->
+            <div>
+              <label for="remetenteSelect" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                Remetente (seleção rápida) *
+              </label>
+              <select id="remetenteSelect" required
+                class="campo-editavel w-full px-3 py-2.5 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
+                <option value="">Selecione o remetente...</option>
 
-                <div>
-                  <label for="descricao" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                    Remetente / Descrição (livre)
-                  </label>
-                  <input type="text" id="descricao" placeholder="Escreva outro remetente ou detalhe..."
-                    class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                </div>
-              </div>
+                <optgroup label="E-commerce & Plataformas">
+                  <option value="Mercado Livre">Mercado Livre</option>
+                  <option value="Shopee">Shopee</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Kwai">Kwai</option>
+                  <option value="Amazon">Amazon</option>
+                  <option value="AliExpress">AliExpress</option>
+                  <option value="Shein">Shein</option>
+                  <option value="Temu">Temu</option>
+                  <option value="Magalu">Magalu</option>
+                  <option value="OLX">OLX</option>
+                </optgroup>
+
+                <optgroup label="Lojas & Varejo">
+                  <option value="Zara">Zara</option>
+                  <option value="Casas Bahia">Casas Bahia</option>
+                  <option value="Lojas Americanas">Lojas Americanas</option>
+                  <option value="Renner">Renner</option>
+                  <option value="C&A">C&amp;A</option>
+                  <option value="Riachuelo">Riachuelo</option>
+                  <option value="Pernambucanas">Pernambucanas</option>
+                  <option value="Centauro">Centauro</option>
+                  <option value="Nike">Nike</option>
+                  <option value="Adidas">Adidas</option>
+                  <option value="Decathlon">Decathlon</option>
+                  <option value="Kalunga">Kalunga</option>
+                  <option value="Droga Raia / Drogasil">Droga Raia / Drogasil</option>
+                </optgroup>
+
+                <optgroup label="Mercados & Supermercados">
+                  <option value="Supermercado Mambo">Supermercado Mambo</option>
+                  <option value="Carrefour">Carrefour</option>
+                  <option value="Extra">Extra</option>
+                  <option value="Pão de Açúcar">Pão de Açúcar</option>
+                  <option value="Assaí Atacadista">Assaí Atacadista</option>
+                  <option value="Atacadão">Atacadão</option>
+                  <option value="Dia">Dia</option>
+                  <option value="Hirota">Hirota</option>
+                  <option value="St Marche">St Marche</option>
+                </optgroup>
+
+                <optgroup label="Delivery, Lanches, Comida & Restaurantes">
+                  <option value="iFood">iFood</option>
+                  <option value="Rappi">Rappi</option>
+                  <option value="99Food">99Food</option>
+                  <option value="Zé Delivery">Zé Delivery</option>
+                  <option value="McDonald's">McDonald's</option>
+                  <option value="Burger King">Burger King</option>
+                  <option value="Habib's">Habib's</option>
+                  <option value="Ragazzo">Ragazzo</option>
+                  <option value="KFC">KFC</option>
+                  <option value="Subway">Subway</option>
+                  <option value="Restaurante / Lanchonete">Restaurante / Lanchonete</option>
+                </optgroup>
+
+                <optgroup label="Outros">
+                  <option value="Correios">Correios</option>
+                  <option value="Transportadora">Transportadora</option>
+                  <option value="Outros">Outros</option>
+                </optgroup>
+              </select>
             </div>
 
             <!-- Opção de abrir WhatsApp automaticamente -->
@@ -974,7 +1019,6 @@
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
     const remetenteSelect = document.getElementById('remetenteSelect');
-    const descricaoInput = document.getElementById('descricao');
     const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
     const btnRegistrarEncomenda = document.getElementById('btnRegistrarEncomenda');
 
@@ -1950,18 +1994,6 @@
 
     selecaoMoradorWhats.addEventListener('change', aplicarSelecaoMorador);
 
-    function montarRemetenteFinal(selecionado, digitadoManual) {
-      const sel = String(selecionado || '').trim();
-      const man = String(digitadoManual || '').trim();
-      if (sel && man) {
-        if (man.toLowerCase().includes(sel.toLowerCase())) {
-          return man;
-        }
-        return `${sel} — ${man}`;
-      }
-      return sel || man || '';
-    }
-
     function normalizarTelefoneWhatsApp(telefone) {
       let digitos = (telefone || '').replace(/\D/g, '');
       if (!digitos) return '';
@@ -2002,7 +2034,6 @@
       apartamentoInput.value = '';
       moradorInput.value = '';
       whatsappInput.value = '';
-      descricaoInput.value = '';
       esconderAvisoMorador();
       resetarCapturaDataHora();
     }
@@ -2138,8 +2169,6 @@
       aplicarSelecaoMorador();
       capturarDataHoraAgora();
 
-      const remetenteFinal = montarRemetenteFinal(remetenteSelect.value, descricaoInput.value);
-
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
         apartamento: apartamentoInput.value.trim(),
@@ -2147,7 +2176,7 @@
         whatsapp: whatsappInput.value.trim(),
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
-        descricao: remetenteFinal,
+        descricao: remetenteSelect.value.trim(),
         registradoPor: nomeOperadorAtual(),
         status: 'pendente',
         criadoEm: new Date().toISOString()
