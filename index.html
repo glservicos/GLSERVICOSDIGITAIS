@@ -1117,6 +1117,15 @@
       return usuarioAtivo ? usuarioAtivo.nomeExibicao : 'Portaria';
     }
 
+    function formatarRotuloResponsavel(nomeResponsavel, ehBaixa = false) {
+      const limpo = String(nomeResponsavel || '').trim();
+      const eAdmin = !limpo || limpo.toLowerCase() === 'administração' || limpo.toLowerCase() === 'administracao' || limpo.toLowerCase() === 'portaria';
+      if (ehBaixa) {
+        return eAdmin ? 'Baixa por: Administração' : `Baixa por porteiro: ${limpo}`;
+      }
+      return eAdmin ? 'Registrado por: Administração' : `Registrado por porteiro: ${limpo}`;
+    }
+
     function chaveUsuarioAtual() {
       return usuarioAtivo ? usuarioAtivo.usuario : '';
     }
@@ -2494,7 +2503,8 @@
         const jaSaiu = item.saiu === true;
         const dataHoraEntrada = formatarDataHoraRegistro(item.criadoEm);
         const dataHoraSaida = formatarDataHoraRegistro(item.saidaEm);
-        const porteiroResponsavel = item.autorizadoPor || 'Portaria';
+        const rotuloRegistro = formatarRotuloResponsavel(item.autorizadoPor, false);
+        const rotuloBaixa = item.baixaPor ? formatarRotuloResponsavel(item.baixaPor, true) : '';
 
         return `
           <div class="bg-white rounded-2xl border ${jaSaiu ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
@@ -2526,8 +2536,8 @@
             </div>
 
             <div class="text-xs text-blue-950 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-              <span><i class="fas fa-user-shield mr-1.5 text-blue-700"></i><strong>Autorizado por:</strong> ${escapeHTML(porteiroResponsavel)}</span>
-              ${item.baixaPor ? `<span><strong>Saída por:</strong> ${escapeHTML(item.baixaPor)}</span>` : ''}
+              <span><i class="fas fa-user-shield mr-1.5 text-blue-700"></i><strong>${escapeHTML(rotuloRegistro)}</strong></span>
+              ${rotuloBaixa ? `<span><strong>${escapeHTML(rotuloBaixa)}</strong></span>` : ''}
             </div>
 
             ${item.observacao ? `
@@ -2589,7 +2599,7 @@
       const novoHistorico = historico.map(item => item.id === id ? retornoAtualizado : item);
       salvarHistoricoCadastros(novoHistorico);
       renderizarCadastros();
-      mostrarAlerta(`Retorno de ${alvo.nome} autorizado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso');
+      mostrarAlerta(`Retorno de ${alvo.nome} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso');
     };
 
     btnLimparCadastro.addEventListener('click', () => {
@@ -2637,7 +2647,7 @@
         formCadastroPessoa.reset();
         blocoCadastroInput.value = 'Bloco A';
         esconderAvisoAutoPreenchimento();
-        mostrarAlerta(`Entrada autorizada por ${operador} para ${atualizado.nome}!`, 'sucesso');
+        mostrarAlerta(`Entrada registrada por ${operador} para ${atualizado.nome}!`, 'sucesso');
         return;
       }
 
@@ -2655,7 +2665,7 @@
       formCadastroPessoa.reset();
       blocoCadastroInput.value = 'Bloco A';
       esconderAvisoAutoPreenchimento();
-      mostrarAlerta(`Entrada salva e autorizada por ${operador}!`, 'sucesso');
+      mostrarAlerta(`Entrada salva e registrada por ${operador}!`, 'sucesso');
     });
 
     filtroTipoCadastroInput.addEventListener('change', renderizarCadastros);
