@@ -386,18 +386,11 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h2 class="text-base sm:text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
-                <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busca em visitantes, prestadores, moradores e veículos de moradores</p>
+                <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busca em visitantes, prestadores, moradores e veículos de moradores[span_2](start_span)[span_2](end_span)</p>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <select id="filtroTipoCadastro"
-                class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="todos">Visitantes e Prestadores</option>
-                <option value="Visitante">Apenas Visitantes</option>
-                <option value="Prestador de Serviço">Apenas Prestadores de Serviço</option>
-              </select>
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <select id="filtroStatusCadastro"
                 class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="ativos_e_buscas">Ativos (e tudo ao buscar)</option>
@@ -1075,7 +1068,6 @@
     const obsCadastroInput = document.getElementById('obsCadastro');
     const btnSalvarEntrada = document.getElementById('btnSalvarEntrada');
     const btnLimparCadastro = document.getElementById('btnLimparCadastro');
-    const filtroTipoCadastroInput = document.getElementById('filtroTipoCadastro');
     const filtroStatusCadastroInput = document.getElementById('filtroStatusCadastro');
     const buscaCadastroInput = document.getElementById('buscaCadastro');
     const listaCadastrosEl = document.getElementById('listaCadastros');
@@ -2466,16 +2458,12 @@
 
       contadorCadastrosEl.textContent = `${ativos.length} ${ativos.length === 1 ? 'ativo' : 'ativos'}`;
 
-      const tipoFiltro = filtroTipoCadastroInput.value;
       const statusFiltro = filtroStatusCadastroInput.value;
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
       const termoLimpo = normalizarCodigo(termo);
       const haFiltroAtivo = Boolean(termo);
 
       const filtrados = baseCompleta.filter(item => {
-        const bateTipo = tipoFiltro === 'todos' || item.tipo === tipoFiltro;
-        if (!bateTipo) return false;
-
         const jaSaiu = item.saiu === true;
 
         if (!haFiltroAtivo) {
@@ -2509,7 +2497,7 @@
         return camposTexto.includes(termo) || (termoLimpo && camposLimpos.includes(termoLimpo));
       });
 
-      const moradoresCorrespondentes = (haFiltroAtivo && tipoFiltro === 'todos' && statusFiltro !== 'saiu')
+      const moradoresCorrespondentes = (haFiltroAtivo && statusFiltro !== 'saiu')
         ? moradoresCadastrados.filter(m => {
             const resumoVeic = formatarResumoVeiculoMorador(m);
             const camposTexto = [
@@ -2765,7 +2753,6 @@
       mostrarAlerta(`Entrada salva e registrada por ${operador}!`, 'sucesso');
     });
 
-    filtroTipoCadastroInput.addEventListener('change', renderizarCadastros);
     filtroStatusCadastroInput.addEventListener('change', renderizarCadastros);
     buscaCadastroInput.addEventListener('input', renderizarCadastros);
 
