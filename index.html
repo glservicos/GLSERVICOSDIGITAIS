@@ -342,11 +342,11 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h2 class="text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
-                <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busque por RG, CPF, placa ou nome do porteiro</p>
+                <p class="text-xs text-slate-500">Veja qual porteiro autorizou cada acesso • Filtre ou busque por porteiro, RG, CPF ou placa</p>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
               <select id="filtroTipoCadastro"
                 class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="todos">Visitantes e Prestadores</option>
@@ -361,6 +361,18 @@
                 <option value="saiu">Apenas que já saíram</option>
               </select>
 
+              <select id="filtroPorteiroCadastro"
+                class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <option value="todos">Todos os porteiros</option>
+                <option value="Gabriel">Gabriel</option>
+                <option value="Moisés">Moisés</option>
+                <option value="Wesley">Wesley</option>
+                <option value="Roberto">Roberto</option>
+                <option value="Clóvis">Clóvis</option>
+                <option value="Claus Ivan">Claus Ivan</option>
+                <option value="Adalberto">Adalberto</option>
+              </select>
+
               <input type="text" id="buscaCadastro" placeholder="Buscar RG, CPF, placa ou porteiro..."
                 class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
@@ -372,7 +384,7 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS (SEM OPÇÃO DE FOTO)                   -->
+      <!-- MÓDULO 1: ENCOMENDAS                                       -->
       <!-- ========================================================== -->
       <div id="secaoEncomendas" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -395,21 +407,76 @@
 
           <form id="formEncomenda" class="space-y-4">
 
-            <!-- Data e Hora Registradas Automaticamente -->
-            <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 border border-slate-800">
-              <div class="flex items-center space-x-2 text-xs sm:text-sm">
-                <i class="fas fa-clock text-emerald-400"></i>
-                <span class="text-slate-300">Recebimento automático:</span>
+            <!-- 1. OPÇÕES SEPARADAS: TIRAR FOTO OU ESCOLHER ARQUIVO -->
+            <div class="space-y-2.5">
+              <label class="block text-sm font-bold text-slate-800">
+                1. Foto da Encomenda
+              </label>
+
+              <input type="file" id="fotoArquivoInput" accept="image/*" class="hidden">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" id="btnAbrirCamera"
+                  class="flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition cursor-pointer">
+                  <i class="fas fa-camera text-lg"></i>
+                  <span>Tirar foto</span>
+                </button>
+
+                <button type="button" id="btnEscolherArquivo"
+                  class="flex items-center justify-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold py-3.5 px-4 rounded-xl transition cursor-pointer">
+                  <i class="fas fa-folder-open text-lg text-blue-600"></i>
+                  <span>Escolher arquivo</span>
+                </button>
               </div>
-              <span id="dataHoraCapturadaTexto" class="text-xs sm:text-sm font-bold text-emerald-400">
-                Registrada ao salvar
-              </span>
+
+              <!-- Câmera ao vivo na tela -->
+              <div id="cameraBox" class="hidden space-y-2.5 bg-slate-950 p-3 rounded-2xl border border-slate-800">
+                <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3]">
+                  <video id="videoCamera" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="btnCapturarFoto"
+                    class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center space-x-2 transition">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Capturar foto agora</span>
+                  </button>
+                  <button type="button" id="btnFecharCamera"
+                    class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                    Cancelar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Status da Foto -->
+              <p id="statusFotoTexto" class="text-xs font-medium text-slate-500 px-1">
+                Escolha "Tirar foto" ou "Escolher arquivo".
+              </p>
+
+              <!-- Prévia da Foto -->
+              <div id="previewContainer" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+                <img id="previewImagem" src="" alt="Prévia da encomenda" class="w-full h-52 object-cover">
+                <button type="button" id="btnRemoverFoto" title="Remover foto"
+                  class="absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow">
+                  <i class="fas fa-times text-xs"></i>
+                </button>
+              </div>
+
+              <!-- Data e Hora Registradas Automaticamente -->
+              <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 border border-slate-800">
+                <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                  <i class="fas fa-clock text-emerald-400"></i>
+                  <span class="text-slate-300">Recebimento automático:</span>
+                </div>
+                <span id="dataHoraCapturadaTexto" class="text-xs sm:text-sm font-bold text-emerald-400">
+                  Aguardando foto...
+                </span>
+              </div>
             </div>
 
-            <!-- 1. SELECIONAR MORADOR / APARTAMENTO / WHATSAPP CADASTRADO PELA ADMINISTRAÇÃO -->
+            <!-- 2. SELECIONAR MORADOR / APARTAMENTO / WHATSAPP CADASTRADO PELA ADMINISTRAÇÃO -->
             <div>
               <label for="selecaoMoradorWhats" class="block text-sm font-bold text-slate-800 mb-1">
-                1. Selecionar Apartamento / Morador / WhatsApp *
+                2. Selecionar Apartamento / Morador / WhatsApp *
               </label>
               <div class="relative">
                 <span class="absolute left-3.5 top-2.5 text-emerald-600 pointer-events-none">
@@ -458,7 +525,7 @@
               </div>
             </div>
 
-            <!-- 2. CAMPOS EM BRANCO PARA VEÍCULO (CARRO / MOTO), MODELO E PLACA -->
+            <!-- 3. CAMPOS EM BRANCO PARA VEÍCULO (CARRO / MOTO), MODELO E PLACA -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center space-x-1.5">
                 <i class="fas fa-car-side text-blue-600"></i>
@@ -492,7 +559,7 @@
               </div>
             </div>
 
-            <!-- 3. DESCRIÇÃO -->
+            <!-- 4. DESCRIÇÃO -->
             <div>
               <label for="descricao" class="block text-sm font-semibold text-slate-700 mb-1">
                 Descrição / Origem
@@ -521,7 +588,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
-              <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para enviar no WhatsApp ou marcar retirada</p>
+              <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para enviar foto + dados no WhatsApp ou marcar retirada</p>
             </div>
 
             <div class="flex items-center gap-2">
@@ -590,7 +657,7 @@
                   placeholder="Ex: Prestador de manutenção / nome para o Apto 102 Bloco A"
                   class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
                 <p class="text-[11px] text-slate-500 mt-1">
-                  Você pode escrever direto aqui ou complementar nos campos abaixo (Tipo / Função, Nome, Apartamento, Bloco, Documento ou Veículo).
+                  Você pode escrever direto aqui ou complementar nos campos abaixo (Nome, Apartamento, Bloco, Função, Documento ou Veículo).
                 </p>
               </div>
 
@@ -599,8 +666,14 @@
                   <label for="funcaoAutorizacao" class="block text-sm font-semibold text-slate-700 mb-1">
                     Tipo / Função
                   </label>
-                  <input type="text" id="funcaoAutorizacao" placeholder=""
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                  <select id="funcaoAutorizacao"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                    <option value="Prestador de Serviço">Prestador de Serviço</option>
+                    <option value="Corretor">Corretor</option>
+                    <option value="Engenheiro">Engenheiro</option>
+                    <option value="Vistoria">Vistoria</option>
+                    <option value="Visitante">Visitante</option>
+                  </select>
                 </div>
 
                 <div>
@@ -751,48 +824,6 @@
                 </div>
               </div>
 
-              <!-- OPÇÃO DE MARCAR SE O MORADOR TEM VEÍCULO (CARRO / MOTO) -->
-              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-                <label class="flex items-center space-x-2.5 text-sm font-bold text-slate-800 cursor-pointer select-none">
-                  <input type="checkbox" id="possuiVeiculoMorador"
-                    class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                  <i class="fas fa-car text-emerald-700"></i>
-                  <span>Marcar se o morador possui veículo (Carro / Moto)</span>
-                </label>
-                <p class="text-[11px] text-slate-500 pl-6">
-                  Marque apenas se o morador tiver veículo. Se não tiver, deixe desmarcado.
-                </p>
-
-                <div id="camposVeiculoMorador" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <div>
-                    <label for="tipoVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
-                      Tipo de Veículo
-                    </label>
-                    <select id="tipoVeiculoMorador"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold">
-                      <option value="Carro">Carro</option>
-                      <option value="Moto">Moto</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="modeloVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
-                      Modelo / Cor
-                    </label>
-                    <input type="text" id="modeloVeiculoMorador" placeholder="Ex: Onix Prata / CG 160"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                  </div>
-
-                  <div>
-                    <label for="placaVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
-                      Placa do Veículo
-                    </label>
-                    <input type="text" id="placaVeiculoMorador" placeholder="Ex: ABC-1D23"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
-                  </div>
-                </div>
-              </div>
-
               <div>
                 <label for="obsMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
                   Dados do Morador / Observação
@@ -812,8 +843,8 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <h3 class="text-base font-bold text-slate-900">Moradores e WhatsApps Cadastrados pela Administração</h3>
-              <input type="text" id="buscaMorador" placeholder="Filtrar apto, nome, número ou placa..."
-                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-64">
+              <input type="text" id="buscaMorador" placeholder="Filtrar apto, nome ou número..."
+                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-60">
             </div>
 
             <div id="listaMoradores" class="divide-y divide-slate-100"></div>
@@ -867,8 +898,10 @@
     };
 
     let usuarioAtivo = null;
+    let fotoAtualDataUrl = '';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
+    let streamCamera = null;
     let cadastroVinculadoId = null;
     let autorizacaoAplicadaId = null;
     let moradorSubstituirId = null;
@@ -921,6 +954,18 @@
     const placaEncomendaInput = document.getElementById('placaEncomenda');
     const descricaoInput = document.getElementById('descricao');
 
+    const fotoArquivoInput = document.getElementById('fotoArquivoInput');
+    const btnAbrirCamera = document.getElementById('btnAbrirCamera');
+    const btnEscolherArquivo = document.getElementById('btnEscolherArquivo');
+    const cameraBox = document.getElementById('cameraBox');
+    const videoCamera = document.getElementById('videoCamera');
+    const btnCapturarFoto = document.getElementById('btnCapturarFoto');
+    const btnFecharCamera = document.getElementById('btnFecharCamera');
+
+    const statusFotoTexto = document.getElementById('statusFotoTexto');
+    const previewContainer = document.getElementById('previewContainer');
+    const previewImagem = document.getElementById('previewImagem');
+    const btnRemoverFoto = document.getElementById('btnRemoverFoto');
     const dataHoraCapturadaTexto = document.getElementById('dataHoraCapturadaTexto');
     const btnLimparForm = document.getElementById('btnLimparForm');
     const abrirWhatsAutomatico = document.getElementById('abrirWhatsAutomatico');
@@ -962,6 +1007,7 @@
     const btnLimparCadastro = document.getElementById('btnLimparCadastro');
     const filtroTipoCadastroInput = document.getElementById('filtroTipoCadastro');
     const filtroStatusCadastroInput = document.getElementById('filtroStatusCadastro');
+    const filtroPorteiroCadastroInput = document.getElementById('filtroPorteiroCadastro');
     const buscaCadastroInput = document.getElementById('buscaCadastro');
     const listaCadastrosEl = document.getElementById('listaCadastros');
 
@@ -975,49 +1021,11 @@
     const aptoMoradorCadInput = document.getElementById('aptoMoradorCad');
     const blocoMoradorCadInput = document.getElementById('blocoMoradorCad');
     const rgCpfMoradorCadInput = document.getElementById('rgCpfMoradorCad');
-    const possuiVeiculoMoradorCheckbox = document.getElementById('possuiVeiculoMorador');
-    const camposVeiculoMoradorDiv = document.getElementById('camposVeiculoMorador');
-    const tipoVeiculoMoradorSelect = document.getElementById('tipoVeiculoMorador');
-    const modeloVeiculoMoradorInput = document.getElementById('modeloVeiculoMorador');
-    const placaVeiculoMoradorInput = document.getElementById('placaVeiculoMorador');
     const obsMoradorCadInput = document.getElementById('obsMoradorCad');
     const btnSalvarMorador = document.getElementById('btnSalvarMorador');
     const btnLimparMorador = document.getElementById('btnLimparMorador');
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
-
-    function alternarCamposVeiculoMorador(marcado) {
-      if (marcado) {
-        camposVeiculoMoradorDiv.classList.remove('hidden');
-        camposVeiculoMoradorDiv.classList.add('grid');
-      } else {
-        camposVeiculoMoradorDiv.classList.add('hidden');
-        camposVeiculoMoradorDiv.classList.remove('grid');
-        tipoVeiculoMoradorSelect.value = 'Carro';
-        modeloVeiculoMoradorInput.value = '';
-        placaVeiculoMoradorInput.value = '';
-      }
-    }
-
-    possuiVeiculoMoradorCheckbox.addEventListener('change', () => {
-      alternarCamposVeiculoMorador(possuiVeiculoMoradorCheckbox.checked);
-    });
-
-    function resetarFormMorador() {
-      formMorador.reset();
-      blocoMoradorCadInput.value = 'Bloco A';
-      possuiVeiculoMoradorCheckbox.checked = false;
-      alternarCamposVeiculoMorador(false);
-    }
-
-    function formatarResumoVeiculoMorador(m) {
-      if (!m || !m.possuiVeiculo) return '';
-      const partes = [];
-      if (m.tipoVeiculo) partes.push(m.tipoVeiculo);
-      if (m.modeloVeiculo) partes.push(m.modeloVeiculo);
-      if (m.placaVeiculo) partes.push(`Placa: ${String(m.placaVeiculo).toUpperCase()}`);
-      return partes.join(' • ') || 'Veículo cadastrado';
-    }
 
     function normalizarBlocoSelecionavel(blocoValor) {
       const limpo = String(blocoValor || '').trim().toUpperCase();
@@ -1040,15 +1048,6 @@
 
     function nomeOperadorAtual() {
       return usuarioAtivo ? usuarioAtivo.nomeExibicao : 'Portaria';
-    }
-
-    function formatarRotuloResponsavel(nomeResponsavel, ehBaixa = false) {
-      const limpo = String(nomeResponsavel || '').trim();
-      const eAdmin = !limpo || limpo.toLowerCase() === 'administração' || limpo.toLowerCase() === 'administracao' || limpo.toLowerCase() === 'portaria';
-      if (ehBaixa) {
-        return eAdmin ? 'Baixa por: Administração' : `Baixa por porteiro: ${limpo}`;
-      }
-      return eAdmin ? 'Registrado por: Administração' : `Registrado por porteiro: ${limpo}`;
     }
 
     function chaveUsuarioAtual() {
@@ -1121,7 +1120,7 @@
       cadastroVinculadoId = null;
 
       documentoPessoaInput.value = aut.documento || '';
-      tipoPessoaInput.value = String(aut.funcao || '').toLowerCase().includes('visitante') ? 'Visitante' : 'Prestador de Serviço';
+      tipoPessoaInput.value = aut.funcao === 'Visitante' ? 'Visitante' : 'Prestador de Serviço';
       nomePessoaInput.value = aut.nome || '';
       aptoCadastroInput.value = aut.apartamento || '';
       blocoCadastroInput.value = normalizarBlocoSelecionavel(aut.bloco);
@@ -1132,7 +1131,7 @@
       if (aut.textoRapido) {
         partesObs.push(aut.textoRapido);
       } else {
-        if (aut.funcao && aut.funcao !== 'Autorização') {
+        if (aut.funcao && aut.funcao !== 'Visitante' && aut.funcao !== 'Prestador de Serviço') {
           partesObs.push(aut.funcao);
         }
         if (aut.observacao) {
@@ -1303,7 +1302,7 @@
       }
 
       const textoRapido = textoRapidoAutorizacaoInput.value.trim();
-      const funcao = funcaoAutorizacaoInput.value.trim() || 'Autorização';
+      const funcao = funcaoAutorizacaoInput.value;
       const nomeInformado = nomeAutorizadoInput.value.trim();
       const documento = docAutorizadoInput.value.trim();
       let apartamento = aptoAutorizadoInput.value.trim();
@@ -1581,6 +1580,7 @@
     }
 
     window.sairDoSistema = function() {
+      pararCamera();
       usuarioAtivo = null;
       localStorage.removeItem(SESSAO_KEY);
       painelNotificacoes.classList.add('hidden');
@@ -1625,6 +1625,7 @@
     }
 
     window.trocarAba = function(aba) {
+      pararCamera();
       secaoEncomendas.classList.add('hidden');
       secaoPortariaAcessos.classList.add('hidden');
       secaoAdministracao.classList.add('hidden');
@@ -1665,7 +1666,7 @@
     function resetarCapturaDataHora() {
       dataRecebimentoAuto = '';
       horaRecebimentoAuto = '';
-      dataHoraCapturadaTexto.textContent = 'Registrada ao salvar';
+      dataHoraCapturadaTexto.textContent = 'Registrada ao tirar/escolher foto';
     }
 
     function atualizarRelogio() {
@@ -1803,16 +1804,76 @@
       return `https://wa.me/${fone}?text=${texto}`;
     }
 
-    window.enviarDadosWhatsApp = function(id) {
+    function dataUrlParaArquivo(dataUrl, nomeArquivo) {
+      const partes = dataUrl.split(',');
+      if (partes.length < 2) return null;
+      const mimeMatch = partes[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+      const binario = atob(partes[1]);
+      const bytes = new Uint8Array(binario.length);
+      for (let i = 0; i < binario.length; i++) {
+        bytes[i] = binario.charCodeAt(i);
+      }
+      return new File([bytes], nomeArquivo, { type: mime });
+    }
+
+    function baixarFotoEncomenda(item) {
+      if (!item.foto) return false;
+      const nomeLimpo = (item.apartamento || 'encomenda').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const link = document.createElement('a');
+      link.href = item.foto;
+      link.download = `encomenda-${nomeLimpo}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return true;
+    }
+
+    window.enviarFotoEDadosWhatsApp = async function(id) {
       const item = obterEncomendas().find(enc => enc.id === id);
       if (!item) return;
 
+      const mensagem = montarTextoMensagem(item);
       const linkZap = gerarLinkWhatsApp(item);
+
+      if (item.foto && navigator.share && navigator.canShare) {
+        const nomeLimpo = (item.apartamento || 'encomenda').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const arquivoFoto = dataUrlParaArquivo(item.foto, `encomenda-${nomeLimpo}.jpg`);
+        if (arquivoFoto && navigator.canShare({ files: [arquivoFoto] })) {
+          try {
+            await navigator.share({
+              title: `Encomenda - ${item.apartamento}`,
+              text: mensagem,
+              files: [arquivoFoto]
+            });
+            mostrarAlerta('Foto e dados enviados pelo compartilhamento!', 'sucesso');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+      }
+
+      let copiouTexto = false;
+      try {
+        await navigator.clipboard.writeText(mensagem);
+        copiouTexto = true;
+      } catch {}
+
+      const baixouFoto = baixarFotoEncomenda(item);
+
       if (linkZap) {
         window.open(linkZap, '_blank', 'noopener,noreferrer');
-        mostrarAlerta('WhatsApp aberto com os dados da encomenda!', 'sucesso');
-      } else {
-        copiarMensagemEncomenda(id);
+      }
+
+      if (baixouFoto && copiouTexto) {
+        mostrarAlerta('Foto baixada e dados copiados! Na conversa do WhatsApp aberta, envie a foto baixada e cole (Ctrl+V) os dados.', 'sucesso');
+      } else if (baixouFoto) {
+        mostrarAlerta('Foto baixada! Abra a conversa do WhatsApp, envie a foto e cole os dados da encomenda.', 'sucesso');
+      } else if (linkZap) {
+        mostrarAlerta('Encomenda sem foto registrada: WhatsApp aberto com os dados da encomenda.', 'sucesso');
+      } else if (copiouTexto) {
+        mostrarAlerta('Dados da encomenda copiados!', 'sucesso');
       }
     };
 
@@ -1828,6 +1889,138 @@
       }
     };
 
+    function pararCamera() {
+      if (streamCamera) {
+        streamCamera.getTracks().forEach(track => track.stop());
+        streamCamera = null;
+      }
+      videoCamera.srcObject = null;
+      cameraBox.classList.add('hidden');
+    }
+
+    function definirFotoPronta(dataUrl, mensagemStatus) {
+      fotoAtualDataUrl = dataUrl;
+      previewImagem.src = fotoAtualDataUrl;
+      previewContainer.classList.remove('hidden');
+      capturarDataHoraAgora();
+      statusFotoTexto.textContent = mensagemStatus || 'Foto registrada com sucesso!';
+      statusFotoTexto.className = 'text-xs font-semibold text-emerald-600 px-1';
+    }
+
+    btnAbrirCamera.addEventListener('click', async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusFotoTexto.textContent = 'Câmera ao vivo não suportada aqui. Use "Escolher arquivo".';
+        statusFotoTexto.className = 'text-xs font-semibold text-amber-600 px-1';
+        return;
+      }
+
+      try {
+        pararCamera();
+        statusFotoTexto.textContent = 'Abrindo câmera...';
+        statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
+
+        streamCamera = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false
+        });
+
+        videoCamera.srcObject = streamCamera;
+        cameraBox.classList.remove('hidden');
+        statusFotoTexto.textContent = 'Aponte para a encomenda e toque em "Capturar foto agora".';
+        statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
+      } catch (err) {
+        pararCamera();
+        statusFotoTexto.textContent = 'Não foi possível abrir a câmera (verifique a permissão ou use "Escolher arquivo").';
+        statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
+      }
+    });
+
+    btnCapturarFoto.addEventListener('click', () => {
+      if (!videoCamera.videoWidth || !videoCamera.videoHeight) {
+        statusFotoTexto.textContent = 'Aguarde o vídeo da câmera aparecer.';
+        statusFotoTexto.className = 'text-xs font-semibold text-amber-600 px-1';
+        return;
+      }
+
+      const maxLargura = 800;
+      const escala = videoCamera.videoWidth > maxLargura ? maxLargura / videoCamera.videoWidth : 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(videoCamera.videoWidth * escala));
+      canvas.height = Math.max(1, Math.round(videoCamera.videoHeight * escala));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(videoCamera, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
+      pararCamera();
+      definirFotoPronta(dataUrl, 'Foto tirada na câmera e data/hora registradas!');
+    });
+
+    btnFecharCamera.addEventListener('click', () => {
+      pararCamera();
+      if (!fotoAtualDataUrl) {
+        statusFotoTexto.textContent = 'Câmera fechada. Escolha "Tirar foto" ou "Escolher arquivo".';
+        statusFotoTexto.className = 'text-xs font-medium text-slate-500 px-1';
+      }
+    });
+
+    btnEscolherArquivo.addEventListener('click', () => {
+      pararCamera();
+      fotoArquivoInput.value = '';
+      fotoArquivoInput.click();
+    });
+
+    fotoArquivoInput.addEventListener('change', (e) => {
+      const arquivo = e.target.files && e.target.files[0];
+      if (!arquivo) return;
+
+      statusFotoTexto.textContent = 'Carregando arquivo...';
+      statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
+
+      const objectUrl = URL.createObjectURL(arquivo);
+      const img = new Image();
+
+      img.onload = () => {
+        try {
+          const maxLargura = 800;
+          const escala = img.width > maxLargura ? maxLargura / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * escala));
+          canvas.height = Math.max(1, Math.round(img.height * escala));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          definirFotoPronta(dataUrl, 'Arquivo carregado e data/hora registradas!');
+        } catch (err) {
+          statusFotoTexto.textContent = 'Erro ao carregar o arquivo.';
+          statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
+        } finally {
+          URL.revokeObjectURL(objectUrl);
+        }
+      };
+
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        statusFotoTexto.textContent = 'Não foi possível ler esse arquivo.';
+        statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
+      };
+
+      img.src = objectUrl;
+    });
+
+    function limparFotoEstado() {
+      pararCamera();
+      fotoAtualDataUrl = '';
+      fotoArquivoInput.value = '';
+      previewImagem.src = '';
+      previewContainer.classList.add('hidden');
+      statusFotoTexto.textContent = 'Escolha "Tirar foto" ou "Escolher arquivo".';
+      statusFotoTexto.className = 'text-xs font-medium text-slate-500 px-1';
+      resetarCapturaDataHora();
+    }
+
+    btnRemoverFoto.addEventListener('click', limparFotoEstado);
+
     function limparFormularioEncomenda() {
       formEncomenda.reset();
       selecaoMoradorWhats.value = '';
@@ -1838,7 +2031,7 @@
       modeloVeiculoEncomendaInput.value = '';
       placaEncomendaInput.value = '';
       esconderAvisoMorador();
-      resetarCapturaDataHora();
+      limparFotoEstado();
     }
 
     btnLimparForm.addEventListener('click', limparFormularioEncomenda);
@@ -1893,53 +2086,68 @@
         const resumoVeiculo = montarResumoVeiculo(item);
 
         return `
-          <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1 rounded-lg">
-                  ${escapeHTML(item.apartamento)}
-                </span>
-                ${entregue
-                  ? `<span class="bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-check mr-1"></i>Retirada</span>`
-                  : `<span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-clock mr-1"></i>Aguardando retirada</span>`
-                }
+          <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition">
+            <div class="flex flex-col sm:flex-row gap-4">
+              ${item.foto ? `
+                <a href="${item.foto}" target="_blank" class="sm:w-36 h-36 rounded-xl overflow-hidden border border-slate-200 shrink-0 block bg-slate-100">
+                  <img src="${item.foto}" alt="Foto da encomenda ${item.apartamento}" class="w-full h-full object-cover hover:scale-105 transition">
+                </a>
+              ` : `
+                <div class="sm:w-36 h-24 sm:h-36 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 shrink-0">
+                  <i class="fas fa-image text-xl mb-1"></i>
+                  <span class="text-[11px]">Sem foto</span>
+                </div>
+              `}
+
+              <div class="flex-1 min-w-0 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1 rounded-lg">
+                      ${escapeHTML(item.apartamento)}
+                    </span>
+                    ${entregue
+                      ? `<span class="bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-check mr-1"></i>Retirada</span>`
+                      : `<span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-clock mr-1"></i>Aguardando retirada</span>`
+                    }
+                  </div>
+                  <span class="text-xs font-medium text-slate-500">
+                    <i class="far fa-calendar-alt mr-1"></i>${escapeHTML(dataBR)} • ${escapeHTML(item.horaRecebimento || '')}
+                  </span>
+                </div>
+
+                <div class="text-sm text-slate-700 space-y-1">
+                  ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
+                  <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp || 'Não informado')}</div>
+                  ${resumoVeiculo ? `<div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(resumoVeiculo)}</div>` : ''}
+                  ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
+                  <div><strong class="text-slate-900">Registrado por:</strong> <span class="font-semibold text-blue-700">${escapeHTML(item.registradoPor || 'Portaria')}</span></div>
+                </div>
+
+                <div class="pt-2 flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="enviarFotoEDadosWhatsApp('${item.id}')"
+                    class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                    <i class="fab fa-whatsapp text-base"></i>
+                    <span>Enviar foto + dados</span>
+                  </button>
+
+                  <button type="button" onclick="copiarMensagemEncomenda('${item.id}')"
+                    class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
+                    <i class="far fa-copy"></i>
+                    <span>Copiar texto</span>
+                  </button>
+
+                  <button type="button" onclick="alternarStatus('${item.id}')"
+                    class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                    <i class="fas ${entregue ? 'fa-undo' : 'fa-check-double'}"></i>
+                    <span>${entregue ? 'Marcar Pendente' : 'Marcar Retirada'}</span>
+                  </button>
+
+                  <button type="button" onclick="excluirEncomenda('${item.id}')" title="Excluir registro"
+                    class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ml-auto">
+                    <i class="fas fa-trash-alt"></i>
+                  </button>
+                </div>
               </div>
-              <span class="text-xs font-medium text-slate-500">
-                <i class="far fa-calendar-alt mr-1"></i>${escapeHTML(dataBR)} • ${escapeHTML(item.horaRecebimento || '')}
-              </span>
-            </div>
-
-            <div class="text-sm text-slate-700 space-y-1">
-              ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
-              <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp || 'Não informado')}</div>
-              ${resumoVeiculo ? `<div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(resumoVeiculo)}</div>` : ''}
-              ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
-              <div><strong class="text-slate-900">Registrado por:</strong> <span class="font-semibold text-blue-700">${escapeHTML(item.registradoPor || 'Portaria')}</span></div>
-            </div>
-
-            <div class="pt-2 flex flex-wrap items-center gap-2">
-              <button type="button" onclick="enviarDadosWhatsApp('${item.id}')"
-                class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
-                <i class="fab fa-whatsapp text-base"></i>
-                <span>Enviar no WhatsApp</span>
-              </button>
-
-              <button type="button" onclick="copiarMensagemEncomenda('${item.id}')"
-                class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
-                <i class="far fa-copy"></i>
-                <span>Copiar texto</span>
-              </button>
-
-              <button type="button" onclick="alternarStatus('${item.id}')"
-                class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-                <i class="fas ${entregue ? 'fa-undo' : 'fa-check-double'}"></i>
-                <span>${entregue ? 'Marcar Pendente' : 'Marcar Retirada'}</span>
-              </button>
-
-              <button type="button" onclick="excluirEncomenda('${item.id}')" title="Excluir registro"
-                class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ml-auto">
-                <i class="fas fa-trash-alt"></i>
-              </button>
             </div>
           </div>
         `;
@@ -1976,7 +2184,10 @@
       e.preventDefault();
 
       aplicarSelecaoMorador();
-      capturarDataHoraAgora();
+
+      if (!dataRecebimentoAuto || !horaRecebimentoAuto) {
+        capturarDataHoraAgora();
+      }
 
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
@@ -1989,6 +2200,7 @@
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
         descricao: descricaoInput.value.trim(),
+        foto: fotoAtualDataUrl,
         registradoPor: nomeOperadorAtual(),
         status: 'pendente',
         criadoEm: new Date().toISOString()
@@ -2005,7 +2217,7 @@
       limparFormularioEncomenda();
 
       if (deveAbrir && linkWhats) {
-        mostrarAlerta('Encomenda registrada e WhatsApp aberto!', 'sucesso');
+        mostrarAlerta('Encomenda registrada! Use "Enviar foto + dados" no card para incluir a foto junto com os dados.', 'sucesso');
         window.open(linkWhats, '_blank', 'noopener,noreferrer');
       } else if (deveAbrir && !linkWhats) {
         mostrarAlerta('Encomenda registrada, mas o WhatsApp não abriu porque falta um número cadastrado pela Administração para este morador.', 'aviso');
@@ -2150,13 +2362,19 @@
 
       const tipoFiltro = filtroTipoCadastroInput.value;
       const statusFiltro = filtroStatusCadastroInput.value;
+      const porteiroFiltro = (filtroPorteiroCadastroInput.value || 'todos').toLowerCase();
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
       const termoLimpo = normalizarCodigo(termo);
-      const haFiltroAtivo = Boolean(termo);
+      const haFiltroAtivo = Boolean(termo) || porteiroFiltro !== 'todos';
 
       const filtrados = baseCompleta.filter(item => {
         const bateTipo = tipoFiltro === 'todos' || item.tipo === tipoFiltro;
         if (!bateTipo) return false;
+
+        const porteiroItem = (item.autorizadoPor || 'Portaria').toLowerCase();
+        if (porteiroFiltro !== 'todos' && porteiroItem !== porteiroFiltro) {
+          return false;
+        }
 
         const jaSaiu = item.saiu === true;
 
@@ -2168,6 +2386,8 @@
 
         if (statusFiltro === 'ativo' && jaSaiu) return false;
         if (statusFiltro === 'saiu' && !jaSaiu) return false;
+
+        if (!termo) return true;
 
         const camposTexto = [
           item.nome,
@@ -2193,7 +2413,7 @@
 
       if (filtrados.length === 0) {
         const mensagemVazia = haFiltroAtivo
-          ? 'Nenhum cadastro encontrado para esse RG, CPF, placa ou porteiro.'
+          ? 'Nenhum cadastro encontrado para esse porteiro, RG, CPF ou placa.'
           : (statusFiltro === 'saiu'
               ? 'Nenhum cadastro com saída registrada no momento.'
               : 'Nenhum visitante ou prestador ativo no momento.');
@@ -2215,8 +2435,7 @@
         const jaSaiu = item.saiu === true;
         const dataHoraEntrada = formatarDataHoraRegistro(item.criadoEm);
         const dataHoraSaida = formatarDataHoraRegistro(item.saidaEm);
-        const rotuloRegistro = formatarRotuloResponsavel(item.autorizadoPor, false);
-        const rotuloBaixa = item.baixaPor ? formatarRotuloResponsavel(item.baixaPor, true) : '';
+        const porteiroResponsavel = item.autorizadoPor || 'Portaria';
 
         return `
           <div class="bg-white rounded-2xl border ${jaSaiu ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
@@ -2248,8 +2467,8 @@
             </div>
 
             <div class="text-xs text-blue-950 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-              <span><i class="fas fa-user-shield mr-1.5 text-blue-700"></i><strong>${escapeHTML(rotuloRegistro)}</strong></span>
-              ${rotuloBaixa ? `<span><strong>${escapeHTML(rotuloBaixa)}</strong></span>` : ''}
+              <span><i class="fas fa-user-shield mr-1.5 text-blue-700"></i><strong>Autorizado por:</strong> ${escapeHTML(porteiroResponsavel)}</span>
+              ${item.baixaPor ? `<span><strong>Saída por:</strong> ${escapeHTML(item.baixaPor)}</span>` : ''}
             </div>
 
             ${item.observacao ? `
@@ -2311,7 +2530,7 @@
       const novoHistorico = historico.map(item => item.id === id ? retornoAtualizado : item);
       salvarHistoricoCadastros(novoHistorico);
       renderizarCadastros();
-      mostrarAlerta(`Retorno de ${alvo.nome} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso');
+      mostrarAlerta(`Retorno de ${alvo.nome} autorizado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso');
     };
 
     btnLimparCadastro.addEventListener('click', () => {
@@ -2359,7 +2578,7 @@
         formCadastroPessoa.reset();
         blocoCadastroInput.value = 'Bloco A';
         esconderAvisoAutoPreenchimento();
-        mostrarAlerta(`Entrada registrada por ${operador} para ${atualizado.nome}!`, 'sucesso');
+        mostrarAlerta(`Entrada autorizada por ${operador} para ${atualizado.nome}!`, 'sucesso');
         return;
       }
 
@@ -2377,11 +2596,12 @@
       formCadastroPessoa.reset();
       blocoCadastroInput.value = 'Bloco A';
       esconderAvisoAutoPreenchimento();
-      mostrarAlerta(`Entrada salva e registrada por ${operador}!`, 'sucesso');
+      mostrarAlerta(`Entrada salva e autorizada por ${operador}!`, 'sucesso');
     });
 
     filtroTipoCadastroInput.addEventListener('change', renderizarCadastros);
     filtroStatusCadastroInput.addEventListener('change', renderizarCadastros);
+    filtroPorteiroCadastroInput.addEventListener('change', renderizarCadastros);
     buscaCadastroInput.addEventListener('input', renderizarCadastros);
 
     function obterMoradores() {
@@ -2445,10 +2665,6 @@
       const apartamento = aptoMoradorCadInput.value.trim();
       const bloco = normalizarBlocoSelecionavel(blocoMoradorCadInput.value);
       const rgCpf = rgCpfMoradorCadInput.value.trim();
-      const possuiVeiculo = possuiVeiculoMoradorCheckbox.checked;
-      const tipoVeiculo = possuiVeiculo ? tipoVeiculoMoradorSelect.value : '';
-      const modeloVeiculo = possuiVeiculo ? modeloVeiculoMoradorInput.value.trim() : '';
-      const placaVeiculo = possuiVeiculo ? placaVeiculoMoradorInput.value.trim().toUpperCase() : '';
       const observacao = obsMoradorCadInput.value.trim();
 
       if (!nome || !numero || !apartamento) {
@@ -2471,10 +2687,6 @@
         apartamento,
         bloco,
         rgCpf,
-        possuiVeiculo,
-        tipoVeiculo,
-        modeloVeiculo,
-        placaVeiculo,
         observacao,
         criadoEm: new Date().toISOString()
       };
@@ -2482,22 +2694,20 @@
       lista.unshift(novoMorador);
       salvarMoradores(lista);
       renderizarMoradores();
-      resetarFormMorador();
+      formMorador.reset();
+      blocoMoradorCadInput.value = 'Bloco A';
       esconderAvisoAptoOcupado();
 
       const unidadeLabel = formatarAptoComBloco(apartamento, bloco);
-      const resumoVeic = formatarResumoVeiculoMorador(novoMorador);
-      const extraVeic = resumoVeic ? ` • Veículo: ${resumoVeic}` : '';
-
       if (moradorAntigo) {
         criarNotificacaoParaPorteiros(
           'Troca de morador e WhatsApp autorizada',
-          `${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
+          `${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}).`
         );
       } else {
         criarNotificacaoParaPorteiros(
           'Novo morador e WhatsApp cadastrado',
-          `${unidadeLabel}: ${nome} autorizado pela Administração (WhatsApp: ${numero}${extraVeic}).`
+          `${unidadeLabel}: ${nome} autorizado pela Administração (WhatsApp: ${numero}).`
         );
       }
 
@@ -2552,8 +2762,6 @@
       nomeMoradorCadInput.value = '';
       numeroMoradorCadInput.value = '';
       rgCpfMoradorCadInput.value = '';
-      possuiVeiculoMoradorCheckbox.checked = false;
-      alternarCamposVeiculoMorador(false);
       obsMoradorCadInput.value = '';
       moradorSubstituirId = alvo.id;
 
@@ -2573,7 +2781,6 @@
       const filtrados = todos.filter(m => {
         if (!termo) return true;
         const unidadeCompleta = formatarAptoComBloco(m.apartamento, m.bloco).toLowerCase();
-        const resumoVeic = formatarResumoVeiculoMorador(m).toLowerCase();
         return (
           unidadeCompleta.includes(termo) ||
           (m.nome || '').toLowerCase().includes(termo) ||
@@ -2581,7 +2788,6 @@
           (m.apartamento || '').toLowerCase().includes(termo) ||
           (m.bloco || '').toLowerCase().includes(termo) ||
           (m.rgCpf || '').toLowerCase().includes(termo) ||
-          resumoVeic.includes(termo) ||
           (m.observacao || '').toLowerCase().includes(termo)
         );
       });
@@ -2597,7 +2803,6 @@
 
       listaMoradoresEl.innerHTML = filtrados.map(m => {
         const unidade = formatarAptoComBloco(m.apartamento, m.bloco);
-        const resumoVeic = formatarResumoVeiculoMorador(m);
 
         return `
           <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2605,7 +2810,6 @@
               <div class="flex flex-wrap items-center gap-2">
                 <span class="bg-slate-900 text-white font-bold text-xs px-2.5 py-1 rounded-lg">${escapeHTML(unidade)}</span>
                 <strong class="text-slate-900">${escapeHTML(m.nome)}</strong>
-                ${resumoVeic ? `<span class="bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold px-2.5 py-0.5 rounded-full"><i class="fas fa-car mr-1"></i>${escapeHTML(resumoVeic)}</span>` : ''}
               </div>
               <div class="text-xs text-slate-600">
                 <strong>WhatsApp:</strong> <span class="font-semibold text-emerald-700">${escapeHTML(m.numero)}</span>
@@ -2632,7 +2836,8 @@
     }
 
     btnLimparMorador.addEventListener('click', () => {
-      resetarFormMorador();
+      formMorador.reset();
+      blocoMoradorCadInput.value = 'Bloco A';
       esconderAvisoAptoOcupado();
     });
 
