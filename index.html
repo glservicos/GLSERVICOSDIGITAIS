@@ -52,6 +52,7 @@
             <option value="clausivan">Clausivan</option>
             <option value="clovis">Clóvis</option>
             <option value="roberto">Roberto</option>
+            <option value="cicero">Cícero</option>
             <option value="admin">Administração</option>
           </select>
         </div>
@@ -149,24 +150,24 @@
         </div>
       </div>
 
-      <!-- Navegação entre Módulos -->
-      <div class="bg-slate-950/80 border-t border-slate-800">
+      <!-- Navegação entre Módulos (bloqueada até entrar com usuário e senha) -->
+      <div id="barraAbasNavegacao" class="bg-slate-950/80 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 py-2 flex-wrap items-center justify-between">
           <div class="flex gap-2 flex-wrap">
             <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
-              class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
               <i class="fas fa-box-open"></i>
               <span>Encomendas</span>
             </button>
 
             <button type="button" id="abaPortariaAcessos" onclick="trocarAba('portaria_acessos')"
-              class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
               <i class="fas fa-door-open"></i>
               <span>Visitantes e Prestadores</span>
             </button>
 
             <button type="button" id="abaAutorizacoes" onclick="trocarAba('autorizacoes')"
-              class="relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
               <i class="fas fa-key"></i>
               <span>Autorizações</span>
               <span id="badgeAbaAutorizacoes"
@@ -176,7 +177,7 @@
             </button>
 
             <button type="button" id="abaMoradores" onclick="trocarAba('moradores')"
-              class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              class="aba-navegacao inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
               <i class="fas fa-users"></i>
               <span>Moradores</span>
             </button>
@@ -234,6 +235,12 @@
             <span>Roberto</span>
           </button>
 
+          <button type="button" data-operador="cicero" onclick="abrirModalOperador('cicero')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Cícero</span>
+          </button>
+
           <button type="button" data-operador="admin" onclick="abrirModalOperador('admin')"
             class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition cursor-pointer">
             <i class="fas fa-user-shield"></i>
@@ -250,7 +257,7 @@
       <div id="bannerBloqueioEscrita" class="rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 px-4 py-3.5 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="flex items-center space-x-2.5">
           <i class="fas fa-lock text-amber-600 text-base"></i>
-          <span>Sistema bloqueado para escrita: clique no seu nome na barra de operadores acima e digite sua senha para liberar os campos.</span>
+          <span>Sistema bloqueado para escrita: clique no seu nome na barra de operadores acima e digite sua senha para liberar os campos e as abas.</span>
         </div>
         <button type="button" onclick="abrirModalOperador('gabriel')"
           class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
@@ -903,6 +910,7 @@
       clausivan: { senha: '6060', perfil: 'porteiro', nomeExibicao: 'Clausivan' },
       clovis:    { senha: '5050', perfil: 'porteiro', nomeExibicao: 'Clóvis' },
       roberto:   { senha: '4040', perfil: 'porteiro', nomeExibicao: 'Roberto' },
+      cicero:    { senha: '8080', perfil: 'porteiro', nomeExibicao: 'Cícero' },
       admin:     { senha: 'adm2026', perfil: 'admin', nomeExibicao: 'Administração' }
     };
 
@@ -1076,7 +1084,7 @@
 
       fecharModalOperador();
       ativarSessao(user, { manterAbaAtual: true });
-      mostrarAlerta(`Operador alterado para ${conta.nomeExibicao}. Campos liberados!`, 'sucesso');
+      mostrarAlerta(`Operador alterado para ${conta.nomeExibicao}. Campos e abas liberados!`, 'sucesso');
     });
 
     function atualizarBotoesOperadores() {
@@ -1258,6 +1266,7 @@
     };
 
     window.irParaAutorizacoesPorteiro = function() {
+      if (!exigirOperadorAutenticado('abrir autorizações')) return;
       painelNotificacoes.classList.add('hidden');
       trocarAba('autorizacoes');
       painelAutorizacoesPorteiro.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1637,8 +1646,23 @@
       }
     });
 
+    function atualizarEstadoAbasNavegacao(autenticado) {
+      const abas = document.querySelectorAll('.aba-navegacao');
+      abas.forEach(btn => {
+        btn.disabled = !autenticado;
+        if (!autenticado) {
+          btn.setAttribute('aria-disabled', 'true');
+          btn.classList.add('cursor-not-allowed', 'opacity-50', 'pointer-events-none');
+        } else {
+          btn.removeAttribute('aria-disabled');
+          btn.classList.remove('cursor-not-allowed', 'opacity-50', 'pointer-events-none');
+        }
+      });
+    }
+
     function aplicarBloqueioEscritaGeral() {
       const autenticado = Boolean(usuarioAtivo);
+      atualizarEstadoAbasNavegacao(autenticado);
       const campos = document.querySelectorAll('.campo-editavel');
 
       campos.forEach(campo => {
@@ -1671,7 +1695,7 @@
         badgePerfilAtivo.className = 'bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full';
         subtituloPerfilHeader.textContent = 'Bloqueado • Clique no seu nome e digite a senha para escrever';
         subtituloPerfilHeader.className = 'text-xs text-amber-300 font-medium';
-        subtituloPrincipal.innerHTML = 'Clique no seu nome na barra de operadores e informe a senha para liberar o cadastro.';
+        subtituloPrincipal.innerHTML = 'Clique no seu nome na barra de operadores e informe a senha para liberar o cadastro e as abas.';
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
       } else {
@@ -1737,10 +1761,19 @@
 
     window.sairDoSistema = function() {
       usuarioAtivo = null;
+      abaAtual = 'portaria_acessos';
       try {
         localStorage.removeItem(SESSAO_KEY);
       } catch {}
       painelNotificacoes.classList.add('hidden');
+      secaoEncomendas.classList.add('hidden');
+      secaoAutorizacoes.classList.add('hidden');
+      secaoMoradores.classList.add('hidden');
+      secaoPortariaAcessos.classList.remove('hidden');
+      abaEncomendas.className = estiloAba(false);
+      abaPortariaAcessos.className = estiloAba(true);
+      abaAutorizacoes.className = estiloAba(false);
+      abaMoradores.className = estiloAba(false);
       atualizarBotoesOperadores();
       aplicarBloqueioEscritaGeral();
       renderizarAutorizacoes();
@@ -1766,11 +1799,12 @@
 
     function estiloAba(ativa) {
       return ativa
-        ? 'relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition'
-        : 'relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        ? 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition'
+        : 'aba-navegacao relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
     }
 
     window.trocarAba = function(aba) {
+      if (!usuarioAtivo) return;
       abaAtual = aba;
       secaoEncomendas.classList.add('hidden');
       secaoPortariaAcessos.classList.add('hidden');
@@ -1785,9 +1819,7 @@
       if (aba === 'portaria_acessos') {
         secaoPortariaAcessos.classList.remove('hidden');
         abaPortariaAcessos.className = estiloAba(true);
-        if (usuarioAtivo) {
-          subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
-        }
+        subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
         renderizarCadastros();
       } else if (aba === 'autorizacoes') {
         secaoAutorizacoes.classList.remove('hidden');
@@ -1802,6 +1834,7 @@
         abaEncomendas.className = estiloAba(true);
         atualizarListaSelecaoMoradores();
       }
+      atualizarEstadoAbasNavegacao(true);
     };
 
     function capturarDataHoraAgora() {
