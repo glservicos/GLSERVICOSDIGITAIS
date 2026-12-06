@@ -129,7 +129,7 @@
         </div>
       </div>
 
-      <!-- Navegação entre Módulos -->
+      <!-- Navegação entre Módulos (Parte por Parte) -->
       <div class="bg-slate-950/80 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 py-2 flex-wrap">
           <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
@@ -139,13 +139,25 @@
           </button>
 
           <button type="button" id="abaPortariaAcessos" onclick="trocarAba('portaria_acessos')"
-            class="relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
             <i class="fas fa-door-open"></i>
             <span>Visitantes e Prestadores</span>
+          </button>
+
+          <button type="button" id="abaAutorizacoes" onclick="trocarAba('autorizacoes')"
+            class="relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            <i class="fas fa-key"></i>
+            <span>Autorizações</span>
             <span id="badgeAbaAutorizacoes"
               class="hidden ml-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">
               0
             </span>
+          </button>
+
+          <button type="button" id="abaMoradores" onclick="trocarAba('moradores')"
+            class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+            <i class="fas fa-users"></i>
+            <span>Moradores</span>
           </button>
 
           <button type="button" id="abaAdministracao" onclick="trocarAba('administracao')"
@@ -185,7 +197,7 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 2: VISITANTES E PRESTADORES (CADASTRO NO TOPO)      -->
+      <!-- MÓDULO 2: VISITANTES E PRESTADORES                         -->
       <!-- ========================================================== -->
       <div id="secaoPortariaAcessos" class="hidden space-y-8">
 
@@ -309,34 +321,7 @@
           </form>
         </section>
 
-        <!-- 2. AUTORIZAÇÕES DA ADMINISTRAÇÃO LOGO ABAIXO DO CADASTRO -->
-        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-amber-400 bg-amber-50/90 shadow-sm p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
-            <div class="flex items-center gap-2.5">
-              <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
-                <i class="fas fa-bullhorn"></i>
-              </span>
-              <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-                  <span>Autorizações da Administração (Corretor, Engenheiro, Vistoria...)</span>
-                  <span id="contadorAutorizacoesNaoVistas"
-                    class="hidden bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                    0 novas
-                  </span>
-                </h2>
-                <p class="text-xs text-amber-900">
-                  Ficam em alerta até você visualizar e clicar em <strong>Preencher cadastro</strong> ou <strong>Marcar como vista</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="listaAutorizacoesPorteiro" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Renderizado via JS -->
-          </div>
-        </section>
-
-        <!-- 3. ENTRADAS, SAÍDAS E HISTÓRICO ABAIXO -->
+        <!-- 2. ENTRADAS, SAÍDAS E HISTÓRICO ABAIXO -->
         <section class="space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col gap-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -539,287 +524,345 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 3: ADMINISTRAÇÃO (ABAS: AUTORIZAÇÕES / MORADORES)  -->
+      <!-- MÓDULO 3: AUTORIZAÇÕES (PARTE SEPARADA)                    -->
       <!-- ========================================================== -->
-      <div id="secaoAdministracao" class="hidden max-w-4xl mx-auto space-y-6">
+      <div id="secaoAutorizacoes" class="hidden max-w-4xl mx-auto space-y-6">
 
-        <div id="avisoBloqueioMorador" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-4 text-sm flex flex-wrap items-center justify-between gap-3">
-          <span>Esta área é exclusiva do usuário da <strong>Administração</strong>.</span>
+        <div id="avisoBloqueioAutorizacoes" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-4 text-sm flex flex-wrap items-center justify-between gap-3">
+          <span>Enviar novas autorizações é exclusivo da <strong>Administração</strong>. Aqui na portaria você visualiza os alertas e preenche o cadastro.</span>
           <button type="button" onclick="sairDoSistema()" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
             Entrar como Administração
           </button>
         </div>
 
-        <!-- SUB-ABAS DENTRO DA ADMINISTRAÇÃO -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-2 flex flex-wrap gap-2">
-          <button type="button" id="subAbaAutorizacoes" onclick="trocarSubAbaAdmin('autorizacoes')"
-            class="flex-1 min-w-[180px] inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white transition cursor-pointer">
-            <i class="fas fa-key"></i>
-            <span>Autorizações (Admin)</span>
-          </button>
-
-          <button type="button" id="subAbaMoradores" onclick="trocarSubAbaAdmin('moradores')"
-            class="flex-1 min-w-[180px] inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-            <i class="fas fa-users"></i>
-            <span>Moradores e WhatsApp</span>
-          </button>
-        </div>
-
-        <!-- SUB-ABA 1: AUTORIZAÇÕES DA ADMINISTRAÇÃO -->
-        <div id="painelSubAbaAutorizacoes" class="space-y-6">
-          <div class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-6 sm:p-8 space-y-6">
-            <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-amber-400 bg-amber-50/90 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i class="fas fa-bullhorn"></i>
+              </span>
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Aba Exclusiva • Autorizações</span>
-                <h2 class="text-xl font-extrabold text-slate-900">Escrever e Enviar Autorização para a Portaria</h2>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  Escreva quem vai vir (prestador, corretor, engenheiro etc.) e o apartamento. Chega como alerta na tela do porteiro até ele ver ou registrar.
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                  <span>Autorizações Pendentes para a Portaria</span>
+                  <span id="contadorAutorizacoesNaoVistas"
+                    class="hidden bg-red-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                    0 novas
+                  </span>
+                </h2>
+                <p class="text-xs text-amber-900">
+                  Ficam em alerta até você visualizar e clicar em <strong>Preencher cadastro</strong> ou <strong>Marcar como vista</strong>.
                 </p>
               </div>
-              <button type="button" id="btnLimparAutorizacao" class="text-xs text-slate-500 hover:text-slate-800 underline">
-                Limpar campos
-              </button>
+            </div>
+          </div>
+
+          <div id="listaAutorizacoesPorteiro" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Renderizado via JS -->
+          </div>
+        </section>
+
+        <div class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Parte de Autorizações</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Escrever e Enviar Autorização para a Portaria</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Escreva quem vai vir (prestador, corretor, engenheiro etc.) e o apartamento. Chega como alerta na tela do porteiro até ele ver ou registrar.
+              </p>
+            </div>
+            <button type="button" id="btnLimparAutorizacao" class="text-xs text-slate-500 hover:text-slate-800 underline">
+              Limpar campos
+            </button>
+          </div>
+
+          <form id="formAutorizacaoAdmin" class="space-y-4">
+            <div>
+              <label for="textoRapidoAutorizacao" class="block text-sm font-extrabold text-blue-900 mb-1">
+                Autorização Rápida (escreva o prestador/visitante e o apartamento) *
+              </label>
+              <input type="text" id="textoRapidoAutorizacao" required
+                placeholder="Ex: Prestador de manutenção / nome para o Apto 102 Bloco A"
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
+              <p class="text-[11px] text-slate-500 mt-1">
+                Você pode escrever direto aqui ou complementar nos campos abaixo (Tipo / Função, Nome, Apartamento, Bloco, Documento ou Veículo).
+              </p>
             </div>
 
-            <form id="formAutorizacaoAdmin" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label for="textoRapidoAutorizacao" class="block text-sm font-extrabold text-blue-900 mb-1">
-                  Autorização Rápida (escreva o prestador/visitante e o apartamento) *
+                <label for="funcaoAutorizacao" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Tipo / Função
                 </label>
-                <input type="text" id="textoRapidoAutorizacao" required
-                  placeholder="Ex: Prestador de manutenção / nome para o Apto 102 Bloco A"
-                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
-                <p class="text-[11px] text-slate-500 mt-1">
-                  Você pode escrever direto aqui ou complementar nos campos abaixo (Tipo / Função, Nome, Apartamento, Bloco, Documento ou Veículo).
-                </p>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
-                  <label for="funcaoAutorizacao" class="block text-sm font-semibold text-slate-700 mb-1">
-                    Tipo / Função
-                  </label>
-                  <input type="text" id="funcaoAutorizacao" placeholder=""
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
-                </div>
-
-                <div>
-                  <label for="nomeAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
-                    Nome do Prestador / Pessoa
-                  </label>
-                  <input type="text" id="nomeAutorizado" placeholder="Se não colocar aqui, puxa do texto acima"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                </div>
-
-                <div>
-                  <label for="docAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
-                    RG ou CPF
-                  </label>
-                  <input type="text" id="docAutorizado" placeholder="Opcional"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="aptoAutorizado" class="text-sm font-semibold text-slate-700">
-                      Apartamento
-                    </label>
-                    <label for="blocoAutorizado" class="text-xs font-semibold text-slate-600">
-                      Bloco
-                    </label>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <input type="text" id="aptoAutorizado" placeholder="Ex: 102"
-                      class="w-32 px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
-                    <select id="blocoAutorizado" aria-label="Bloco da autorização"
-                      class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
-                      <option value="Bloco A" selected>Bloco A</option>
-                      <option value="Bloco B">Bloco B</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="veiculoAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
-                    Veículo (opcional)
-                  </label>
-                  <input type="text" id="veiculoAutorizado" placeholder="Ex: Carro / Moto"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-                </div>
-
-                <div>
-                  <label for="placaAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
-                    Placa (opcional)
-                  </label>
-                  <input type="text" id="placaAutorizado" placeholder="Ex: ABC-1D23"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
-                </div>
+                <input type="text" id="funcaoAutorizacao" placeholder=""
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
               </div>
 
               <div>
-                <label for="obsAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
-                  Detalhes / Observação para o Porteiro (opcional)
+                <label for="nomeAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Nome do Prestador / Pessoa
                 </label>
-                <input type="text" id="obsAutorizado" placeholder="Ex: Serviço autorizado pela administração"
+                <input type="text" id="nomeAutorizado" placeholder="Se não colocar aqui, puxa do texto acima"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
-              <button type="submit" id="btnEnviarAutorizacao"
-                class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
-                <i class="fas fa-paper-plane"></i>
-                <span>Enviar Autorização e Alertar Portaria</span>
-              </button>
-            </form>
-
-            <!-- Lista de Autorizações Enviadas -->
-            <div class="pt-4 border-t border-slate-100 space-y-3">
-              <h3 class="text-sm font-bold text-slate-800">Autorizações Enviadas pela Administração</h3>
-              <div id="listaAutorizacoesAdmin" class="divide-y divide-slate-100"></div>
+              <div>
+                <label for="docAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                  RG ou CPF
+                </label>
+                <input type="text" id="docAutorizado" placeholder="Opcional"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              </div>
             </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label for="aptoAutorizado" class="text-sm font-semibold text-slate-700">
+                    Apartamento
+                  </label>
+                  <label for="blocoAutorizado" class="text-xs font-semibold text-slate-600">
+                    Bloco
+                  </label>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="aptoAutorizado" placeholder="Ex: 102"
+                    class="w-32 px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                  <select id="blocoAutorizado" aria-label="Bloco da autorização"
+                    class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
+                    <option value="Bloco A" selected>Bloco A</option>
+                    <option value="Bloco B">Bloco B</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="veiculoAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Veículo (opcional)
+                </label>
+                <input type="text" id="veiculoAutorizado" placeholder="Ex: Carro / Moto"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              </div>
+
+              <div>
+                <label for="placaAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                  Placa (opcional)
+                </label>
+                <input type="text" id="placaAutorizado" placeholder="Ex: ABC-1D23"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+              </div>
+            </div>
+
+            <div>
+              <label for="obsAutorizado" class="block text-sm font-semibold text-slate-700 mb-1">
+                Detalhes / Observação para o Porteiro (opcional)
+              </label>
+              <input type="text" id="obsAutorizado" placeholder="Ex: Serviço autorizado pela administração"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            </div>
+
+            <button type="submit" id="btnEnviarAutorizacao"
+              class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
+              <i class="fas fa-paper-plane"></i>
+              <span>Enviar Autorização e Alertar Portaria</span>
+            </button>
+          </form>
+
+          <!-- Lista de Autorizações Enviadas -->
+          <div class="pt-4 border-t border-slate-100 space-y-3">
+            <h3 class="text-sm font-bold text-slate-800">Autorizações Enviadas pela Administração</h3>
+            <div id="listaAutorizacoesAdmin" class="divide-y divide-slate-100"></div>
           </div>
         </div>
 
-        <!-- SUB-ABA 2: MORADORES E WHATSAPP -->
-        <div id="painelSubAbaMoradores" class="hidden space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-            <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+      </div>
+
+      <!-- ========================================================== -->
+      <!-- MÓDULO 4: MORADORES (PARTE SEPARADA)                        -->
+      <!-- ========================================================== -->
+      <div id="secaoMoradores" class="hidden max-w-4xl mx-auto space-y-6">
+
+        <div id="avisoBloqueioMorador" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-4 text-sm flex flex-wrap items-center justify-between gap-3">
+          <span>Cadastrar ou alterar moradores e WhatsApps é exclusivo da <strong>Administração</strong>.</span>
+          <button type="button" onclick="sairDoSistema()" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+            Entrar como Administração
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Parte de Moradores</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Cadastro e Troca de Morador e WhatsApp por Apartamento</h2>
+            </div>
+            <button type="button" id="btnLimparMorador" class="text-xs text-slate-500 hover:text-slate-800 underline">
+              Limpar campos
+            </button>
+          </div>
+
+          <div id="avisoAptoOcupado" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3">
+            <span id="avisoAptoOcupadoTexto" class="font-medium"></span>
+            <button type="button" id="btnSubstituirMoradorApto"
+              class="bg-amber-700 hover:bg-amber-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition cursor-pointer">
+              Apagar morador antigo e salvar novo
+            </button>
+          </div>
+
+          <form id="formMorador" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Aba Exclusiva • Moradores</span>
-                <h2 class="text-xl font-extrabold text-slate-900">Cadastro e Troca de Morador e WhatsApp por Apartamento</h2>
-              </div>
-              <button type="button" id="btnLimparMorador" class="text-xs text-slate-500 hover:text-slate-800 underline">
-                Limpar campos
-              </button>
-            </div>
-
-            <div id="avisoAptoOcupado" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3">
-              <span id="avisoAptoOcupadoTexto" class="font-medium"></span>
-              <button type="button" id="btnSubstituirMoradorApto"
-                class="bg-amber-700 hover:bg-amber-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition cursor-pointer">
-                Apagar morador antigo e salvar novo
-              </button>
-            </div>
-
-            <form id="formMorador" class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label for="aptoMoradorCad" class="text-sm font-bold text-slate-800">
-                      Apartamento *
-                    </label>
-                    <label for="blocoMoradorCad" class="text-xs font-bold text-slate-600">
-                      Bloco
-                    </label>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <input type="text" id="aptoMoradorCad" required placeholder="Ex: 101"
-                      class="w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
-                    <select id="blocoMoradorCad" aria-label="Selecionar Bloco"
-                      class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
-                      <option value="Bloco A" selected>Bloco A</option>
-                      <option value="Bloco B">Bloco B</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label for="nomeMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
-                    Nome do Morador *
+                <div class="flex items-center justify-between mb-1">
+                  <label for="aptoMoradorCad" class="text-sm font-bold text-slate-800">
+                    Apartamento *
                   </label>
-                  <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do morador"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="numeroMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
-                    WhatsApp do Morador (com DDD) *
+                  <label for="blocoMoradorCad" class="text-xs font-bold text-slate-600">
+                    Bloco
                   </label>
-                  <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 90000-0000"
-                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                 </div>
-
-                <div>
-                  <label for="rgCpfMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
-                    RG ou CPF
-                  </label>
-                  <input type="text" id="rgCpfMoradorCad" placeholder="Opcional"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                </div>
-              </div>
-
-              <!-- OPÇÃO DE MARCAR SE O MORADOR TEM VEÍCULO (CARRO / MOTO) -->
-              <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-                <label class="flex items-center space-x-2.5 text-sm font-bold text-slate-800 cursor-pointer select-none">
-                  <input type="checkbox" id="possuiVeiculoMorador"
-                    class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
-                  <i class="fas fa-car text-emerald-700"></i>
-                  <span>Marcar se o morador possui veículo (Carro / Moto)</span>
-                </label>
-                <p class="text-[11px] text-slate-500 pl-6">
-                  Marque apenas se o morador tiver veículo. Se não tiver, deixe desmarcado.
-                </p>
-
-                <div id="camposVeiculoMorador" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-                  <div>
-                    <label for="tipoVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
-                      Tipo de Veículo
-                    </label>
-                    <select id="tipoVeiculoMorador"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold">
-                      <option value="Carro">Carro</option>
-                      <option value="Moto">Moto</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="modeloVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
-                      Modelo / Cor
-                    </label>
-                    <input type="text" id="modeloVeiculoMorador" placeholder="Ex: Onix Prata / CG 160"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                  </div>
-
-                  <div>
-                    <label for="placaVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
-                      Placa do Veículo
-                    </label>
-                    <input type="text" id="placaVeiculoMorador" placeholder="Ex: ABC-1D23"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
-                  </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="aptoMoradorCad" required placeholder="Ex: 101"
+                    class="w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                  <select id="blocoMoradorCad" aria-label="Selecionar Bloco"
+                    class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
+                    <option value="Bloco A" selected>Bloco A</option>
+                    <option value="Bloco B">Bloco B</option>
+                  </select>
                 </div>
               </div>
 
               <div>
-                <label for="obsMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
-                  Dados do Morador / Observação
+                <label for="nomeMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
+                  Nome do Morador *
                 </label>
-                <input type="text" id="obsMoradorCad" placeholder="Ex: Proprietário, inquilino..."
+                <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do morador"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
-
-              <button type="submit" id="btnSalvarMorador"
-                class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
-                <i class="fas fa-check-circle text-lg"></i>
-                <span>Salvar Morador e WhatsApp</span>
-              </button>
-            </form>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <h3 class="text-base font-bold text-slate-900">Moradores e WhatsApps Cadastrados pela Administração</h3>
-              <input type="text" id="buscaMorador" placeholder="Filtrar apto, nome, número ou placa..."
-                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-64">
             </div>
 
-            <div id="listaMoradores" class="divide-y divide-slate-100"></div>
-          </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="numeroMoradorCad" class="block text-sm font-bold text-slate-800 mb-1">
+                  WhatsApp do Morador (com DDD) *
+                </label>
+                <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 90000-0000"
+                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+              </div>
+
+              <div>
+                <label for="rgCpfMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
+                  RG ou CPF
+                </label>
+                <input type="text" id="rgCpfMoradorCad" placeholder="Opcional"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+              </div>
+            </div>
+
+            <!-- OPÇÃO DE MARCAR SE O MORADOR TEM VEÍCULO (CARRO / MOTO) -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+              <label class="flex items-center space-x-2.5 text-sm font-bold text-slate-800 cursor-pointer select-none">
+                <input type="checkbox" id="possuiVeiculoMorador"
+                  class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                <i class="fas fa-car text-emerald-700"></i>
+                <span>Marcar se o morador possui veículo (Carro / Moto)</span>
+              </label>
+              <p class="text-[11px] text-slate-500 pl-6">
+                Marque apenas se o morador tiver veículo. Se não tiver, deixe desmarcado.
+              </p>
+
+              <div id="camposVeiculoMorador" class="hidden grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div>
+                  <label for="tipoVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
+                    Tipo de Veículo
+                  </label>
+                  <select id="tipoVeiculoMorador"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold">
+                    <option value="Carro">Carro</option>
+                    <option value="Moto">Moto</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="modeloVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
+                    Modelo / Cor
+                  </label>
+                  <input type="text" id="modeloVeiculoMorador" placeholder="Ex: Onix Prata / CG 160"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                </div>
+
+                <div>
+                  <label for="placaVeiculoMorador" class="block text-xs font-bold text-slate-700 mb-1">
+                    Placa do Veículo
+                  </label>
+                  <input type="text" id="placaVeiculoMorador" placeholder="Ex: ABC-1D23"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="obsMoradorCad" class="block text-sm font-semibold text-slate-700 mb-1">
+                Dados do Morador / Observação
+              </label>
+              <input type="text" id="obsMoradorCad" placeholder="Ex: Proprietário, inquilino..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+            </div>
+
+            <button type="submit" id="btnSalvarMorador"
+              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
+              <i class="fas fa-check-circle text-lg"></i>
+              <span>Salvar Morador e WhatsApp</span>
+            </button>
+          </form>
         </div>
 
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <h3 class="text-base font-bold text-slate-900">Moradores e WhatsApps Cadastrados pela Administração</h3>
+            <input type="text" id="buscaMorador" placeholder="Filtrar apto, nome, número ou placa..."
+              class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full sm:w-64">
+          </div>
+
+          <div id="listaMoradores" class="divide-y divide-slate-100"></div>
+        </div>
+
+      </div>
+
+      <!-- ========================================================== -->
+      <!-- MÓDULO 5: ADMINISTRAÇÃO (RESUMO E ACESSO RÁPIDO)           -->
+      <!-- ========================================================== -->
+      <div id="secaoAdministracao" class="hidden max-w-4xl mx-auto space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Administração do Condomínio</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Acesso Rápido às Áreas da Administração</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Agora Autorizações e Moradores têm suas próprias abas separadas no topo para ficar mais fácil e organizado.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" onclick="trocarAba('autorizacoes')"
+              class="p-5 rounded-2xl border-2 border-blue-200 bg-blue-50/60 hover:bg-blue-50 text-left space-y-1.5 transition cursor-pointer">
+              <div class="text-sm font-extrabold text-blue-950 flex items-center gap-2">
+                <i class="fas fa-key text-blue-600"></i>
+                <span>Ir para Autorizações</span>
+              </div>
+              <p class="text-xs text-slate-600">
+                Enviar autorizações de prestadores, corretores ou visitantes e acompanhar alertas na portaria.
+              </p>
+            </button>
+
+            <button type="button" onclick="trocarAba('moradores')"
+              class="p-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50 text-left space-y-1.5 transition cursor-pointer">
+              <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2">
+                <i class="fas fa-users text-emerald-600"></i>
+                <span>Ir para Moradores</span>
+              </div>
+              <p class="text-xs text-slate-600">
+                Cadastrar moradores, WhatsApps por apartamento/bloco e veículos de moradores.
+              </p>
+            </button>
+          </div>
+        </div>
       </div>
 
     </main>
@@ -872,7 +915,6 @@
     let cadastroVinculadoId = null;
     let autorizacaoAplicadaId = null;
     let moradorSubstituirId = null;
-    let subAbaAdminAtiva = 'autorizacoes';
 
     const telaLogin = document.getElementById('telaLogin');
     const sistemaPrincipal = document.getElementById('sistemaPrincipal');
@@ -898,16 +940,16 @@
 
     const abaEncomendas = document.getElementById('abaEncomendas');
     const abaPortariaAcessos = document.getElementById('abaPortariaAcessos');
+    const abaAutorizacoes = document.getElementById('abaAutorizacoes');
+    const abaMoradores = document.getElementById('abaMoradores');
     const abaAdministracao = document.getElementById('abaAdministracao');
+
     const secaoEncomendas = document.getElementById('secaoEncomendas');
     const secaoPortariaAcessos = document.getElementById('secaoPortariaAcessos');
+    const secaoAutorizacoes = document.getElementById('secaoAutorizacoes');
+    const secaoMoradores = document.getElementById('secaoMoradores');
     const secaoAdministracao = document.getElementById('secaoAdministracao');
     const subtituloPrincipal = document.getElementById('subtituloPrincipal');
-
-    const subAbaAutorizacoesBtn = document.getElementById('subAbaAutorizacoes');
-    const subAbaMoradoresBtn = document.getElementById('subAbaMoradores');
-    const painelSubAbaAutorizacoes = document.getElementById('painelSubAbaAutorizacoes');
-    const painelSubAbaMoradores = document.getElementById('painelSubAbaMoradores');
 
     const formEncomenda = document.getElementById('formEncomenda');
     const selecaoMoradorWhats = document.getElementById('selecaoMoradorWhats');
@@ -942,6 +984,7 @@
     const obsAutorizadoInput = document.getElementById('obsAutorizado');
     const btnEnviarAutorizacao = document.getElementById('btnEnviarAutorizacao');
     const btnLimparAutorizacao = document.getElementById('btnLimparAutorizacao');
+    const avisoBloqueioAutorizacoes = document.getElementById('avisoBloqueioAutorizacoes');
     const listaAutorizacoesAdminEl = document.getElementById('listaAutorizacoesAdmin');
     const painelAutorizacoesPorteiro = document.getElementById('painelAutorizacoesPorteiro');
     const listaAutorizacoesPorteiroEl = document.getElementById('listaAutorizacoesPorteiro');
@@ -1055,22 +1098,6 @@
       return usuarioAtivo ? usuarioAtivo.usuario : '';
     }
 
-    window.trocarSubAbaAdmin = function(subAba) {
-      subAbaAdminAtiva = subAba === 'moradores' ? 'moradores' : 'autorizacoes';
-
-      if (subAbaAdminAtiva === 'autorizacoes') {
-        painelSubAbaAutorizacoes.classList.remove('hidden');
-        painelSubAbaMoradores.classList.add('hidden');
-        subAbaAutorizacoesBtn.className = 'flex-1 min-w-[180px] inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 text-white transition cursor-pointer';
-        subAbaMoradoresBtn.className = 'flex-1 min-w-[180px] inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
-      } else {
-        painelSubAbaAutorizacoes.classList.add('hidden');
-        painelSubAbaMoradores.classList.remove('hidden');
-        subAbaMoradoresBtn.className = 'flex-1 min-w-[180px] inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 text-white transition cursor-pointer';
-        subAbaAutorizacoesBtn.className = 'flex-1 min-w-[180px] inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
-      }
-    };
-
     function obterAutorizacoesAdmin() {
       try {
         return JSON.parse(localStorage.getItem(AUTORIZACOES_ADMIN_KEY)) || [];
@@ -1165,7 +1192,7 @@
 
     window.irParaAutorizacoesPorteiro = function() {
       painelNotificacoes.classList.add('hidden');
-      trocarAba('portaria_acessos');
+      trocarAba('autorizacoes');
       painelAutorizacoesPorteiro.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
@@ -1544,8 +1571,9 @@
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
-        subtituloPerfilHeader.textContent = 'Administração • Autorizações e Moradores';
+        subtituloPerfilHeader.textContent = 'Administração • Encomendas, Acessos, Autorizações e Moradores';
         avisoBloqueioMorador.classList.add('hidden');
+        avisoBloqueioAutorizacoes.classList.add('hidden');
         btnSalvarMorador.disabled = false;
         btnSalvarMorador.classList.remove('opacity-50', 'cursor-not-allowed');
         btnEnviarAutorizacao.disabled = false;
@@ -1554,6 +1582,7 @@
         badgePerfilAtivo.textContent = `Porteiro: ${nomeOperadorAtual()}`;
         subtituloPerfilHeader.textContent = `Operador logado: ${nomeOperadorAtual()} • Alertas de autorização ativos`;
         avisoBloqueioMorador.classList.remove('hidden');
+        avisoBloqueioAutorizacoes.classList.remove('hidden');
         btnSalvarMorador.disabled = true;
         btnSalvarMorador.classList.add('opacity-50', 'cursor-not-allowed');
         btnEnviarAutorizacao.disabled = true;
@@ -1571,8 +1600,7 @@
       erroLogin.classList.add('hidden');
       painelNotificacoes.classList.add('hidden');
       aplicarPermissoesPorPerfil();
-      trocarSubAbaAdmin('autorizacoes');
-      trocarAba(conta.perfil === 'admin' ? 'administracao' : 'portaria_acessos');
+      trocarAba(conta.perfil === 'admin' ? 'moradores' : 'portaria_acessos');
       renderizarAutorizacoes();
       renderizarNotificacoes();
       atualizarListaSelecaoMoradores();
@@ -1628,22 +1656,32 @@
     window.trocarAba = function(aba) {
       secaoEncomendas.classList.add('hidden');
       secaoPortariaAcessos.classList.add('hidden');
+      secaoAutorizacoes.classList.add('hidden');
+      secaoMoradores.classList.add('hidden');
       secaoAdministracao.classList.add('hidden');
 
       abaEncomendas.className = estiloAba(false);
       abaPortariaAcessos.className = estiloAba(false);
+      abaAutorizacoes.className = estiloAba(false);
+      abaMoradores.className = estiloAba(false);
       abaAdministracao.className = estiloAba(false);
 
       if (aba === 'portaria_acessos') {
         secaoPortariaAcessos.classList.remove('hidden');
         abaPortariaAcessos.className = estiloAba(true);
         subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
-        renderizarAutorizacoes();
         renderizarCadastros();
+      } else if (aba === 'autorizacoes') {
+        secaoAutorizacoes.classList.remove('hidden');
+        abaAutorizacoes.className = estiloAba(true);
+        renderizarAutorizacoes();
+      } else if (aba === 'moradores') {
+        secaoMoradores.classList.remove('hidden');
+        abaMoradores.className = estiloAba(true);
+        renderizarMoradores();
       } else if (aba === 'administracao') {
         secaoAdministracao.classList.remove('hidden');
         abaAdministracao.className = estiloAba(true);
-        renderizarAutorizacoes();
       } else {
         secaoEncomendas.classList.remove('hidden');
         abaEncomendas.className = estiloAba(true);
@@ -2624,7 +2662,7 @@
       const alvo = obterMoradores().find(m => m.id === id);
       if (!alvo) return;
 
-      trocarSubAbaAdmin('moradores');
+      trocarAba('moradores');
       aptoMoradorCadInput.value = alvo.apartamento || '';
       blocoMoradorCadInput.value = normalizarBlocoSelecionavel(alvo.bloco);
       nomeMoradorCadInput.value = '';
