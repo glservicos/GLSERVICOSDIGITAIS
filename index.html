@@ -372,7 +372,7 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS                                       -->
+      <!-- MÓDULO 1: ENCOMENDAS (SEM OPÇÃO DE FOTO)                   -->
       <!-- ========================================================== -->
       <div id="secaoEncomendas" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -395,76 +395,21 @@
 
           <form id="formEncomenda" class="space-y-4">
 
-            <!-- 1. OPÇÕES SEPARADAS: TIRAR FOTO OU ESCOLHER ARQUIVO -->
-            <div class="space-y-2.5">
-              <label class="block text-sm font-bold text-slate-800">
-                1. Foto da Encomenda
-              </label>
-
-              <input type="file" id="fotoArquivoInput" accept="image/*" class="hidden">
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button type="button" id="btnAbrirCamera"
-                  class="flex items-center justify-center space-x-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-sm transition cursor-pointer">
-                  <i class="fas fa-camera text-lg"></i>
-                  <span>Tirar foto</span>
-                </button>
-
-                <button type="button" id="btnEscolherArquivo"
-                  class="flex items-center justify-center space-x-2 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold py-3.5 px-4 rounded-xl transition cursor-pointer">
-                  <i class="fas fa-folder-open text-lg text-blue-600"></i>
-                  <span>Escolher arquivo</span>
-                </button>
+            <!-- Data e Hora Registradas Automaticamente -->
+            <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 border border-slate-800">
+              <div class="flex items-center space-x-2 text-xs sm:text-sm">
+                <i class="fas fa-clock text-emerald-400"></i>
+                <span class="text-slate-300">Recebimento automático:</span>
               </div>
-
-              <!-- Câmera ao vivo na tela -->
-              <div id="cameraBox" class="hidden space-y-2.5 bg-slate-950 p-3 rounded-2xl border border-slate-800">
-                <div class="relative rounded-xl overflow-hidden bg-black aspect-[4/3]">
-                  <video id="videoCamera" autoplay playsinline muted class="w-full h-full object-cover"></video>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="btnCapturarFoto"
-                    class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center space-x-2 transition">
-                    <i class="fas fa-check-circle"></i>
-                    <span>Capturar foto agora</span>
-                  </button>
-                  <button type="button" id="btnFecharCamera"
-                    class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2.5 px-4 rounded-xl text-sm transition">
-                    Cancelar
-                  </button>
-                </div>
-              </div>
-
-              <!-- Status da Foto -->
-              <p id="statusFotoTexto" class="text-xs font-medium text-slate-500 px-1">
-                Escolha "Tirar foto" ou "Escolher arquivo".
-              </p>
-
-              <!-- Prévia da Foto -->
-              <div id="previewContainer" class="hidden mt-2 relative rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
-                <img id="previewImagem" src="" alt="Prévia da encomenda" class="w-full h-52 object-cover">
-                <button type="button" id="btnRemoverFoto" title="Remover foto"
-                  class="absolute top-2 right-2 bg-red-600 hover:bg-red-500 text-white w-8 h-8 rounded-full flex items-center justify-center shadow">
-                  <i class="fas fa-times text-xs"></i>
-                </button>
-              </div>
-
-              <!-- Data e Hora Registradas Automaticamente -->
-              <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-4 py-3 flex items-center justify-between gap-2 border border-slate-800">
-                <div class="flex items-center space-x-2 text-xs sm:text-sm">
-                  <i class="fas fa-clock text-emerald-400"></i>
-                  <span class="text-slate-300">Recebimento automático:</span>
-                </div>
-                <span id="dataHoraCapturadaTexto" class="text-xs sm:text-sm font-bold text-emerald-400">
-                  Aguardando foto...
-                </span>
-              </div>
+              <span id="dataHoraCapturadaTexto" class="text-xs sm:text-sm font-bold text-emerald-400">
+                Registrada ao salvar
+              </span>
             </div>
 
-            <!-- 2. SELECIONAR MORADOR / APARTAMENTO / WHATSAPP CADASTRADO PELA ADMINISTRAÇÃO -->
+            <!-- 1. SELECIONAR MORADOR / APARTAMENTO / WHATSAPP CADASTRADO PELA ADMINISTRAÇÃO -->
             <div>
               <label for="selecaoMoradorWhats" class="block text-sm font-bold text-slate-800 mb-1">
-                2. Selecionar Apartamento / Morador / WhatsApp *
+                1. Selecionar Apartamento / Morador / WhatsApp *
               </label>
               <div class="relative">
                 <span class="absolute left-3.5 top-2.5 text-emerald-600 pointer-events-none">
@@ -513,7 +458,7 @@
               </div>
             </div>
 
-            <!-- 3. CAMPOS EM BRANCO PARA VEÍCULO (CARRO / MOTO), MODELO E PLACA -->
+            <!-- 2. CAMPOS EM BRANCO PARA VEÍCULO (CARRO / MOTO), MODELO E PLACA -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center space-x-1.5">
                 <i class="fas fa-car-side text-blue-600"></i>
@@ -547,7 +492,7 @@
               </div>
             </div>
 
-            <!-- 4. DESCRIÇÃO -->
+            <!-- 3. DESCRIÇÃO -->
             <div>
               <label for="descricao" class="block text-sm font-semibold text-slate-700 mb-1">
                 Descrição / Origem
@@ -576,7 +521,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h2 class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
-              <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para enviar foto + dados no WhatsApp ou marcar retirada</p>
+              <p class="text-xs text-slate-500">Salvas neste dispositivo • Clique para enviar no WhatsApp ou marcar retirada</p>
             </div>
 
             <div class="flex items-center gap-2">
@@ -922,10 +867,8 @@
     };
 
     let usuarioAtivo = null;
-    let fotoAtualDataUrl = '';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
-    let streamCamera = null;
     let cadastroVinculadoId = null;
     let autorizacaoAplicadaId = null;
     let moradorSubstituirId = null;
@@ -978,18 +921,6 @@
     const placaEncomendaInput = document.getElementById('placaEncomenda');
     const descricaoInput = document.getElementById('descricao');
 
-    const fotoArquivoInput = document.getElementById('fotoArquivoInput');
-    const btnAbrirCamera = document.getElementById('btnAbrirCamera');
-    const btnEscolherArquivo = document.getElementById('btnEscolherArquivo');
-    const cameraBox = document.getElementById('cameraBox');
-    const videoCamera = document.getElementById('videoCamera');
-    const btnCapturarFoto = document.getElementById('btnCapturarFoto');
-    const btnFecharCamera = document.getElementById('btnFecharCamera');
-
-    const statusFotoTexto = document.getElementById('statusFotoTexto');
-    const previewContainer = document.getElementById('previewContainer');
-    const previewImagem = document.getElementById('previewImagem');
-    const btnRemoverFoto = document.getElementById('btnRemoverFoto');
     const dataHoraCapturadaTexto = document.getElementById('dataHoraCapturadaTexto');
     const btnLimparForm = document.getElementById('btnLimparForm');
     const abrirWhatsAutomatico = document.getElementById('abrirWhatsAutomatico');
@@ -1650,7 +1581,6 @@
     }
 
     window.sairDoSistema = function() {
-      pararCamera();
       usuarioAtivo = null;
       localStorage.removeItem(SESSAO_KEY);
       painelNotificacoes.classList.add('hidden');
@@ -1695,7 +1625,6 @@
     }
 
     window.trocarAba = function(aba) {
-      pararCamera();
       secaoEncomendas.classList.add('hidden');
       secaoPortariaAcessos.classList.add('hidden');
       secaoAdministracao.classList.add('hidden');
@@ -1736,7 +1665,7 @@
     function resetarCapturaDataHora() {
       dataRecebimentoAuto = '';
       horaRecebimentoAuto = '';
-      dataHoraCapturadaTexto.textContent = 'Registrada ao tirar/escolher foto';
+      dataHoraCapturadaTexto.textContent = 'Registrada ao salvar';
     }
 
     function atualizarRelogio() {
@@ -1874,76 +1803,16 @@
       return `https://wa.me/${fone}?text=${texto}`;
     }
 
-    function dataUrlParaArquivo(dataUrl, nomeArquivo) {
-      const partes = dataUrl.split(',');
-      if (partes.length < 2) return null;
-      const mimeMatch = partes[0].match(/:(.*?);/);
-      const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-      const binario = atob(partes[1]);
-      const bytes = new Uint8Array(binario.length);
-      for (let i = 0; i < binario.length; i++) {
-        bytes[i] = binario.charCodeAt(i);
-      }
-      return new File([bytes], nomeArquivo, { type: mime });
-    }
-
-    function baixarFotoEncomenda(item) {
-      if (!item.foto) return false;
-      const nomeLimpo = (item.apartamento || 'encomenda').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const link = document.createElement('a');
-      link.href = item.foto;
-      link.download = `encomenda-${nomeLimpo}.jpg`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      return true;
-    }
-
-    window.enviarFotoEDadosWhatsApp = async function(id) {
+    window.enviarDadosWhatsApp = function(id) {
       const item = obterEncomendas().find(enc => enc.id === id);
       if (!item) return;
 
-      const mensagem = montarTextoMensagem(item);
       const linkZap = gerarLinkWhatsApp(item);
-
-      if (item.foto && navigator.share && navigator.canShare) {
-        const nomeLimpo = (item.apartamento || 'encomenda').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        const arquivoFoto = dataUrlParaArquivo(item.foto, `encomenda-${nomeLimpo}.jpg`);
-        if (arquivoFoto && navigator.canShare({ files: [arquivoFoto] })) {
-          try {
-            await navigator.share({
-              title: `Encomenda - ${item.apartamento}`,
-              text: mensagem,
-              files: [arquivoFoto]
-            });
-            mostrarAlerta('Foto e dados enviados pelo compartilhamento!', 'sucesso');
-            return;
-          } catch (err) {
-            if (err && err.name === 'AbortError') return;
-          }
-        }
-      }
-
-      let copiouTexto = false;
-      try {
-        await navigator.clipboard.writeText(mensagem);
-        copiouTexto = true;
-      } catch {}
-
-      const baixouFoto = baixarFotoEncomenda(item);
-
       if (linkZap) {
         window.open(linkZap, '_blank', 'noopener,noreferrer');
-      }
-
-      if (baixouFoto && copiouTexto) {
-        mostrarAlerta('Foto baixada e dados copiados! Na conversa do WhatsApp aberta, envie a foto baixada e cole (Ctrl+V) os dados.', 'sucesso');
-      } else if (baixouFoto) {
-        mostrarAlerta('Foto baixada! Abra a conversa do WhatsApp, envie a foto e cole os dados da encomenda.', 'sucesso');
-      } else if (linkZap) {
-        mostrarAlerta('Encomenda sem foto registrada: WhatsApp aberto com os dados da encomenda.', 'sucesso');
-      } else if (copiouTexto) {
-        mostrarAlerta('Dados da encomenda copiados!', 'sucesso');
+        mostrarAlerta('WhatsApp aberto com os dados da encomenda!', 'sucesso');
+      } else {
+        copiarMensagemEncomenda(id);
       }
     };
 
@@ -1959,138 +1828,6 @@
       }
     };
 
-    function pararCamera() {
-      if (streamCamera) {
-        streamCamera.getTracks().forEach(track => track.stop());
-        streamCamera = null;
-      }
-      videoCamera.srcObject = null;
-      cameraBox.classList.add('hidden');
-    }
-
-    function definirFotoPronta(dataUrl, mensagemStatus) {
-      fotoAtualDataUrl = dataUrl;
-      previewImagem.src = fotoAtualDataUrl;
-      previewContainer.classList.remove('hidden');
-      capturarDataHoraAgora();
-      statusFotoTexto.textContent = mensagemStatus || 'Foto registrada com sucesso!';
-      statusFotoTexto.className = 'text-xs font-semibold text-emerald-600 px-1';
-    }
-
-    btnAbrirCamera.addEventListener('click', async () => {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        statusFotoTexto.textContent = 'Câmera ao vivo não suportada aqui. Use "Escolher arquivo".';
-        statusFotoTexto.className = 'text-xs font-semibold text-amber-600 px-1';
-        return;
-      }
-
-      try {
-        pararCamera();
-        statusFotoTexto.textContent = 'Abrindo câmera...';
-        statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
-
-        streamCamera = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' } },
-          audio: false
-        });
-
-        videoCamera.srcObject = streamCamera;
-        cameraBox.classList.remove('hidden');
-        statusFotoTexto.textContent = 'Aponte para a encomenda e toque em "Capturar foto agora".';
-        statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
-      } catch (err) {
-        pararCamera();
-        statusFotoTexto.textContent = 'Não foi possível abrir a câmera (verifique a permissão ou use "Escolher arquivo").';
-        statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
-      }
-    });
-
-    btnCapturarFoto.addEventListener('click', () => {
-      if (!videoCamera.videoWidth || !videoCamera.videoHeight) {
-        statusFotoTexto.textContent = 'Aguarde o vídeo da câmera aparecer.';
-        statusFotoTexto.className = 'text-xs font-semibold text-amber-600 px-1';
-        return;
-      }
-
-      const maxLargura = 800;
-      const escala = videoCamera.videoWidth > maxLargura ? maxLargura / videoCamera.videoWidth : 1;
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(videoCamera.videoWidth * escala));
-      canvas.height = Math.max(1, Math.round(videoCamera.videoHeight * escala));
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(videoCamera, 0, 0, canvas.width, canvas.height);
-
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.75);
-      pararCamera();
-      definirFotoPronta(dataUrl, 'Foto tirada na câmera e data/hora registradas!');
-    });
-
-    btnFecharCamera.addEventListener('click', () => {
-      pararCamera();
-      if (!fotoAtualDataUrl) {
-        statusFotoTexto.textContent = 'Câmera fechada. Escolha "Tirar foto" ou "Escolher arquivo".';
-        statusFotoTexto.className = 'text-xs font-medium text-slate-500 px-1';
-      }
-    });
-
-    btnEscolherArquivo.addEventListener('click', () => {
-      pararCamera();
-      fotoArquivoInput.value = '';
-      fotoArquivoInput.click();
-    });
-
-    fotoArquivoInput.addEventListener('change', (e) => {
-      const arquivo = e.target.files && e.target.files[0];
-      if (!arquivo) return;
-
-      statusFotoTexto.textContent = 'Carregando arquivo...';
-      statusFotoTexto.className = 'text-xs font-medium text-blue-600 px-1';
-
-      const objectUrl = URL.createObjectURL(arquivo);
-      const img = new Image();
-
-      img.onload = () => {
-        try {
-          const maxLargura = 800;
-          const escala = img.width > maxLargura ? maxLargura / img.width : 1;
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(img.width * escala));
-          canvas.height = Math.max(1, Math.round(img.height * escala));
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
-          definirFotoPronta(dataUrl, 'Arquivo carregado e data/hora registradas!');
-        } catch (err) {
-          statusFotoTexto.textContent = 'Erro ao carregar o arquivo.';
-          statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
-        } finally {
-          URL.revokeObjectURL(objectUrl);
-        }
-      };
-
-      img.onerror = () => {
-        URL.revokeObjectURL(objectUrl);
-        statusFotoTexto.textContent = 'Não foi possível ler esse arquivo.';
-        statusFotoTexto.className = 'text-xs font-semibold text-red-600 px-1';
-      };
-
-      img.src = objectUrl;
-    });
-
-    function limparFotoEstado() {
-      pararCamera();
-      fotoAtualDataUrl = '';
-      fotoArquivoInput.value = '';
-      previewImagem.src = '';
-      previewContainer.classList.add('hidden');
-      statusFotoTexto.textContent = 'Escolha "Tirar foto" ou "Escolher arquivo".';
-      statusFotoTexto.className = 'text-xs font-medium text-slate-500 px-1';
-      resetarCapturaDataHora();
-    }
-
-    btnRemoverFoto.addEventListener('click', limparFotoEstado);
-
     function limparFormularioEncomenda() {
       formEncomenda.reset();
       selecaoMoradorWhats.value = '';
@@ -2101,7 +1838,7 @@
       modeloVeiculoEncomendaInput.value = '';
       placaEncomendaInput.value = '';
       esconderAvisoMorador();
-      limparFotoEstado();
+      resetarCapturaDataHora();
     }
 
     btnLimparForm.addEventListener('click', limparFormularioEncomenda);
@@ -2156,68 +1893,53 @@
         const resumoVeiculo = montarResumoVeiculo(item);
 
         return `
-          <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition">
-            <div class="flex flex-col sm:flex-row gap-4">
-              ${item.foto ? `
-                <a href="${item.foto}" target="_blank" class="sm:w-36 h-36 rounded-xl overflow-hidden border border-slate-200 shrink-0 block bg-slate-100">
-                  <img src="${item.foto}" alt="Foto da encomenda ${item.apartamento}" class="w-full h-full object-cover hover:scale-105 transition">
-                </a>
-              ` : `
-                <div class="sm:w-36 h-24 sm:h-36 rounded-xl border border-dashed border-slate-300 bg-slate-50 flex flex-col items-center justify-center text-slate-400 shrink-0">
-                  <i class="fas fa-image text-xl mb-1"></i>
-                  <span class="text-[11px]">Sem foto</span>
-                </div>
-              `}
-
-              <div class="flex-1 min-w-0 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1 rounded-lg">
-                      ${escapeHTML(item.apartamento)}
-                    </span>
-                    ${entregue
-                      ? `<span class="bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-check mr-1"></i>Retirada</span>`
-                      : `<span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-clock mr-1"></i>Aguardando retirada</span>`
-                    }
-                  </div>
-                  <span class="text-xs font-medium text-slate-500">
-                    <i class="far fa-calendar-alt mr-1"></i>${escapeHTML(dataBR)} • ${escapeHTML(item.horaRecebimento || '')}
-                  </span>
-                </div>
-
-                <div class="text-sm text-slate-700 space-y-1">
-                  ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
-                  <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp || 'Não informado')}</div>
-                  ${resumoVeiculo ? `<div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(resumoVeiculo)}</div>` : ''}
-                  ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
-                  <div><strong class="text-slate-900">Registrado por:</strong> <span class="font-semibold text-blue-700">${escapeHTML(item.registradoPor || 'Portaria')}</span></div>
-                </div>
-
-                <div class="pt-2 flex flex-wrap items-center gap-2">
-                  <button type="button" onclick="enviarFotoEDadosWhatsApp('${item.id}')"
-                    class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
-                    <i class="fab fa-whatsapp text-base"></i>
-                    <span>Enviar foto + dados</span>
-                  </button>
-
-                  <button type="button" onclick="copiarMensagemEncomenda('${item.id}')"
-                    class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
-                    <i class="far fa-copy"></i>
-                    <span>Copiar texto</span>
-                  </button>
-
-                  <button type="button" onclick="alternarStatus('${item.id}')"
-                    class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-                    <i class="fas ${entregue ? 'fa-undo' : 'fa-check-double'}"></i>
-                    <span>${entregue ? 'Marcar Pendente' : 'Marcar Retirada'}</span>
-                  </button>
-
-                  <button type="button" onclick="excluirEncomenda('${item.id}')" title="Excluir registro"
-                    class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ml-auto">
-                    <i class="fas fa-trash-alt"></i>
-                  </button>
-                </div>
+          <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1 rounded-lg">
+                  ${escapeHTML(item.apartamento)}
+                </span>
+                ${entregue
+                  ? `<span class="bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-check mr-1"></i>Retirada</span>`
+                  : `<span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-clock mr-1"></i>Aguardando retirada</span>`
+                }
               </div>
+              <span class="text-xs font-medium text-slate-500">
+                <i class="far fa-calendar-alt mr-1"></i>${escapeHTML(dataBR)} • ${escapeHTML(item.horaRecebimento || '')}
+              </span>
+            </div>
+
+            <div class="text-sm text-slate-700 space-y-1">
+              ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
+              <div><strong class="text-slate-900">WhatsApp:</strong> ${escapeHTML(item.whatsapp || 'Não informado')}</div>
+              ${resumoVeiculo ? `<div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(resumoVeiculo)}</div>` : ''}
+              ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
+              <div><strong class="text-slate-900">Registrado por:</strong> <span class="font-semibold text-blue-700">${escapeHTML(item.registradoPor || 'Portaria')}</span></div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-2">
+              <button type="button" onclick="enviarDadosWhatsApp('${item.id}')"
+                class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                <i class="fab fa-whatsapp text-base"></i>
+                <span>Enviar no WhatsApp</span>
+              </button>
+
+              <button type="button" onclick="copiarMensagemEncomenda('${item.id}')"
+                class="inline-flex items-center space-x-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition">
+                <i class="far fa-copy"></i>
+                <span>Copiar texto</span>
+              </button>
+
+              <button type="button" onclick="alternarStatus('${item.id}')"
+                class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+                <i class="fas ${entregue ? 'fa-undo' : 'fa-check-double'}"></i>
+                <span>${entregue ? 'Marcar Pendente' : 'Marcar Retirada'}</span>
+              </button>
+
+              <button type="button" onclick="excluirEncomenda('${item.id}')" title="Excluir registro"
+                class="inline-flex items-center justify-center bg-red-50 hover:bg-red-100 text-red-600 text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition ml-auto">
+                <i class="fas fa-trash-alt"></i>
+              </button>
             </div>
           </div>
         `;
@@ -2254,10 +1976,7 @@
       e.preventDefault();
 
       aplicarSelecaoMorador();
-
-      if (!dataRecebimentoAuto || !horaRecebimentoAuto) {
-        capturarDataHoraAgora();
-      }
+      capturarDataHoraAgora();
 
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
@@ -2270,7 +1989,6 @@
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
         descricao: descricaoInput.value.trim(),
-        foto: fotoAtualDataUrl,
         registradoPor: nomeOperadorAtual(),
         status: 'pendente',
         criadoEm: new Date().toISOString()
@@ -2287,7 +2005,7 @@
       limparFormularioEncomenda();
 
       if (deveAbrir && linkWhats) {
-        mostrarAlerta('Encomenda registrada! Use "Enviar foto + dados" no card para incluir a foto junto com os dados.', 'sucesso');
+        mostrarAlerta('Encomenda registrada e WhatsApp aberto!', 'sucesso');
         window.open(linkWhats, '_blank', 'noopener,noreferrer');
       } else if (deveAbrir && !linkWhats) {
         mostrarAlerta('Encomenda registrada, mas o WhatsApp não abriu porque falta um número cadastrado pela Administração para este morador.', 'aviso');
