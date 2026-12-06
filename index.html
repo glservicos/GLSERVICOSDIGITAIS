@@ -15,54 +15,74 @@
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ========================================================== -->
-  <!-- TELA DE LOGIN (SEM EXPOSIÇÃO DE USUÁRIOS OU SENHAS)        -->
+  <!-- MODAL RÁPIDO DE TROCA / LOGIN DE OPERADOR POR SENHA       -->
   <!-- ========================================================== -->
-  <div id="telaLogin" class="min-h-screen flex items-center justify-center p-4 bg-slate-900">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 space-y-6">
-      <div class="text-center space-y-2">
-        <div class="w-14 h-14 mx-auto bg-blue-600 text-white rounded-2xl flex items-center justify-center text-2xl shadow">
-          <i class="fas fa-building-shield"></i>
+  <div id="modalTrocaOperador" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+            <i class="fas fa-user-lock"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Confirmar Operador</h2>
+            <p id="subtituloModalOperador" class="text-xs text-slate-500">Digite a senha para assumir o posto</p>
+          </div>
         </div>
-        <h1 class="text-2xl font-extrabold text-slate-900">Portaria Digital</h1>
-        <p class="text-xs sm:text-sm text-slate-500">
-          Acesso restrito a operadores autorizados da portaria e administração
-        </p>
-      </div>
-
-      <div id="erroLogin" class="hidden rounded-xl border border-red-200 bg-red-50 text-red-700 px-3.5 py-2.5 text-xs sm:text-sm font-medium">
-        Usuário ou senha inválidos. Verifique e tente novamente.
-      </div>
-
-      <form id="formLogin" class="space-y-4">
-        <div>
-          <label for="usuarioLogin" class="block text-sm font-semibold text-slate-700 mb-1">
-            Usuário
-          </label>
-          <input type="text" id="usuarioLogin" required autocomplete="username" placeholder="Digite seu usuário"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-        </div>
-
-        <div>
-          <label for="senhaLogin" class="block text-sm font-semibold text-slate-700 mb-1">
-            Senha
-          </label>
-          <input type="password" id="senhaLogin" required autocomplete="current-password" placeholder="Digite sua senha"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-        </div>
-
-        <button type="submit"
-          class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-5 rounded-xl shadow transition flex items-center justify-center space-x-2">
-          <i class="fas fa-right-to-bracket"></i>
-          <span>Entrar no Sistema</span>
+        <button type="button" onclick="fecharModalOperador()" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">
+          &times;
         </button>
+      </div>
+
+      <div id="erroModalOperador" class="hidden rounded-xl border border-red-200 bg-red-50 text-red-700 px-3 py-2 text-xs font-semibold">
+        Senha incorreta para este usuário. Tente novamente.
+      </div>
+
+      <form id="formModalOperador" class="space-y-3.5">
+        <div>
+          <label for="usuarioModalSelect" class="block text-xs font-bold text-slate-700 mb-1">
+            Operador selecionado
+          </label>
+          <select id="usuarioModalSelect"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="gabriel">Gabriel</option>
+            <option value="wesley">Wesley</option>
+            <option value="moises">Moisés</option>
+            <option value="adalberto">Adalberto</option>
+            <option value="clausivan">Clausivan</option>
+            <option value="clovis">Clóvis</option>
+            <option value="roberto">Roberto</option>
+            <option value="admin">Administração</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="senhaModalInput" class="block text-xs font-bold text-slate-700 mb-1">
+            Senha do operador *
+          </label>
+          <input type="password" id="senhaModalInput" required autocomplete="current-password" placeholder="Digite a senha"
+            class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="fecharModalOperador()"
+            class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
+            Cancelar
+          </button>
+          <button type="submit"
+            class="w-2/3 bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow transition flex items-center justify-center gap-1.5">
+            <i class="fas fa-check"></i>
+            <span>Assumir Usuário</span>
+          </button>
+        </div>
       </form>
     </div>
   </div>
 
   <!-- ========================================================== -->
-  <!-- SISTEMA PRINCIPAL (APÓS LOGIN)                             -->
+  <!-- SISTEMA PRINCIPAL                                          -->
   <!-- ========================================================== -->
-  <div id="sistemaPrincipal" class="hidden min-h-screen flex flex-col">
+  <div id="sistemaPrincipal" class="min-h-screen flex flex-col">
 
     <!-- Header / Navbar -->
     <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md">
@@ -73,13 +93,13 @@
           </div>
           <div>
             <span class="text-lg sm:text-xl font-bold block leading-tight">Portaria Digital</span>
-            <span id="subtituloPerfilHeader" class="text-xs text-emerald-400 font-medium">Operador ativo</span>
+            <span id="subtituloPerfilHeader" class="text-xs text-amber-300 font-medium">Bloqueado • Clique no seu nome e digite a senha para escrever</span>
           </div>
         </div>
 
         <div class="flex items-center space-x-2 sm:space-x-3 flex-wrap gap-y-1">
           <!-- SININHO DE NOTIFICAÇÕES DA ADMINISTRAÇÃO -->
-          <div id="wrapperSinoNotificacao" class="relative">
+          <div id="wrapperSinoNotificacao" class="relative hidden">
             <button type="button" id="btnSinoNotificacao" onclick="alternarPainelNotificacoes()" title="Avisos e Autorizações da Administração"
               class="relative bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-10 h-10 rounded-full flex items-center justify-center transition cursor-pointer">
               <i class="fas fa-bell text-base"></i>
@@ -118,46 +138,106 @@
           <span id="contadorCadastros" class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full">
             0 ativos
           </span>
-          <span id="badgePerfilAtivo" class="bg-slate-700 text-slate-100 border border-slate-600 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full">
-            Usuário
+          <span id="badgePerfilAtivo" class="bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full">
+            Sem operador ativo
           </span>
-          <button type="button" onclick="sairDoSistema()"
-            class="bg-red-600/90 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full transition inline-flex items-center space-x-1.5">
-            <i class="fas fa-right-from-bracket"></i>
-            <span>Sair</span>
+          <button type="button" id="btnBloquearSessao" onclick="sairDoSistema()"
+            class="hidden bg-red-600/90 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full transition inline-flex items-center space-x-1.5">
+            <i class="fas fa-lock"></i>
+            <span>Bloquear</span>
           </button>
         </div>
       </div>
 
       <!-- Navegação entre Módulos -->
       <div class="bg-slate-950/80 border-t border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 flex gap-2 py-2 flex-wrap">
-          <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
-            class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
-            <i class="fas fa-box-open"></i>
-            <span>Encomendas</span>
+        <div class="max-w-6xl mx-auto px-4 flex gap-2 py-2 flex-wrap items-center justify-between">
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
+              class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fas fa-box-open"></i>
+              <span>Encomendas</span>
+            </button>
+
+            <button type="button" id="abaPortariaAcessos" onclick="trocarAba('portaria_acessos')"
+              class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white transition">
+              <i class="fas fa-door-open"></i>
+              <span>Visitantes e Prestadores</span>
+            </button>
+
+            <button type="button" id="abaAutorizacoes" onclick="trocarAba('autorizacoes')"
+              class="relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fas fa-key"></i>
+              <span>Autorizações</span>
+              <span id="badgeAbaAutorizacoes"
+                class="hidden ml-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">
+                0
+              </span>
+            </button>
+
+            <button type="button" id="abaMoradores" onclick="trocarAba('moradores')"
+              class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+              <i class="fas fa-users"></i>
+              <span>Moradores</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra Clicável de Operadores / Troca de Turno com Senha -->
+      <div class="bg-slate-900/95 border-t border-slate-800/90">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex gap-2 flex-wrap items-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1 flex items-center gap-1.5">
+            <i class="fas fa-user-clock text-emerald-400"></i>
+            <span>Operador (clique + senha):</span>
+          </span>
+
+          <button type="button" data-operador="gabriel" onclick="abrirModalOperador('gabriel')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Gabriel</span>
           </button>
 
-          <button type="button" id="abaPortariaAcessos" onclick="trocarAba('portaria_acessos')"
-            class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-            <i class="fas fa-door-open"></i>
-            <span>Visitantes e Prestadores</span>
+          <button type="button" data-operador="wesley" onclick="abrirModalOperador('wesley')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Wesley</span>
           </button>
 
-          <button type="button" id="abaAutorizacoes" onclick="trocarAba('autorizacoes')"
-            class="relative inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-            <i class="fas fa-key"></i>
-            <span>Autorizações</span>
-            <span id="badgeAbaAutorizacoes"
-              class="hidden ml-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">
-              0
-            </span>
+          <button type="button" data-operador="moises" onclick="abrirModalOperador('moises')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Moisés</span>
           </button>
 
-          <button type="button" id="abaMoradores" onclick="trocarAba('moradores')"
-            class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-            <i class="fas fa-users"></i>
-            <span>Moradores</span>
+          <button type="button" data-operador="adalberto" onclick="abrirModalOperador('adalberto')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Adalberto</span>
+          </button>
+
+          <button type="button" data-operador="clausivan" onclick="abrirModalOperador('clausivan')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Clausivan</span>
+          </button>
+
+          <button type="button" data-operador="clovis" onclick="abrirModalOperador('clovis')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Clóvis</span>
+          </button>
+
+          <button type="button" data-operador="roberto" onclick="abrirModalOperador('roberto')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user"></i>
+            <span>Roberto</span>
+          </button>
+
+          <button type="button" data-operador="admin" onclick="abrirModalOperador('admin')"
+            class="btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition cursor-pointer">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin</span>
           </button>
         </div>
       </div>
@@ -165,6 +245,18 @@
 
     <!-- Main Content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+      <!-- Banner de bloqueio quando não há operador autenticado -->
+      <div id="bannerBloqueioEscrita" class="rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 px-4 py-3.5 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-center space-x-2.5">
+          <i class="fas fa-lock text-amber-600 text-base"></i>
+          <span>Sistema bloqueado para escrita: clique no seu nome na barra de operadores acima e digite sua senha para liberar os campos.</span>
+        </div>
+        <button type="button" onclick="abrirModalOperador('gabriel')"
+          class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-1.5 rounded-xl text-xs transition cursor-pointer">
+          Entrar com senha
+        </button>
+      </div>
 
       <!-- Banner de aviso rápido quando houver atualização ou autorização da Administração não vista -->
       <div id="bannerNotificacaoNaoLida" class="hidden rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 px-4 py-3.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-3 shadow-sm">
@@ -193,7 +285,7 @@
       <!-- ========================================================== -->
       <!-- MÓDULO 2: VISITANTES E PRESTADORES                         -->
       <!-- ========================================================== -->
-      <div id="secaoPortariaAcessos" class="hidden space-y-8">
+      <div id="secaoPortariaAcessos" class="space-y-8">
 
         <!-- 1. FORMULÁRIO DE CADASTRO PRINCIPAL NO TOPO -->
         <section class="bg-white rounded-2xl border-2 border-blue-200 shadow-md p-6 sm:p-7">
@@ -207,7 +299,7 @@
                   Cadastro de Visitante / Prestador de Serviço
                 </h1>
                 <p id="subtituloPrincipal" class="text-xs sm:text-sm text-slate-500">
-                  Preencha os dados para liberar o acesso na portaria.
+                  Selecione um operador e informe a senha para liberar o cadastro.
                 </p>
               </div>
             </div>
@@ -232,7 +324,7 @@
                   RG ou CPF *
                 </label>
                 <input type="text" id="documentoPessoa" name="documentoPessoa" required placeholder="Digite o RG ou CPF"
-                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
                 <p class="text-[11px] text-slate-500 mt-1">
                   Ao digitar o RG/CPF ou a placa e passar para o próximo campo, os dados já cadastrados aparecem automaticamente.
                 </p>
@@ -243,7 +335,7 @@
                   Tipo de Acesso *
                 </label>
                 <select id="tipoPessoa" required
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
                   <option value="Visitante">Visitante</option>
                   <option value="Prestador de Serviço">Prestador de Serviço</option>
                 </select>
@@ -256,7 +348,7 @@
                   Nome Completo *
                 </label>
                 <input type="text" id="nomePessoa" required placeholder="Digite o nome completo"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <!-- APARTAMENTO + BLOCO BEM PRÓXIMOS -->
@@ -271,9 +363,9 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <input type="text" id="aptoCadastro" required placeholder="Ex: 101"
-                    class="w-36 sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                    class="campo-editavel w-36 sm:w-44 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                   <select id="blocoCadastro" aria-label="Bloco / Torre"
-                    class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
+                    class="campo-editavel w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
                     <option value="Bloco A" selected>Bloco A</option>
                     <option value="Bloco B">Bloco B</option>
                   </select>
@@ -287,7 +379,7 @@
                   Carro / Moto (Modelo / Cor)
                 </label>
                 <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata ou CG 160"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
@@ -295,7 +387,7 @@
                   Placa do Veículo
                 </label>
                 <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
               </div>
 
               <div>
@@ -303,11 +395,11 @@
                   Observação / Empresa (opcional)
                 </label>
                 <input type="text" id="obsCadastro" placeholder="Ex: Corretor, engenheiro, manutenção..."
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
             </div>
 
-            <button type="submit"
+            <button type="submit" id="btnSalvarEntrada"
               class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-blue-600/20 transition duration-200 flex items-center justify-center space-x-2">
               <i class="fas fa-save text-lg"></i>
               <span>Salvar Entrada</span>
@@ -391,7 +483,7 @@
                 1. Selecionar Apartamento / Morador *
               </label>
               <select id="selecaoMoradorWhats" required
-                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                 <option value="">selecione</option>
               </select>
             </div>
@@ -403,7 +495,7 @@
                   Apartamento / Unidade *
                 </label>
                 <input type="text" id="apartamento" required placeholder="Selecionado na lista acima"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
@@ -411,7 +503,7 @@
                   Nome do Morador
                 </label>
                 <input type="text" id="morador" placeholder="Selecionado na lista acima"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
             </div>
 
@@ -424,20 +516,20 @@
                 Descrição / Origem
               </label>
               <input type="text" id="descricao" placeholder="Ex: Caixa Mercado Livre, Pacote Correios, Sacola..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
 
             <!-- Opção de abrir WhatsApp automaticamente -->
             <div class="flex items-center space-x-2 pt-1">
               <input type="checkbox" id="abrirWhatsAuto" checked
-                class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                class="campo-editavel w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
               <label for="abrirWhatsAuto" class="text-xs sm:text-sm text-slate-700 select-none">
                 Abrir WhatsApp do morador assim que registrar
               </label>
             </div>
 
             <!-- Botão Registrar e Enviar WhatsApp -->
-            <button type="submit"
+            <button type="submit" id="btnRegistrarEncomenda"
               class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-md hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
               <i class="fab fa-whatsapp text-xl"></i>
               <span>Registrar e Enviar WhatsApp</span>
@@ -474,7 +566,7 @@
 
         <div id="avisoBloqueioAutorizacoes" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-4 text-sm flex flex-wrap items-center justify-between gap-3">
           <span>Enviar novas autorizações é exclusivo da <strong>Administração</strong>. Aqui na portaria você visualiza os alertas e preenche o cadastro.</span>
-          <button type="button" onclick="sairDoSistema()" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+          <button type="button" onclick="abrirModalOperador('admin')" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
             Entrar como Administração
           </button>
         </div>
@@ -526,7 +618,7 @@
               </label>
               <input type="text" id="textoRapidoAutorizacao" required
                 placeholder="Ex: Prestador de manutenção / nome para o Apto 102 Bloco A"
-                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
+                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50/40 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium text-slate-900">
               <p class="text-[11px] text-slate-500 mt-1">
                 Você pode escrever direto aqui ou complementar nos campos abaixo (Tipo / Função, Nome, Apartamento, Bloco, Documento ou Veículo).
               </p>
@@ -538,7 +630,7 @@
                   Tipo / Função
                 </label>
                 <input type="text" id="funcaoAutorizacao" placeholder=""
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
               </div>
 
               <div>
@@ -546,7 +638,7 @@
                   Nome do Prestador / Pessoa
                 </label>
                 <input type="text" id="nomeAutorizado" placeholder="Se não colocar aqui, puxa do texto acima"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
@@ -554,7 +646,7 @@
                   RG ou CPF
                 </label>
                 <input type="text" id="docAutorizado" placeholder="Opcional"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
             </div>
 
@@ -570,9 +662,9 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <input type="text" id="aptoAutorizado" placeholder="Ex: 102"
-                    class="w-32 px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
+                    class="campo-editavel w-32 px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
                   <select id="blocoAutorizado" aria-label="Bloco da autorização"
-                    class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
+                    class="campo-editavel w-28 shrink-0 px-2.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
                     <option value="Bloco A" selected>Bloco A</option>
                     <option value="Bloco B">Bloco B</option>
                   </select>
@@ -584,7 +676,7 @@
                   Veículo (opcional)
                 </label>
                 <input type="text" id="veiculoAutorizado" placeholder="Ex: Carro / Moto"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
               </div>
 
               <div>
@@ -592,7 +684,7 @@
                   Placa (opcional)
                 </label>
                 <input type="text" id="placaAutorizado" placeholder="Ex: ABC-1D23"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
               </div>
             </div>
 
@@ -601,7 +693,7 @@
                 Detalhes / Observação para o Porteiro (opcional)
               </label>
               <input type="text" id="obsAutorizado" placeholder="Ex: Serviço autorizado pela administração"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
 
             <button type="submit" id="btnEnviarAutorizacao"
@@ -627,7 +719,7 @@
 
         <div id="avisoBloqueioMorador" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-4 text-sm flex flex-wrap items-center justify-between gap-3">
           <span>Cadastrar ou alterar moradores e WhatsApps é exclusivo da <strong>Administração</strong>.</span>
-          <button type="button" onclick="sairDoSistema()" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+          <button type="button" onclick="abrirModalOperador('admin')" class="bg-amber-900 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
             Entrar como Administração
           </button>
         </div>
@@ -664,9 +756,9 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <input type="text" id="aptoMoradorCad" required placeholder="Ex: 101"
-                    class="w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                    class="campo-editavel w-36 sm:w-40 px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                   <select id="blocoMoradorCad" aria-label="Selecionar Bloco"
-                    class="w-28 shrink-0 px-2.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
+                    class="campo-editavel w-28 shrink-0 px-2.5 py-2.5 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
                     <option value="Bloco A" selected>Bloco A</option>
                     <option value="Bloco B">Bloco B</option>
                   </select>
@@ -678,7 +770,7 @@
                   Nome do Morador *
                 </label>
                 <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do morador"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
             </div>
 
@@ -688,7 +780,7 @@
                   WhatsApp do Morador (com DDD) *
                 </label>
                 <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 90000-0000"
-                  class="w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
               </div>
 
               <div>
@@ -696,7 +788,7 @@
                   RG ou CPF
                 </label>
                 <input type="text" id="rgCpfMoradorCad" placeholder="Opcional"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                  class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
             </div>
 
@@ -704,7 +796,7 @@
             <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
               <label class="flex items-center space-x-2.5 text-sm font-bold text-slate-800 cursor-pointer select-none">
                 <input type="checkbox" id="possuiVeiculoMorador"
-                  class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                  class="campo-editavel w-4 h-4 accent-emerald-600 rounded cursor-pointer">
                 <i class="fas fa-car text-emerald-700"></i>
                 <span>Marcar se o morador possui veículo (Carro / Moto)</span>
               </label>
@@ -718,7 +810,7 @@
                     Tipo de Veículo
                   </label>
                   <select id="tipoVeiculoMorador"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold">
+                    class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-semibold">
                     <option value="Carro">Carro</option>
                     <option value="Moto">Moto</option>
                   </select>
@@ -729,7 +821,7 @@
                     Modelo / Cor
                   </label>
                   <input type="text" id="modeloVeiculoMorador" placeholder="Ex: Onix Prata / CG 160"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                    class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
                 </div>
 
                 <div>
@@ -737,7 +829,7 @@
                     Placa do Veículo
                   </label>
                   <input type="text" id="placaVeiculoMorador" placeholder="Ex: ABC-1D23"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
+                    class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
                 </div>
               </div>
             </div>
@@ -747,7 +839,7 @@
                 Dados do Morador / Observação
               </label>
               <input type="text" id="obsMoradorCad" placeholder="Ex: Proprietário, inquilino..."
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                class="campo-editavel w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
             </div>
 
             <button type="submit" id="btnSalvarMorador"
@@ -805,28 +897,33 @@
 
     const USUARIOS_PERMITIDOS = {
       gabriel:   { senha: '1010', perfil: 'porteiro', nomeExibicao: 'Gabriel' },
-      moises:    { senha: '2020', perfil: 'porteiro', nomeExibicao: 'Moisés' },
       wesley:    { senha: '3030', perfil: 'porteiro', nomeExibicao: 'Wesley' },
-      roberto:   { senha: '4040', perfil: 'porteiro', nomeExibicao: 'Roberto' },
-      clovis:    { senha: '5050', perfil: 'porteiro', nomeExibicao: 'Clóvis' },
-      clausivan: { senha: '6060', perfil: 'porteiro', nomeExibicao: 'Clausivan' },
+      moises:    { senha: '2020', perfil: 'porteiro', nomeExibicao: 'Moisés' },
       adalberto: { senha: '7070', perfil: 'porteiro', nomeExibicao: 'Adalberto' },
+      clausivan: { senha: '6060', perfil: 'porteiro', nomeExibicao: 'Clausivan' },
+      clovis:    { senha: '5050', perfil: 'porteiro', nomeExibicao: 'Clóvis' },
+      roberto:   { senha: '4040', perfil: 'porteiro', nomeExibicao: 'Roberto' },
       admin:     { senha: 'adm2026', perfil: 'admin', nomeExibicao: 'Administração' }
     };
 
     let usuarioAtivo = null;
+    let abaAtual = 'portaria_acessos';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
     let cadastroVinculadoId = null;
     let autorizacaoAplicadaId = null;
     let moradorSubstituirId = null;
 
-    const telaLogin = document.getElementById('telaLogin');
+    const modalTrocaOperador = document.getElementById('modalTrocaOperador');
+    const subtituloModalOperador = document.getElementById('subtituloModalOperador');
+    const erroModalOperador = document.getElementById('erroModalOperador');
+    const formModalOperador = document.getElementById('formModalOperador');
+    const usuarioModalSelect = document.getElementById('usuarioModalSelect');
+    const senhaModalInput = document.getElementById('senhaModalInput');
+    const bannerBloqueioEscrita = document.getElementById('bannerBloqueioEscrita');
+    const btnBloquearSessao = document.getElementById('btnBloquearSessao');
+
     const sistemaPrincipal = document.getElementById('sistemaPrincipal');
-    const formLogin = document.getElementById('formLogin');
-    const usuarioLoginInput = document.getElementById('usuarioLogin');
-    const senhaLoginInput = document.getElementById('senhaLogin');
-    const erroLogin = document.getElementById('erroLogin');
     const badgePerfilAtivo = document.getElementById('badgePerfilAtivo');
     const subtituloPerfilHeader = document.getElementById('subtituloPerfilHeader');
     const contadorMoradoresTopo = document.getElementById('contadorMoradoresTopo');
@@ -863,6 +960,7 @@
     const whatsappInput = document.getElementById('whatsapp');
     const descricaoInput = document.getElementById('descricao');
     const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
+    const btnRegistrarEncomenda = document.getElementById('btnRegistrarEncomenda');
 
     const dataHoraCapturadaTexto = document.getElementById('dataHoraCapturadaTexto');
     const btnLimparForm = document.getElementById('btnLimparForm');
@@ -902,6 +1000,7 @@
     const carroCadastroInput = document.getElementById('carroCadastro');
     const placaCadastroInput = document.getElementById('placaCadastro');
     const obsCadastroInput = document.getElementById('obsCadastro');
+    const btnSalvarEntrada = document.getElementById('btnSalvarEntrada');
     const btnLimparCadastro = document.getElementById('btnLimparCadastro');
     const filtroTipoCadastroInput = document.getElementById('filtroTipoCadastro');
     const filtroStatusCadastroInput = document.getElementById('filtroStatusCadastro');
@@ -928,6 +1027,72 @@
     const btnLimparMorador = document.getElementById('btnLimparMorador');
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
+
+    function exigirOperadorAutenticado(acaoDescricao = 'realizar esta ação') {
+      if (usuarioAtivo) return true;
+      abrirModalOperador(usuarioModalSelect.value || 'gabriel');
+      mostrarAlerta(`Para ${acaoDescricao}, selecione seu nome e digite sua senha.`, 'aviso');
+      return false;
+    }
+
+    window.abrirModalOperador = function(chaveUsuario = 'gabriel') {
+      const chaveValida = USUARIOS_PERMITIDOS[chaveUsuario] ? chaveUsuario : 'gabriel';
+      usuarioModalSelect.value = chaveValida;
+      const conta = USUARIOS_PERMITIDOS[chaveValida];
+      subtituloModalOperador.textContent = `Operador: ${conta.nomeExibicao} • Digite a senha para entrar`;
+      erroModalOperador.classList.add('hidden');
+      senhaModalInput.value = '';
+      modalTrocaOperador.classList.remove('hidden');
+      setTimeout(() => senhaModalInput.focus(), 50);
+    };
+
+    window.fecharModalOperador = function() {
+      modalTrocaOperador.classList.add('hidden');
+      erroModalOperador.classList.add('hidden');
+      senhaModalInput.value = '';
+    };
+
+    usuarioModalSelect.addEventListener('change', () => {
+      const conta = USUARIOS_PERMITIDOS[usuarioModalSelect.value];
+      if (conta) {
+        subtituloModalOperador.textContent = `Operador: ${conta.nomeExibicao} • Digite a senha para entrar`;
+      }
+      erroModalOperador.classList.add('hidden');
+      senhaModalInput.value = '';
+      senhaModalInput.focus();
+    });
+
+    formModalOperador.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = usuarioModalSelect.value;
+      const pass = (senhaModalInput.value || '').trim();
+      const conta = USUARIOS_PERMITIDOS[user];
+
+      if (!conta || conta.senha !== pass) {
+        erroModalOperador.classList.remove('hidden');
+        senhaModalInput.focus();
+        return;
+      }
+
+      fecharModalOperador();
+      ativarSessao(user, { manterAbaAtual: true });
+      mostrarAlerta(`Operador alterado para ${conta.nomeExibicao}. Campos liberados!`, 'sucesso');
+    });
+
+    function atualizarBotoesOperadores() {
+      const botoes = document.querySelectorAll('.btn-operador');
+      botoes.forEach(btn => {
+        const chave = btn.getAttribute('data-operador');
+        const ativo = usuarioAtivo && usuarioAtivo.usuario === chave;
+        if (ativo) {
+          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white ring-2 ring-blue-300 transition cursor-pointer';
+        } else if (chave === 'admin') {
+          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 hover:bg-slate-700 transition cursor-pointer';
+        } else {
+          btn.className = 'btn-operador inline-flex items-center justify-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer';
+        }
+      });
+    }
 
     function alternarCamposVeiculoMorador(marcado) {
       if (marcado) {
@@ -982,7 +1147,7 @@
     }
 
     function nomeOperadorAtual() {
-      return usuarioAtivo ? usuarioAtivo.nomeExibicao : 'Portaria';
+      return usuarioAtivo ? usuarioAtivo.nomeExibicao : '';
     }
 
     function formatarRotuloResponsavel(nomeResponsavel, ehBaixa = false) {
@@ -1021,6 +1186,7 @@
     }
 
     window.marcarAutorizacaoComoVista = function(id) {
+      if (!exigirOperadorAutenticado('marcar autorização como vista')) return;
       const user = chaveUsuarioAtual();
       if (!user) return;
 
@@ -1038,6 +1204,7 @@
     };
 
     window.usarAutorizacaoNoCadastro = function(id) {
+      if (!exigirOperadorAutenticado('preencher o cadastro a partir da autorização')) return;
       const aut = obterAutorizacoesAdmin().find(item => item.id === id);
       if (!aut) return;
 
@@ -1217,6 +1384,7 @@
     }
 
     btnLimparAutorizacao.addEventListener('click', () => {
+      if (!exigirOperadorAutenticado('limpar autorização')) return;
       formAutorizacaoAdmin.reset();
       blocoAutorizadoInput.value = 'Bloco A';
     });
@@ -1224,6 +1392,7 @@
     formAutorizacaoAdmin.addEventListener('submit', (e) => {
       e.preventDefault();
 
+      if (!exigirOperadorAutenticado('enviar autorização')) return;
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
         mostrarAlerta('Apenas o usuário da Administração pode enviar autorizações prévias.', 'aviso');
         return;
@@ -1326,6 +1495,7 @@
     }
 
     window.marcarNotificacaoComoLida = function(id) {
+      if (!exigirOperadorAutenticado('marcar aviso como lido')) return;
       const user = chaveUsuarioAtual();
       if (!user || user === 'admin') return;
 
@@ -1344,6 +1514,7 @@
     };
 
     window.marcarTodasNotificacoesLidas = function() {
+      if (!exigirOperadorAutenticado('marcar avisos como lidos')) return;
       const user = chaveUsuarioAtual();
       if (!user || user === 'admin') return;
 
@@ -1466,8 +1637,55 @@
       }
     });
 
+    function aplicarBloqueioEscritaGeral() {
+      const autenticado = Boolean(usuarioAtivo);
+      const campos = document.querySelectorAll('.campo-editavel');
+
+      campos.forEach(campo => {
+        campo.disabled = !autenticado;
+        if (!autenticado) {
+          campo.classList.add('bg-slate-100', 'cursor-not-allowed', 'opacity-75');
+        } else {
+          campo.classList.remove('cursor-not-allowed', 'opacity-75');
+          if (campo.id !== 'apartamento' && campo.id !== 'morador') {
+            campo.classList.remove('bg-slate-100');
+          }
+        }
+      });
+
+      const botoesEnvio = [btnSalvarEntrada, btnRegistrarEncomenda, btnEnviarAutorizacao, btnSalvarMorador];
+      botoesEnvio.forEach(btn => {
+        if (!btn) return;
+        btn.disabled = !autenticado;
+        if (!autenticado) {
+          btn.classList.add('opacity-50', 'cursor-not-allowed');
+        } else {
+          btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+      });
+
+      if (!autenticado) {
+        bannerBloqueioEscrita.classList.remove('hidden');
+        btnBloquearSessao.classList.add('hidden');
+        badgePerfilAtivo.textContent = 'Sem operador ativo';
+        badgePerfilAtivo.className = 'bg-amber-500/20 text-amber-200 border border-amber-400/40 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full';
+        subtituloPerfilHeader.textContent = 'Bloqueado • Clique no seu nome e digite a senha para escrever';
+        subtituloPerfilHeader.className = 'text-xs text-amber-300 font-medium';
+        subtituloPrincipal.innerHTML = 'Clique no seu nome na barra de operadores e informe a senha para liberar o cadastro.';
+        avisoBloqueioMorador.classList.add('hidden');
+        avisoBloqueioAutorizacoes.classList.add('hidden');
+      } else {
+        bannerBloqueioEscrita.classList.add('hidden');
+        btnBloquearSessao.classList.remove('hidden');
+        badgePerfilAtivo.className = 'bg-slate-700 text-slate-100 border border-slate-600 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-full';
+        subtituloPerfilHeader.className = 'text-xs text-emerald-400 font-medium';
+        aplicarPermissoesPorPerfil();
+      }
+    }
+
     function aplicarPermissoesPorPerfil() {
-      const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
+      if (!usuarioAtivo) return;
+      const ehAdmin = usuarioAtivo.perfil === 'admin';
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
@@ -1480,7 +1698,7 @@
         btnEnviarAutorizacao.classList.remove('opacity-50', 'cursor-not-allowed');
       } else {
         badgePerfilAtivo.textContent = `Porteiro: ${nomeOperadorAtual()}`;
-        subtituloPerfilHeader.textContent = `Operador logado: ${nomeOperadorAtual()} • Alertas de autorização ativos`;
+        subtituloPerfilHeader.textContent = `Operador logado: ${nomeOperadorAtual()} • Clique em outro nome para trocar de turno`;
         avisoBloqueioMorador.classList.remove('hidden');
         avisoBloqueioAutorizacoes.classList.remove('hidden');
         btnSalvarMorador.disabled = true;
@@ -1488,19 +1706,25 @@
         btnEnviarAutorizacao.disabled = true;
         btnEnviarAutorizacao.classList.add('opacity-50', 'cursor-not-allowed');
       }
+
+      subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
     }
 
-    function ativarSessao(chaveUsuario) {
+    function ativarSessao(chaveUsuario, opcoes = {}) {
       const conta = USUARIOS_PERMITIDOS[chaveUsuario];
       if (!conta) return;
       usuarioAtivo = { usuario: chaveUsuario, ...conta };
       localStorage.setItem(SESSAO_KEY, chaveUsuario);
-      telaLogin.classList.add('hidden');
-      sistemaPrincipal.classList.remove('hidden');
-      erroLogin.classList.add('hidden');
+      erroLogin?.classList?.add?.('hidden');
       painelNotificacoes.classList.add('hidden');
-      aplicarPermissoesPorPerfil();
-      trocarAba(conta.perfil === 'admin' ? 'moradores' : 'portaria_acessos');
+      atualizarBotoesOperadores();
+      aplicarBloqueioEscritaGeral();
+
+      const destinoAba = opcoes.manterAbaAtual
+        ? abaAtual
+        : (conta.perfil === 'admin' ? 'moradores' : 'portaria_acessos');
+
+      trocarAba(destinoAba);
       renderizarAutorizacoes();
       renderizarNotificacoes();
       atualizarListaSelecaoMoradores();
@@ -1513,25 +1737,14 @@
       usuarioAtivo = null;
       localStorage.removeItem(SESSAO_KEY);
       painelNotificacoes.classList.add('hidden');
-      sistemaPrincipal.classList.add('hidden');
-      telaLogin.classList.remove('hidden');
-      usuarioLoginInput.value = '';
-      senhaLoginInput.value = '';
+      atualizarBotoesOperadores();
+      aplicarBloqueioEscritaGeral();
+      renderizarAutorizacoes();
+      renderizarNotificacoes();
+      renderizarCadastros();
+      renderizarMoradores();
+      mostrarAlerta('Sessão bloqueada. Clique em um operador e informe a senha para voltar a escrever.', 'aviso');
     };
-
-    formLogin.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const user = (usuarioLoginInput.value || '').trim().toLowerCase().replace(/\s+/g, '');
-      const pass = (senhaLoginInput.value || '').trim();
-      const conta = USUARIOS_PERMITIDOS[user];
-
-      if (!conta || conta.senha !== pass) {
-        erroLogin.classList.remove('hidden');
-        return;
-      }
-
-      ativarSessao(user);
-    });
 
     function mostrarAlerta(mensagem, tipo) {
       alertaSistemaTexto.textContent = mensagem;
@@ -1554,6 +1767,7 @@
     }
 
     window.trocarAba = function(aba) {
+      abaAtual = aba;
       secaoEncomendas.classList.add('hidden');
       secaoPortariaAcessos.classList.add('hidden');
       secaoAutorizacoes.classList.add('hidden');
@@ -1567,7 +1781,9 @@
       if (aba === 'portaria_acessos') {
         secaoPortariaAcessos.classList.remove('hidden');
         abaPortariaAcessos.className = estiloAba(true);
-        subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
+        if (usuarioAtivo) {
+          subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
+        }
         renderizarCadastros();
       } else if (aba === 'autorizacoes') {
         secaoAutorizacoes.classList.remove('hidden');
@@ -1706,7 +1922,6 @@
       return '';
     }
 
-    // Vai direto para web.whatsapp.com/send evitando a ponte do wa.me
     function gerarLinkWhatsApp(item) {
       const fone = normalizarTelefoneWhatsApp(item.whatsapp);
       const saudacaoNome = item.morador ? `Olá, *${item.morador}*!` : 'Olá!';
@@ -1738,7 +1953,10 @@
       resetarCapturaDataHora();
     }
 
-    btnLimparForm.addEventListener('click', limparFormularioEncomenda);
+    btnLimparForm.addEventListener('click', () => {
+      if (!exigirOperadorAutenticado('limpar o formulário de encomendas')) return;
+      limparFormularioEncomenda();
+    });
 
     function obterEncomendas() {
       try {
@@ -1841,6 +2059,7 @@
     }
 
     window.alternarStatus = function(id) {
+      if (!exigirOperadorAutenticado('alterar o status da encomenda')) return;
       const lista = obterEncomendas().map(item => {
         if (item.id === id) {
           return { ...item, status: item.status === 'entregue' ? 'pendente' : 'entregue' };
@@ -1852,6 +2071,7 @@
     };
 
     window.excluirEncomenda = function(id) {
+      if (!exigirOperadorAutenticado('apagar encomenda')) return;
       const lista = obterEncomendas().filter(item => item.id !== id);
       salvarEncomendas(lista);
       renderizarEncomendas();
@@ -1859,6 +2079,7 @@
 
     formEncomenda.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!exigirOperadorAutenticado('registrar encomenda')) return;
 
       aplicarSelecaoMorador();
       capturarDataHoraAgora();
@@ -2001,6 +2222,7 @@
     }
 
     function aoSairDoCampoDocumentoOuPlaca() {
+      if (!usuarioAtivo) return;
       const encontrado = buscarRegistroExistentePorDocumentoOuPlaca(documentoPessoaInput.value, placaCadastroInput.value);
       if (encontrado) {
         preencherCamposComRegistro(encontrado.registro, encontrado.criterio);
@@ -2015,6 +2237,7 @@
     placaCadastroInput.addEventListener('change', aoSairDoCampoDocumentoOuPlaca);
 
     btnDesvincularAuto.addEventListener('click', () => {
+      if (!exigirOperadorAutenticado('criar registro separado')) return;
       esconderAvisoAutoPreenchimento();
       mostrarAlerta('Modo de novo registro separado ativado para este envio.', 'sucesso');
     });
@@ -2238,6 +2461,7 @@
     }
 
     window.darBaixaSaidaCadastro = function(id) {
+      if (!exigirOperadorAutenticado('dar baixa na saída')) return;
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
       const ativosAtualizados = obterCadastrosAtivos().filter(item => item.id !== id);
@@ -2255,6 +2479,7 @@
     };
 
     window.registrarRetornoCadastro = function(id) {
+      if (!exigirOperadorAutenticado('registrar retorno')) return;
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
       const historico = obterHistoricoCadastros();
@@ -2274,6 +2499,7 @@
     };
 
     btnLimparCadastro.addEventListener('click', () => {
+      if (!exigirOperadorAutenticado('limpar o cadastro')) return;
       formCadastroPessoa.reset();
       blocoCadastroInput.value = 'Bloco A';
       esconderAvisoAutoPreenchimento();
@@ -2281,6 +2507,7 @@
 
     formCadastroPessoa.addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!exigirOperadorAutenticado('salvar a entrada')) return;
 
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
@@ -2364,6 +2591,7 @@
     }
 
     function verificarApartamentoJaOcupado() {
+      if (!usuarioAtivo) return null;
       const aptoLimpo = normalizarCodigo(aptoMoradorCadInput.value);
       const blocoNorm = normalizarBlocoSelecionavel(blocoMoradorCadInput.value);
       if (!aptoLimpo) {
@@ -2395,6 +2623,7 @@
     blocoMoradorCadInput.addEventListener('change', verificarApartamentoJaOcupado);
 
     function salvarDadosMorador(substituirAntigoId) {
+      if (!exigirOperadorAutenticado('cadastrar ou alterar morador')) return;
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
         mostrarAlerta('Apenas o usuário da Administração pode cadastrar ou alterar moradores e WhatsApps.', 'aviso');
         return;
@@ -2474,6 +2703,7 @@
     });
 
     window.excluirMorador = function(id) {
+      if (!exigirOperadorAutenticado('apagar morador')) return;
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
         mostrarAlerta('Apenas a Administração pode apagar moradores.', 'aviso');
         return;
@@ -2499,6 +2729,7 @@
     };
 
     window.prepararTrocaMorador = function(id) {
+      if (!exigirOperadorAutenticado('trocar morador')) return;
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
         mostrarAlerta('Apenas a Administração pode trocar moradores.', 'aviso');
         return;
@@ -2592,6 +2823,7 @@
     }
 
     btnLimparMorador.addEventListener('click', () => {
+      if (!exigirOperadorAutenticado('limpar o formulário de moradores')) return;
       resetarFormMorador();
       esconderAvisoAptoOcupado();
     });
@@ -2611,6 +2843,8 @@
     if (sessaoSalva && USUARIOS_PERMITIDOS[sessaoSalva]) {
       ativarSessao(sessaoSalva);
     } else {
+      atualizarBotoesOperadores();
+      aplicarBloqueioEscritaGeral();
       renderizarAutorizacoes();
       atualizarListaSelecaoMoradores();
       renderizarEncomendas();
