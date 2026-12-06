@@ -129,7 +129,7 @@
         </div>
       </div>
 
-      <!-- Navegação entre Módulos (Parte por Parte) -->
+      <!-- Navegação entre Módulos -->
       <div class="bg-slate-950/80 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 py-2 flex-wrap">
           <button type="button" id="abaEncomendas" onclick="trocarAba('encomendas')"
@@ -158,12 +158,6 @@
             class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
             <i class="fas fa-users"></i>
             <span>Moradores</span>
-          </button>
-
-          <button type="button" id="abaAdministracao" onclick="trocarAba('administracao')"
-            class="inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-            <i class="fas fa-user-shield"></i>
-            <span>Administração</span>
           </button>
         </div>
       </div>
@@ -826,45 +820,6 @@
 
       </div>
 
-      <!-- ========================================================== -->
-      <!-- MÓDULO 5: ADMINISTRAÇÃO (RESUMO E ACESSO RÁPIDO)           -->
-      <!-- ========================================================== -->
-      <div id="secaoAdministracao" class="hidden max-w-4xl mx-auto space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
-          <div class="border-b border-slate-100 pb-4">
-            <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Administração do Condomínio</span>
-            <h2 class="text-xl font-extrabold text-slate-900">Acesso Rápido às Áreas da Administração</h2>
-            <p class="text-xs text-slate-500 mt-0.5">
-              Agora Autorizações e Moradores têm suas próprias abas separadas no topo para ficar mais fácil e organizado.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <button type="button" onclick="trocarAba('autorizacoes')"
-              class="p-5 rounded-2xl border-2 border-blue-200 bg-blue-50/60 hover:bg-blue-50 text-left space-y-1.5 transition cursor-pointer">
-              <div class="text-sm font-extrabold text-blue-950 flex items-center gap-2">
-                <i class="fas fa-key text-blue-600"></i>
-                <span>Ir para Autorizações</span>
-              </div>
-              <p class="text-xs text-slate-600">
-                Enviar autorizações de prestadores, corretores ou visitantes e acompanhar alertas na portaria.
-              </p>
-            </button>
-
-            <button type="button" onclick="trocarAba('moradores')"
-              class="p-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50 text-left space-y-1.5 transition cursor-pointer">
-              <div class="text-sm font-extrabold text-emerald-950 flex items-center gap-2">
-                <i class="fas fa-users text-emerald-600"></i>
-                <span>Ir para Moradores</span>
-              </div>
-              <p class="text-xs text-slate-600">
-                Cadastrar moradores, WhatsApps por apartamento/bloco e veículos de moradores.
-              </p>
-            </button>
-          </div>
-        </div>
-      </div>
-
     </main>
 
     <!-- Rodapé -->
@@ -942,13 +897,11 @@
     const abaPortariaAcessos = document.getElementById('abaPortariaAcessos');
     const abaAutorizacoes = document.getElementById('abaAutorizacoes');
     const abaMoradores = document.getElementById('abaMoradores');
-    const abaAdministracao = document.getElementById('abaAdministracao');
 
     const secaoEncomendas = document.getElementById('secaoEncomendas');
     const secaoPortariaAcessos = document.getElementById('secaoPortariaAcessos');
     const secaoAutorizacoes = document.getElementById('secaoAutorizacoes');
     const secaoMoradores = document.getElementById('secaoMoradores');
-    const secaoAdministracao = document.getElementById('secaoAdministracao');
     const subtituloPrincipal = document.getElementById('subtituloPrincipal');
 
     const formEncomenda = document.getElementById('formEncomenda');
@@ -1658,13 +1611,11 @@
       secaoPortariaAcessos.classList.add('hidden');
       secaoAutorizacoes.classList.add('hidden');
       secaoMoradores.classList.add('hidden');
-      secaoAdministracao.classList.add('hidden');
 
       abaEncomendas.className = estiloAba(false);
       abaPortariaAcessos.className = estiloAba(false);
       abaAutorizacoes.className = estiloAba(false);
       abaMoradores.className = estiloAba(false);
-      abaAdministracao.className = estiloAba(false);
 
       if (aba === 'portaria_acessos') {
         secaoPortariaAcessos.classList.remove('hidden');
@@ -1679,9 +1630,6 @@
         secaoMoradores.classList.remove('hidden');
         abaMoradores.className = estiloAba(true);
         renderizarMoradores();
-      } else if (aba === 'administracao') {
-        secaoAdministracao.classList.remove('hidden');
-        abaAdministracao.className = estiloAba(true);
       } else {
         secaoEncomendas.classList.remove('hidden');
         abaEncomendas.className = estiloAba(true);
