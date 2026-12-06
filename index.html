@@ -892,7 +892,6 @@
     const NOTIFICACOES_ADMIN_KEY = 'portaria_notificacoes_admin_v1';
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
     const LIMPEZA_INICIAL_KEY = 'portaria_zerado_condominio_v1';
-    const CREDENCIAIS_ALEATORIAS_KEY = 'portaria_credenciais_unicas_v1';
 
     // Limpa uma única vez qualquer registro anterior feito por porteiro ou administração
     if (!localStorage.getItem(LIMPEZA_INICIAL_KEY)) {
@@ -902,79 +901,19 @@
       localStorage.removeItem(MORADORES_KEY);
       localStorage.removeItem(AUTORIZACOES_ADMIN_KEY);
       localStorage.removeItem(NOTIFICACOES_ADMIN_KEY);
-      localStorage.removeItem(CREDENCIAIS_ALEATORIAS_KEY);
       localStorage.setItem(LIMPEZA_INICIAL_KEY, 'ok');
     }
 
-    const PERFIS_USUARIOS = [
-      { usuario: 'gabriel', perfil: 'porteiro', nomeExibicao: 'Gabriel', tamanhoSenha: 6 },
-      { usuario: 'moises', perfil: 'porteiro', nomeExibicao: 'Moisés', tamanhoSenha: 6 },
-      { usuario: 'wesley', perfil: 'porteiro', nomeExibicao: 'Wesley', tamanhoSenha: 6 },
-      { usuario: 'roberto', perfil: 'porteiro', nomeExibicao: 'Roberto', tamanhoSenha: 6 },
-      { usuario: 'clovis', perfil: 'porteiro', nomeExibicao: 'Clóvis', tamanhoSenha: 6 },
-      { usuario: 'clausivan', perfil: 'porteiro', nomeExibicao: 'Claus Ivan', tamanhoSenha: 6 },
-      { usuario: 'adalberto', perfil: 'porteiro', nomeExibicao: 'Adalberto', tamanhoSenha: 6 },
-      { usuario: 'admin', perfil: 'admin', nomeExibicao: 'Administração', tamanhoSenha: 8 }
-    ];
-
-    function gerarSenhaAleatoriaUnica(tamanho, senhasJaUsadas) {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let senha = '';
-      do {
-        senha = '';
-        for (let i = 0; i < tamanho; i++) {
-          const idx = Math.floor(Math.random() * chars.length);
-          senha += chars[idx];
-        }
-      } while (senhasJaUsadas.has(senha));
-      senhasJaUsadas.add(senha);
-      return senha;
-    }
-
-    function obterCredenciaisPermitidas() {
-      let mapaSalvo = {};
-      try {
-        mapaSalvo = JSON.parse(localStorage.getItem(CREDENCIAIS_ALEATORIAS_KEY)) || {};
-      } catch {
-        mapaSalvo = {};
-      }
-
-      const senhasUsadas = new Set();
-      const resultado = {};
-      let precisaSalvar = false;
-
-      PERFIS_USUARIOS.forEach(item => {
-        let senhaAtual = mapaSalvo[item.usuario];
-        if (!senhaAtual || senhasUsadas.has(senhaAtual)) {
-          senhaAtual = gerarSenhaAleatoriaUnica(item.tamanhoSenha, senhasUsadas);
-          mapaSalvo[item.usuario] = senhaAtual;
-          precisaSalvar = true;
-        } else {
-          senhasUsadas.add(senhaAtual);
-        }
-
-        resultado[item.usuario] = {
-          senha: senhaAtual,
-          perfil: item.perfil,
-          nomeExibicao: item.nomeExibicao
-        };
-      });
-
-      if (precisaSalvar) {
-        localStorage.setItem(CREDENCIAIS_ALEATORIAS_KEY, JSON.stringify(mapaSalvo));
-      }
-
-      return resultado;
-    }
-
-    const USUARIOS_PERMITIDOS = obterCredenciaisPermitidas();
-
-    window.verCredenciaisPortaria = function() {
-      return Object.entries(USUARIOS_PERMITIDOS).map(([usuario, dados]) => ({
-        usuario,
-        perfil: dados.perfil,
-        senha: dados.senha
-      }));
+    // Usuários e senhas individuais fixas
+    const USUARIOS_PERMITIDOS = {
+      gabriel:   { senha: '1010', perfil: 'porteiro', nomeExibicao: 'Gabriel' },
+      moises:    { senha: '2020', perfil: 'porteiro', nomeExibicao: 'Moisés' },
+      wesley:    { senha: '3030', perfil: 'porteiro', nomeExibicao: 'Wesley' },
+      roberto:   { senha: '4040', perfil: 'porteiro', nomeExibicao: 'Roberto' },
+      clovis:    { senha: '5050', perfil: 'porteiro', nomeExibicao: 'Clóvis' },
+      clausivan: { senha: '6060', perfil: 'porteiro', nomeExibicao: 'Claus Ivan' },
+      adalberto: { senha: '7070', perfil: 'porteiro', nomeExibicao: 'Adalberto' },
+      admin:     { senha: 'adm2026', perfil: 'admin', nomeExibicao: 'Administração' }
     };
 
     let usuarioAtivo = null;
@@ -1682,7 +1621,7 @@
     formLogin.addEventListener('submit', (e) => {
       e.preventDefault();
       const user = (usuarioLoginInput.value || '').trim().toLowerCase().replace(/\s+/g, '');
-      const pass = senhaLoginInput.value || '';
+      const pass = (senhaLoginInput.value || '').trim();
       const conta = USUARIOS_PERMITIDOS[user];
 
       if (!conta || conta.senha !== pass) {
