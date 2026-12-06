@@ -596,7 +596,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-blue-700">Parte de Autorizações</span>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Escrever e Enviar Autorização para a Portaria</h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Preencha os dados da autorização e o apartamento. Chega como alerta na tela do porteiro até ele marcar como vista ou limpar.
+                Preencha os dados da autorização e o apartamento. As autorizações saem no nome do zelador <strong>Francisco</strong> e chegam em alerta para a portaria.
               </p>
             </div>
             <button type="button" id="btnLimparAutorizacao" class="text-xs text-slate-500 hover:text-slate-800 underline">
@@ -673,20 +673,20 @@
               <label for="obsAutorizado" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                 Detalhes / Observação para o Porteiro (opcional)
               </label>
-              <input type="text" id="obsAutorizado" placeholder="Ex: Serviço autorizado pela administração"
+              <input type="text" id="obsAutorizado" placeholder="Ex: Serviço autorizado pelo zelador Francisco"
                 class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
             </div>
 
             <button type="submit" id="btnEnviarAutorizacao"
               class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow transition flex items-center justify-center space-x-2">
               <i class="fas fa-paper-plane"></i>
-              <span>Enviar Autorização e Alertar Portaria</span>
+              <span>Enviar Autorização (Francisco) e Alertar Portaria</span>
             </button>
           </form>
 
           <!-- Lista de Autorizações Enviadas -->
           <div class="pt-3 border-t border-slate-100 space-y-2">
-            <h3 class="text-sm font-bold text-slate-800">Autorizações Enviadas pela Administração</h3>
+            <h3 class="text-sm font-bold text-slate-800">Autorizações Enviadas (Zelador Francisco)</h3>
             <div id="listaAutorizacoesAdmin" class="divide-y divide-slate-100"></div>
           </div>
         </div>
@@ -901,6 +901,8 @@
       cicero:      { senha: '8080', perfil: 'porteiro', nomeExibicao: 'Cícero' },
       admin:       { senha: 'adm2026', perfil: 'admin', nomeExibicao: 'Administração' }
     };
+
+    const RESPONSAVEL_AUTORIZACAO_ADMIN = 'Francisco';
 
     const LISTA_PORTEIROS = Object.entries(USUARIOS_PERMITIDOS)
       .filter(([, conta]) => conta.perfil === 'porteiro')
@@ -1300,6 +1302,7 @@
         const unidade = formatarAptoComBloco(aut.apartamento, aut.bloco);
         const detalhes = normalizarDetalhesVisualizacao(aut);
         const nomesPorteiros = detalhes.map(v => v.nomePorteiro).join(', ');
+        const autorizadaPor = aut.autorizadoPor || RESPONSAVEL_AUTORIZACAO_ADMIN;
 
         return `
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 space-y-2">
@@ -1307,6 +1310,7 @@
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
                 <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHTML(aut.nome)}</span>
+                <span class="bg-blue-50 text-blue-800 border border-blue-200 text-[11px] font-bold px-2 py-0.5 rounded-full">Autorizado por: ${escapeHTML(autorizadaPor)}</span>
               </div>
               <span class="text-[11px] font-bold ${detalhes.length > 0 ? 'text-emerald-700' : 'text-amber-700'}">
                 ${detalhes.length > 0 ? `${detalhes.length} de ${LISTA_PORTEIROS.length} porteiros visualizaram` : 'Aguardando visualização dos porteiros'}
@@ -1370,6 +1374,7 @@
           const unidade = formatarAptoComBloco(aut.apartamento, aut.bloco);
           const dataHora = formatarDataHoraRegistro(aut.criadoEm);
           const visualizacoes = normalizarDetalhesVisualizacao(aut);
+          const autorizadaPor = aut.autorizadoPor || RESPONSAVEL_AUTORIZACAO_ADMIN;
 
           return `
             <div class="rounded-xl border-2 ${naoVista ? 'border-amber-500 bg-white ring-2 ring-amber-300/60' : 'border-amber-200 bg-white/95'} p-4 space-y-2.5 shadow-sm">
@@ -1384,6 +1389,7 @@
 
               <div class="text-sm text-slate-800 space-y-0.5">
                 <div><strong>Nome:</strong> ${escapeHTML(aut.nome)}</div>
+                <div class="text-xs text-blue-900 font-semibold"><strong>Autorizado por:</strong> ${escapeHTML(autorizadaPor)}</div>
                 ${aut.documento ? `<div class="text-xs text-slate-600"><strong>RG / CPF:</strong> ${escapeHTML(aut.documento)}</div>` : ''}
                 ${(aut.veiculo || aut.placa) ? `
                   <div class="text-xs text-slate-600">
@@ -1428,6 +1434,7 @@
           const unidade = formatarAptoComBloco(aut.apartamento, aut.bloco);
           const pendente = aut.status === 'pendente';
           const visualizacoes = normalizarDetalhesVisualizacao(aut);
+          const autorizadaPor = aut.autorizadoPor || RESPONSAVEL_AUTORIZACAO_ADMIN;
 
           return `
             <div class="py-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
@@ -1436,14 +1443,16 @@
                   <span class="bg-blue-100 text-blue-800 font-bold text-xs px-2.5 py-0.5 rounded-lg">${escapeHTML(aut.funcao)}</span>
                   <span class="bg-slate-900 text-white font-bold text-xs px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
                   <strong class="text-slate-900">${escapeHTML(aut.nome)}</strong>
+                  <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded-full">Autorizado por: ${escapeHTML(autorizadaPor)}</span>
                   ${pendente
                     ? `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Em alerta na portaria</span>`
                     : `<span class="bg-slate-200 text-slate-700 text-[11px] font-semibold px-2 py-0.5 rounded-full">Limpa / Concluída</span>`
                   }
                 </div>
                 <div class="text-xs text-slate-600">
+                  <strong>Autorizado por:</strong> ${escapeHTML(autorizadaPor)} •
                   ${aut.documento ? `<strong>RG/CPF:</strong> ${escapeHTML(aut.documento)} • ` : ''}
-                  ${aut.observacao ? `<strong>Obs.:</strong> ${escapeHTML(aut.observacao)}` : 'Autorizada pela Administração'}
+                  ${aut.observacao ? `<strong>Obs.:</strong> ${escapeHTML(aut.observacao)}` : 'Autorizada'}
                 </div>
                 ${ehAdmin ? (
                   visualizacoes.length > 0 ? `
@@ -1519,6 +1528,7 @@
         veiculo,
         placa,
         observacao,
+        autorizadoPor: RESPONSAVEL_AUTORIZACAO_ADMIN,
         status: 'pendente',
         criadoEm: new Date().toISOString(),
         vistaPor: [],
@@ -1529,17 +1539,17 @@
       salvarAutorizacoesAdmin(atualizadas);
 
       const unidadeLabel = formatarAptoComBloco(novaAut.apartamento, bloco);
-      const descricaoNotif = `${unidadeLabel}: ${funcao} "${nome}" autorizado pela Administração.${observacao ? ' Obs: ' + observacao : ''}`;
+      const descricaoNotif = `${unidadeLabel}: ${funcao} "${nome}" autorizado por ${RESPONSAVEL_AUTORIZACAO_ADMIN}.${observacao ? ' Obs: ' + observacao : ''}`;
 
       criarNotificacaoParaPorteiros(
-        `Autorização: ${funcao} — ${nome}`,
+        `Autorização (${RESPONSAVEL_AUTORIZACAO_ADMIN}): ${funcao} — ${nome}`,
         descricaoNotif,
         novaAut.id
       );
 
       formAutorizacaoAdmin.reset();
       blocoAutorizadoInput.value = 'Bloco A';
-      mostrarAlerta('Autorização enviada! Aparece em alerta na tela do porteiro até ele marcar como vista ou limpar.', 'sucesso');
+      mostrarAlerta(`Autorização enviada no nome de ${RESPONSAVEL_AUTORIZACAO_ADMIN}! Aparece em alerta na tela do porteiro.`, 'sucesso');
     });
 
     function obterNotificacoesAdmin() {
@@ -1773,7 +1783,7 @@
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
-        subtituloPerfilHeader.textContent = 'Administração • Pesquisar Encomendas, Autorizações e Moradores';
+        subtituloPerfilHeader.textContent = 'Administração • Autorizações no nome de Francisco';
         btnIrParaEncomendasPorteiro.classList.add('hidden');
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
