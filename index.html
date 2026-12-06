@@ -219,16 +219,8 @@
 
           <form id="formCriarAlertaAdmin" class="space-y-3.5">
             <div>
-              <label for="tituloAlertaAdmin" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                Título / Assunto do Alerta (opcional)
-              </label>
-              <input type="text" id="tituloAlertaAdmin" placeholder="Ex: Atenção na portaria / Manutenção / Restrição"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
-            </div>
-
-            <div>
               <label for="mensagemAlertaAdmin" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                Mensagem do Alerta *
+                Mensagem de alerta *
               </label>
               <textarea id="mensagemAlertaAdmin" rows="3" required
                 placeholder="Digite o alerta que ficará fixo na tela do porteiro até ser excluído..."
@@ -1006,7 +998,6 @@
 
     const secaoAlertasAdmin = document.getElementById('secaoAlertasAdmin');
     const formCriarAlertaAdmin = document.getElementById('formCriarAlertaAdmin');
-    const tituloAlertaAdminInput = document.getElementById('tituloAlertaAdmin');
     const mensagemAlertaAdminInput = document.getElementById('mensagemAlertaAdmin');
     const btnPublicarAlertaAdmin = document.getElementById('btnPublicarAlertaAdmin');
     const estadoAlertaPainelAdmin = document.getElementById('estadoAlertaPainelAdmin');
@@ -1215,14 +1206,13 @@
       renderizarEstadoPainelAlertaAdmin();
     }
 
-    function criarAlertaAdmin(titulo, mensagem) {
+    function criarAlertaAdmin(mensagem) {
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
         mostrarAlerta('Apenas a Administração pode criar alertas.', 'aviso');
         return false;
       }
       salvarAlertaAtivoAdmin({
         id: 'alerta_' + Date.now(),
-        titulo: String(titulo || '').trim(),
         mensagem: String(mensagem || '').trim(),
         criadoPor: 'Administração',
         criadoEm: new Date().toISOString()
@@ -1248,7 +1238,7 @@
       estadoAlertaPainelAdmin.innerHTML = `
         <div class="rounded-xl border border-red-200 bg-red-50/70 p-3 space-y-1">
           <div class="font-extrabold text-red-900">Alerta ativo na portaria (fixo até ser excluído):</div>
-          <div class="text-slate-900 font-semibold">${alerta.titulo ? `${escapeHTML(alerta.titulo)} — ` : ''}${escapeHTML(alerta.mensagem)}</div>
+          <div class="text-slate-900 font-semibold">${escapeHTML(alerta.mensagem)}</div>
           <div class="text-[11px] text-slate-600">Criado por: ${escapeHTML(alerta.criadoPor || 'Administração')} • ${escapeHTML(formatarDataHoraRegistro(alerta.criadoEm))}</div>
         </div>
       `;
@@ -1268,9 +1258,7 @@
       }
 
       bannerAlertaAtivo.classList.remove('hidden');
-      bannerAlertaTexto.textContent = alerta.titulo
-        ? `${alerta.titulo}: ${alerta.mensagem}`
-        : alerta.mensagem;
+      bannerAlertaTexto.textContent = alerta.mensagem;
 
       if (ehAdmin) {
         acoesBannerAlertaAdmin.classList.remove('hidden');
@@ -1289,13 +1277,12 @@
         mostrarAlerta('Apenas a Administração pode criar alertas.', 'aviso');
         return;
       }
-      const titulo = tituloAlertaAdminInput.value.trim();
       const mensagem = mensagemAlertaAdminInput.value.trim();
       if (!mensagem) {
-        mostrarAlerta('Escreva a mensagem do alerta antes de fixar.', 'aviso');
+        mostrarAlerta('Escreva a mensagem de alerta antes de fixar.', 'aviso');
         return;
       }
-      if (criarAlertaAdmin(titulo, mensagem)) {
+      if (criarAlertaAdmin(mensagem)) {
         formCriarAlertaAdmin.reset();
         mostrarAlerta('Alerta criado e fixado na tela da portaria até ser excluído pela Administração.', 'sucesso');
       }
@@ -2890,13 +2877,11 @@
 
       if (moradorAntigo) {
         criarAlertaAdmin(
-          'Troca de morador e WhatsApp',
-          `${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
+          `Troca de morador e WhatsApp — ${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
         );
       } else {
         criarAlertaAdmin(
-          'Novo morador e WhatsApp',
-          `${unidadeLabel}: ${nome} (WhatsApp: ${numero}${extraVeic}).`
+          `Novo morador e WhatsApp — ${unidadeLabel}: ${nome} (WhatsApp: ${numero}${extraVeic}).`
         );
       }
 
@@ -2929,8 +2914,7 @@
       if (removido) {
         const unidadeLabel = formatarAptoComBloco(removido.apartamento, removido.bloco);
         criarAlertaAdmin(
-          'Morador removido',
-          `${unidadeLabel}: cadastro de ${removido.nome} foi apagado.`
+          `Morador removido — ${unidadeLabel}: cadastro de ${removido.nome} foi apagado.`
         );
       }
 
