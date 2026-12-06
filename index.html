@@ -471,18 +471,7 @@
             <span id="avisoMoradorEncontradoTexto"></span>
           </div>
 
-          <form id="formEncomenda" class="space-y-3">
-
-            <!-- Data e Hora Registradas Automaticamente -->
-            <div id="registroAutoBox" class="bg-slate-900 text-white rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 border border-slate-800">
-              <div class="flex items-center space-x-2 text-xs">
-                <i class="fas fa-clock text-emerald-400"></i>
-                <span class="text-slate-300">Recebimento automático:</span>
-              </div>
-              <span id="dataHoraCapturadaTexto" class="text-xs font-bold text-emerald-400">
-                Registrada ao salvar
-              </span>
-            </div>
+          <form id="formEncomenda" class="space-y-3.5">
 
             <!-- 1. SELECIONAR MORADOR / APARTAMENTO -->
             <div>
@@ -970,7 +959,6 @@
     const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
     const btnRegistrarEncomenda = document.getElementById('btnRegistrarEncomenda');
 
-    const dataHoraCapturadaTexto = document.getElementById('dataHoraCapturadaTexto');
     const btnLimparForm = document.getElementById('btnLimparForm');
     const listaEncomendasEl = document.getElementById('listaEncomendas');
     const buscaEncomendaInput = document.getElementById('buscaEncomenda');
@@ -1845,13 +1833,11 @@
 
       dataRecebimentoAuto = `${ano}-${mes}-${dia}`;
       horaRecebimentoAuto = `${horas}:${minutos}`;
-      dataHoraCapturadaTexto.textContent = `${dia}/${mes}/${ano} às ${horas}:${minutos}`;
     }
 
     function resetarCapturaDataHora() {
       dataRecebimentoAuto = '';
       horaRecebimentoAuto = '';
-      dataHoraCapturadaTexto.textContent = 'Registrada ao salvar';
     }
 
     function atualizarRelogio() {
@@ -2894,3 +2880,4 @@
 
 </body>
 </html>
+r
