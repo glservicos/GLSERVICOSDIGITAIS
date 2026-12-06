@@ -473,10 +473,10 @@
 
           <form id="formEncomenda" class="space-y-3.5">
 
-            <!-- 1. SELECIONAR MORADOR / APARTAMENTO -->
+            <!-- 1. SELECIONAR APARTAMENTO / MORADOR (DESTINATÁRIO) -->
             <div>
               <label for="selecaoMoradorWhats" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                1. Selecionar Apartamento / Morador *
+                1. Selecionar Apartamento / Morador • Destinatário *
               </label>
               <select id="selecaoMoradorWhats" required
                 class="campo-editavel w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
@@ -484,7 +484,7 @@
               </select>
             </div>
 
-            <!-- APARTAMENTO E MORADOR (PREENCHIDOS PELA SELEÇÃO) -->
+            <!-- APARTAMENTO E MORADOR (DESTINATÁRIO) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="apartamento" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
@@ -506,13 +506,31 @@
             <!-- Número interno do morador (oculto na tela do porteiro) -->
             <input type="hidden" id="whatsapp" value="">
 
-            <!-- 2. DESCRIÇÃO -->
-            <div>
-              <label for="descricao" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                Descrição / Origem
-              </label>
-              <input type="text" id="descricao" placeholder="Ex: Caixa Mercado Livre, Pacote Correios, Sacola..."
-                class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+            <!-- 2. REMETENTE (SELEÇÃO RÁPIDA + CAIXA LIVRE MANUAL) -->
+            <div class="space-y-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="remetenteSelect" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                    Remetente (seleção rápida)
+                  </label>
+                  <select id="remetenteSelect"
+                    class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
+                    <option value="">Outro / Escrever manualmente</option>
+                    <option value="Mercado Livre">Mercado Livre</option>
+                    <option value="Shopee">Shopee</option>
+                    <option value="TikTok">TikTok</option>
+                    <option value="Kawaii">Kawaii</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="descricao" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                    Remetente / Descrição (livre)
+                  </label>
+                  <input type="text" id="descricao" placeholder="Escreva outro remetente ou detalhe..."
+                    class="campo-editavel w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                </div>
+              </div>
             </div>
 
             <!-- Opção de abrir WhatsApp automaticamente -->
@@ -542,7 +560,7 @@
             </div>
 
             <div class="flex items-center gap-2">
-              <input type="text" id="buscaEncomenda" placeholder="Buscar apto, morador, encomenda ou porteiro..."
+              <input type="text" id="buscaEncomenda" placeholder="Buscar apto, morador, remetente ou porteiro..."
                 class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-56">
             </div>
           </div>
@@ -955,6 +973,7 @@
     const apartamentoInput = document.getElementById('apartamento');
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
+    const remetenteSelect = document.getElementById('remetenteSelect');
     const descricaoInput = document.getElementById('descricao');
     const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
     const btnRegistrarEncomenda = document.getElementById('btnRegistrarEncomenda');
@@ -1925,11 +1944,23 @@
       moradorInput.value = morador.nome || '';
       whatsappInput.value = morador.numero || '';
 
-      avisoMoradorEncontradoTexto.textContent = `Selecionado: ${unidadeLabel} — ${morador.nome}.`;
+      avisoMoradorEncontradoTexto.textContent = `Destinatário selecionado: ${unidadeLabel} — ${morador.nome}.`;
       avisoMoradorEncontrado.classList.remove('hidden');
     }
 
     selecaoMoradorWhats.addEventListener('change', aplicarSelecaoMorador);
+
+    function montarRemetenteFinal(selecionado, digitadoManual) {
+      const sel = String(selecionado || '').trim();
+      const man = String(digitadoManual || '').trim();
+      if (sel && man) {
+        if (man.toLowerCase().includes(sel.toLowerCase())) {
+          return man;
+        }
+        return `${sel} — ${man}`;
+      }
+      return sel || man || '';
+    }
 
     function normalizarTelefoneWhatsApp(telefone) {
       let digitos = (telefone || '').replace(/\D/g, '');
@@ -1951,7 +1982,7 @@
         `${saudacaoNome} 📦`,
         `Chegou uma encomenda para o *${item.apartamento}* na portaria!`,
         `📅 *Data:* ${dataFormatada} às ${item.horaRecebimento}`,
-        item.descricao ? `📝 *Detalhes:* ${item.descricao}` : null,
+        item.descricao ? `🚚 *Remetente:* ${item.descricao}` : null,
         `Por favor, passe na portaria para retirar.`
       ].filter(Boolean);
 
@@ -1967,9 +1998,11 @@
       formEncomenda.reset();
       abrirWhatsAutoInput.checked = manterMarcado;
       selecaoMoradorWhats.value = '';
+      remetenteSelect.value = '';
       apartamentoInput.value = '';
       moradorInput.value = '';
       whatsappInput.value = '';
+      descricaoInput.value = '';
       esconderAvisoMorador();
       resetarCapturaDataHora();
     }
@@ -2042,8 +2075,8 @@
             </div>
 
             <div class="text-sm text-slate-700 space-y-1">
-              ${item.morador ? `<div><strong class="text-slate-900">Morador:</strong> ${escapeHTML(item.morador)}</div>` : ''}
-              ${item.descricao ? `<div><strong class="text-slate-900">Encomenda:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
+              ${item.morador ? `<div><strong class="text-slate-900">Destinatário:</strong> ${escapeHTML(item.morador)}</div>` : ''}
+              ${item.descricao ? `<div><strong class="text-slate-900">Remetente:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
               <div><strong class="text-slate-900">Registrado por:</strong> <span class="font-semibold text-blue-700">${escapeHTML(item.registradoPor || 'Portaria')}</span></div>
             </div>
 
@@ -2105,6 +2138,8 @@
       aplicarSelecaoMorador();
       capturarDataHoraAgora();
 
+      const remetenteFinal = montarRemetenteFinal(remetenteSelect.value, descricaoInput.value);
+
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
         apartamento: apartamentoInput.value.trim(),
@@ -2112,7 +2147,7 @@
         whatsapp: whatsappInput.value.trim(),
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
-        descricao: descricaoInput.value.trim(),
+        descricao: remetenteFinal,
         registradoPor: nomeOperadorAtual(),
         status: 'pendente',
         criadoEm: new Date().toISOString()
@@ -2880,4 +2915,3 @@
 
 </body>
 </html>
-r
