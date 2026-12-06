@@ -78,7 +78,7 @@
         </div>
 
         <div class="flex items-center space-x-2 flex-wrap gap-y-1">
-          <!-- SININHO DE NOTIFICAÇÃO (APENAS QUANDO HOUVER AUTORIZAÇÃO CRIADA) -->
+          <!-- SININHO DE NOTIFICAÇÃO (EXCLUSIVO PARA AUTORIZAÇÕES) -->
           <div id="wrapperSinoNotificacao" class="relative hidden">
             <button type="button" id="btnSinoNotificacao" onclick="alternarPainelNotificacoes()" title="Notificações de autorizações"
               class="relative bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer">
@@ -128,7 +128,7 @@
         </div>
       </div>
 
-      <!-- Navegação entre Módulos (visível quando um operador ou a Administração faz login) -->
+      <!-- Navegação entre Módulos -->
       <div id="barraAbasNavegacao" class="hidden bg-slate-950/80 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 py-1.5 flex-wrap items-center justify-between">
           <div class="flex gap-2 flex-wrap">
@@ -154,6 +154,12 @@
               </span>
             </button>
 
+            <button type="button" id="abaAlertasAdmin" onclick="trocarAba('alertas')"
+              class="aba-navegacao hidden items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+              <i class="fas fa-triangle-exclamation"></i>
+              <span>Alertas</span>
+            </button>
+
             <button type="button" id="abaMoradores" onclick="trocarAba('moradores')"
               class="aba-navegacao inline-flex items-center justify-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
               <i class="fas fa-users"></i>
@@ -167,18 +173,23 @@
     <!-- Main Content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-3.5 space-y-4">
 
-      <!-- Faixa de ALERTA ATIVO (somente Administração cria e exclui; porteiro apenas visualiza) -->
-      <div id="bannerAlertaAtivo" class="hidden rounded-xl border-2 border-red-500 bg-red-50 text-red-950 px-3.5 py-2.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2 shadow-sm">
-        <div class="flex items-center space-x-2">
-          <span class="w-6 h-6 rounded-lg bg-red-600 text-white flex items-center justify-center shrink-0">
-            <i class="fas fa-triangle-exclamation text-xs"></i>
+      <!-- ALERTA FIXO NA TELA (criado e excluído SOMENTE pela Administração; fica fixo até apagar) -->
+      <div id="bannerAlertaAtivo"
+        class="hidden sticky top-[98px] z-30 rounded-xl border-2 border-red-600 bg-red-600 text-white px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        <div class="flex items-center gap-2.5 flex-1 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-white text-red-700 flex items-center justify-center shrink-0 font-extrabold">
+            <i class="fas fa-triangle-exclamation text-sm"></i>
           </span>
-          <span class="font-extrabold uppercase text-[11px] bg-red-600 text-white px-2 py-0.5 rounded-full">Alerta</span>
-          <span id="bannerAlertaTexto"></span>
+          <div class="min-w-0">
+            <span class="font-extrabold uppercase text-[10px] tracking-wider bg-red-900 text-red-100 px-2 py-0.5 rounded-full mr-1.5">
+              Alerta Fixo
+            </span>
+            <span id="bannerAlertaTexto" class="font-bold text-white break-words"></span>
+          </div>
         </div>
-        <div id="acoesBannerAlertaAdmin" class="hidden items-center gap-2">
+        <div id="acoesBannerAlertaAdmin" class="hidden items-center gap-2 shrink-0">
           <button type="button" onclick="excluirAlertaAtualAdmin()"
-            class="bg-red-700 hover:bg-red-600 text-white font-bold px-3 py-1 rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-1">
+            class="bg-white hover:bg-red-50 text-red-700 font-extrabold px-3 py-1.5 rounded-lg text-xs transition cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
             <i class="fas fa-trash-alt"></i>
             <span>Excluir alerta</span>
           </button>
@@ -189,6 +200,60 @@
       <div id="alertaSistema" class="hidden rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-3">
         <span id="alertaSistemaTexto"></span>
         <button type="button" onclick="ocultarAlerta()" class="text-xs underline opacity-80 hover:opacity-100">Fechar</button>
+      </div>
+
+      <!-- ========================================================== -->
+      <!-- MÓDULO DE ALERTAS (EXCLUSIVO DA ADMINISTRAÇÃO)             -->
+      <!-- ========================================================== -->
+      <div id="secaoAlertasAdmin" class="hidden max-w-4xl mx-auto space-y-5">
+        <div class="bg-white rounded-2xl border-2 border-red-200 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-red-700">Área de Alertas • Exclusivo da Administração</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Criar e Excluir Alerta Fixo da Portaria</h2>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Diferente de autorizações: o alerta criado aqui fica <strong>fixo</strong> na tela do porteiro até ser excluído pela Administração.
+              </p>
+            </div>
+          </div>
+
+          <form id="formCriarAlertaAdmin" class="space-y-3.5">
+            <div>
+              <label for="tituloAlertaAdmin" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                Título / Assunto do Alerta (opcional)
+              </label>
+              <input type="text" id="tituloAlertaAdmin" placeholder="Ex: Atenção na portaria / Manutenção / Restrição"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm">
+            </div>
+
+            <div>
+              <label for="mensagemAlertaAdmin" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                Mensagem do Alerta *
+              </label>
+              <textarea id="mensagemAlertaAdmin" rows="3" required
+                placeholder="Digite o alerta que ficará fixo na tela do porteiro até ser excluído..."
+                class="w-full px-3.5 py-2.5 rounded-xl border-2 border-red-200 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm font-medium"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" id="btnPublicarAlertaAdmin"
+                class="bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 px-5 rounded-xl shadow transition inline-flex items-center space-x-2 cursor-pointer">
+                <i class="fas fa-bullhorn"></i>
+                <span>Criar e Fixar Alerta</span>
+              </button>
+
+              <button type="button" id="btnExcluirAlertaPainelAdmin" onclick="excluirAlertaAtualAdmin()"
+                class="bg-slate-100 hover:bg-red-50 text-red-700 border border-red-200 font-bold py-2.5 px-4 rounded-xl transition inline-flex items-center space-x-2 cursor-pointer">
+                <i class="fas fa-trash-alt"></i>
+                <span>Excluir Alerta Ativo</span>
+              </button>
+            </div>
+          </form>
+
+          <div id="estadoAlertaPainelAdmin" class="pt-3 border-t border-slate-100 text-xs text-slate-600">
+            Nenhum alerta ativo no momento.
+          </div>
+        </div>
       </div>
 
       <!-- ========================================================== -->
@@ -939,12 +1004,20 @@
     const bannerAlertaTexto = document.getElementById('bannerAlertaTexto');
     const acoesBannerAlertaAdmin = document.getElementById('acoesBannerAlertaAdmin');
 
+    const secaoAlertasAdmin = document.getElementById('secaoAlertasAdmin');
+    const formCriarAlertaAdmin = document.getElementById('formCriarAlertaAdmin');
+    const tituloAlertaAdminInput = document.getElementById('tituloAlertaAdmin');
+    const mensagemAlertaAdminInput = document.getElementById('mensagemAlertaAdmin');
+    const btnPublicarAlertaAdmin = document.getElementById('btnPublicarAlertaAdmin');
+    const estadoAlertaPainelAdmin = document.getElementById('estadoAlertaPainelAdmin');
+
     const alertaSistema = document.getElementById('alertaSistema');
     const alertaSistemaTexto = document.getElementById('alertaSistemaTexto');
 
     const abaEncomendas = document.getElementById('abaEncomendas');
     const abaPortariaAcessos = document.getElementById('abaPortariaAcessos');
     const abaAutorizacoes = document.getElementById('abaAutorizacoes');
+    const abaAlertasAdmin = document.getElementById('abaAlertasAdmin');
     const abaMoradores = document.getElementById('abaMoradores');
 
     const secaoEncomendas = document.getElementById('secaoEncomendas');
@@ -1122,7 +1195,7 @@
     }
 
     /* ========================================================== */
-    /* ALERTAS (SOMENTE ADMINISTRAÇÃO CRIA E EXCLUI)              */
+    /* ALERTAS (SOMENTE ADMINISTRAÇÃO CRIA E EXCLUI; FIXO ATÉ APAGAR) */
     /* ========================================================== */
     function obterAlertaAtivoAdmin() {
       try {
@@ -1139,17 +1212,22 @@
         localStorage.removeItem(ALERTA_ADMIN_KEY);
       }
       renderizarAlertaAtivo();
+      renderizarEstadoPainelAlertaAdmin();
     }
 
     function criarAlertaAdmin(titulo, mensagem) {
-      if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') return;
+      if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
+        mostrarAlerta('Apenas a Administração pode criar alertas.', 'aviso');
+        return false;
+      }
       salvarAlertaAtivoAdmin({
         id: 'alerta_' + Date.now(),
-        titulo,
-        mensagem,
+        titulo: String(titulo || '').trim(),
+        mensagem: String(mensagem || '').trim(),
         criadoPor: 'Administração',
         criadoEm: new Date().toISOString()
       });
+      return true;
     }
 
     window.excluirAlertaAtualAdmin = function() {
@@ -1161,6 +1239,21 @@
       mostrarAlerta('Alerta excluído pela Administração.', 'sucesso');
     };
 
+    function renderizarEstadoPainelAlertaAdmin() {
+      const alerta = obterAlertaAtivoAdmin();
+      if (!alerta || !alerta.mensagem) {
+        estadoAlertaPainelAdmin.innerHTML = 'Nenhum alerta ativo no momento.';
+        return;
+      }
+      estadoAlertaPainelAdmin.innerHTML = `
+        <div class="rounded-xl border border-red-200 bg-red-50/70 p-3 space-y-1">
+          <div class="font-extrabold text-red-900">Alerta ativo na portaria (fixo até ser excluído):</div>
+          <div class="text-slate-900 font-semibold">${alerta.titulo ? `${escapeHTML(alerta.titulo)} — ` : ''}${escapeHTML(alerta.mensagem)}</div>
+          <div class="text-[11px] text-slate-600">Criado por: ${escapeHTML(alerta.criadoPor || 'Administração')} • ${escapeHTML(formatarDataHoraRegistro(alerta.criadoEm))}</div>
+        </div>
+      `;
+    }
+
     function renderizarAlertaAtivo() {
       const alerta = obterAlertaAtivoAdmin();
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
@@ -1170,6 +1263,7 @@
         bannerAlertaTexto.textContent = '';
         acoesBannerAlertaAdmin.classList.add('hidden');
         acoesBannerAlertaAdmin.classList.remove('flex');
+        renderizarEstadoPainelAlertaAdmin();
         return;
       }
 
@@ -1185,7 +1279,27 @@
         acoesBannerAlertaAdmin.classList.add('hidden');
         acoesBannerAlertaAdmin.classList.remove('flex');
       }
+
+      renderizarEstadoPainelAlertaAdmin();
     }
+
+    formCriarAlertaAdmin.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
+        mostrarAlerta('Apenas a Administração pode criar alertas.', 'aviso');
+        return;
+      }
+      const titulo = tituloAlertaAdminInput.value.trim();
+      const mensagem = mensagemAlertaAdminInput.value.trim();
+      if (!mensagem) {
+        mostrarAlerta('Escreva a mensagem do alerta antes de fixar.', 'aviso');
+        return;
+      }
+      if (criarAlertaAdmin(titulo, mensagem)) {
+        formCriarAlertaAdmin.reset();
+        mostrarAlerta('Alerta criado e fixado na tela da portaria até ser excluído pela Administração.', 'sucesso');
+      }
+    });
 
     /* ========================================================== */
     /* AUTORIZAÇÕES E NOTIFICAÇÕES NO SININHO (SÓ AUTORIZAÇÃO)    */
@@ -1720,12 +1834,16 @@
         rotuloAbaEncomendas.textContent = 'Pesquisar Encomendas';
         abaEncomendas.classList.remove('hidden');
         abaAutorizacoes.classList.remove('hidden');
+        abaAlertasAdmin.classList.remove('hidden');
+        abaAlertasAdmin.classList.add('inline-flex');
         abaMoradores.classList.remove('hidden');
       } else {
         abaPortariaAcessos.classList.remove('hidden');
         rotuloAbaEncomendas.textContent = 'Encomendas';
         abaEncomendas.classList.remove('hidden');
         abaAutorizacoes.classList.add('hidden');
+        abaAlertasAdmin.classList.add('hidden');
+        abaAlertasAdmin.classList.remove('inline-flex');
         abaMoradores.classList.add('hidden');
       }
 
@@ -1760,7 +1878,7 @@
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
-        subtituloPerfilHeader.textContent = 'Administração • Autorizações no nome de Francisco';
+        subtituloPerfilHeader.textContent = 'Administração • Alertas fixos e autorizações';
         btnIrParaEncomendasPorteiro.classList.add('hidden');
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
@@ -1768,6 +1886,8 @@
         btnSalvarMorador.classList.remove('opacity-50', 'cursor-not-allowed');
         btnEnviarAutorizacao.disabled = false;
         btnEnviarAutorizacao.classList.remove('opacity-50', 'cursor-not-allowed');
+        btnPublicarAlertaAdmin.disabled = false;
+        btnPublicarAlertaAdmin.classList.remove('opacity-50', 'cursor-not-allowed');
       } else {
         badgePerfilAtivo.textContent = `Porteiro: ${nomeOperadorAtual()}`;
         subtituloPerfilHeader.textContent = `Operador logado: ${nomeOperadorAtual()} • Visitantes e Encomendas disponíveis`;
@@ -1778,6 +1898,8 @@
         btnSalvarMorador.classList.add('opacity-50', 'cursor-not-allowed');
         btnEnviarAutorizacao.disabled = true;
         btnEnviarAutorizacao.classList.add('opacity-50', 'cursor-not-allowed');
+        btnPublicarAlertaAdmin.disabled = true;
+        btnPublicarAlertaAdmin.classList.add('opacity-50', 'cursor-not-allowed');
       }
 
       subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
@@ -1797,7 +1919,7 @@
       telaLogin.classList.add('hidden');
       sistemaPrincipal.classList.remove('hidden');
       aplicarPermissoesPorPerfil();
-      trocarAba(conta.perfil === 'admin' ? 'encomendas' : 'portaria_acessos');
+      trocarAba(conta.perfil === 'admin' ? 'alertas' : 'portaria_acessos');
       renderizarAutorizacoes();
       renderizarAlertaAtivo();
       renderizarNotificacoesSinoAutorizacao();
@@ -1858,18 +1980,20 @@
 
     window.trocarAba = function(aba) {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
-      const abasAdmin = ['encomendas', 'autorizacoes', 'moradores'];
+      const abasAdmin = ['alertas', 'encomendas', 'autorizacoes', 'moradores'];
       const abasPorteiro = ['portaria_acessos', 'encomendas'];
       const abaPermitida = ehAdmin
-        ? (abasAdmin.includes(aba) ? aba : 'encomendas')
+        ? (abasAdmin.includes(aba) ? aba : 'alertas')
         : (abasPorteiro.includes(aba) ? aba : 'portaria_acessos');
 
       abaAtual = abaPermitida;
+      secaoAlertasAdmin.classList.add('hidden');
       secaoEncomendas.classList.add('hidden');
       secaoPortariaAcessos.classList.add('hidden');
       secaoAutorizacoes.classList.add('hidden');
       secaoMoradores.classList.add('hidden');
 
+      abaAlertasAdmin.className = estiloAba(false);
       abaEncomendas.className = estiloAba(false);
       abaPortariaAcessos.className = estiloAba(false);
       abaAutorizacoes.className = estiloAba(false);
@@ -1877,7 +2001,11 @@
 
       aplicarModoModuloEncomendas();
 
-      if (abaPermitida === 'portaria_acessos') {
+      if (abaPermitida === 'alertas' && ehAdmin) {
+        secaoAlertasAdmin.classList.remove('hidden');
+        abaAlertasAdmin.className = estiloAba(true);
+        renderizarEstadoPainelAlertaAdmin();
+      } else if (abaPermitida === 'portaria_acessos') {
         secaoPortariaAcessos.classList.remove('hidden');
         abaPortariaAcessos.className = estiloAba(true);
         subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
