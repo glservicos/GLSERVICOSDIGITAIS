@@ -386,7 +386,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h2 class="text-base sm:text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
-                <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busca em visitantes, prestadores, moradores e veículos de moradores[span_2](start_span)[span_2](end_span)</p>
+                <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busca em visitantes, prestadores, moradores e veículos de moradores</p>
               </div>
             </div>
 
@@ -588,32 +588,6 @@
             Trocar para Administração
           </button>
         </div>
-
-        <section id="painelAutorizacoesPorteiro" class="rounded-2xl border-2 border-blue-300 bg-blue-50/70 shadow-sm p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-200 pb-2.5">
-            <div class="flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                <i class="fas fa-key"></i>
-              </span>
-              <div>
-                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                  <span>Autorizações para a Portaria (Zelador Francisco)</span>
-                  <span id="contadorAutorizacoesNaoVistas"
-                    class="hidden bg-blue-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                    0 novas
-                  </span>
-                </h2>
-                <p class="text-xs text-blue-950">
-                  Autorizações enviadas em nome do zelador <strong>Francisco</strong>. Você pode marcar como vista ou limpar após o cadastro em <strong>Visitantes e Prestadores</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div id="listaAutorizacoesPorteiro" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <!-- Renderizado via JS -->
-          </div>
-        </section>
 
         <!-- PAINEL DE CONFIRMAÇÕES DE VISUALIZAÇÃO PARA A ADMINISTRAÇÃO -->
         <section id="painelVisualizacoesAdmin" class="hidden bg-white rounded-2xl border-2 border-emerald-200 shadow-sm p-4 sm:p-5 space-y-3">
@@ -1047,9 +1021,6 @@
     const btnLimparAutorizacao = document.getElementById('btnLimparAutorizacao');
     const avisoBloqueioAutorizacoes = document.getElementById('avisoBloqueioAutorizacoes');
     const listaAutorizacoesAdminEl = document.getElementById('listaAutorizacoesAdmin');
-    const painelAutorizacoesPorteiro = document.getElementById('painelAutorizacoesPorteiro');
-    const listaAutorizacoesPorteiroEl = document.getElementById('listaAutorizacoesPorteiro');
-    const contadorAutorizacoesNaoVistas = document.getElementById('contadorAutorizacoesNaoVistas');
     const painelVisualizacoesAdmin = document.getElementById('painelVisualizacoesAdmin');
     const listaVisualizacoesAdminEl = document.getElementById('listaVisualizacoesAdmin');
     const resumoVisualizacoesAdminEl = document.getElementById('resumoVisualizacoesAdmin');
@@ -1435,7 +1406,6 @@
       }
       painelNotificacoes.classList.add('hidden');
       trocarAba('autorizacoes');
-      painelAutorizacoesPorteiro.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     window.irParaEncomendasDoPorteiro = function() {
@@ -1585,76 +1555,11 @@
       if (naoVistasPorteiro.length > 0) {
         badgeAbaAutorizacoes.textContent = String(naoVistasPorteiro.length);
         badgeAbaAutorizacoes.classList.remove('hidden');
-        contadorAutorizacoesNaoVistas.textContent = `${naoVistasPorteiro.length} ${naoVistasPorteiro.length === 1 ? 'nova' : 'novas'}`;
-        contadorAutorizacoesNaoVistas.classList.remove('hidden');
       } else {
         badgeAbaAutorizacoes.classList.add('hidden');
-        contadorAutorizacoesNaoVistas.classList.add('hidden');
       }
 
       renderizarPainelVisualizacoesAdmin(todas);
-
-      if (pendentes.length === 0) {
-        listaAutorizacoesPorteiroEl.innerHTML = `
-          <div class="col-span-full bg-white/80 rounded-xl border border-blue-200 p-4 text-center text-xs text-slate-600">
-            Nenhuma autorização pendente da Administração no momento.
-          </div>
-        `;
-      } else {
-        listaAutorizacoesPorteiroEl.innerHTML = pendentes.map(aut => {
-          const naoVista = ehPorteiro && autorizacaoNaoVistaPeloPorteiroAtual(aut);
-          const unidade = formatarAptoComBloco(aut.apartamento, aut.bloco);
-          const dataHora = formatarDataHoraRegistro(aut.criadoEm);
-          const visualizacoes = normalizarDetalhesVisualizacao(aut);
-          const autorizadaPor = aut.autorizadoPor || RESPONSAVEL_AUTORIZACAO_ADMIN;
-
-          return `
-            <div class="rounded-xl border-2 ${naoVista ? 'border-blue-500 bg-white ring-2 ring-blue-200/70' : 'border-blue-200 bg-white/95'} p-4 space-y-2.5 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <span class="bg-blue-700 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full">Autorização</span>
-                  ${naoVista ? `<span class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full">Não vista</span>` : `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Vista</span>`}
-                  <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(aut.funcao)}</span>
-                  <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
-                </div>
-                <span class="text-[11px] text-slate-500">${escapeHTML(dataHora)}</span>
-              </div>
-
-              <div class="text-sm text-slate-800 space-y-0.5">
-                <div><strong>Nome:</strong> ${escapeHTML(aut.nome)}</div>
-                <div class="text-xs text-blue-900 font-semibold"><strong>Autorizado por:</strong> ${escapeHTML(autorizadaPor)}</div>
-                ${aut.documento ? `<div class="text-xs text-slate-600"><strong>RG / CPF:</strong> ${escapeHTML(aut.documento)}</div>` : ''}
-                ${(aut.veiculo || aut.placa) ? `
-                  <div class="text-xs text-slate-600">
-                    <strong>Veículo:</strong> ${escapeHTML(aut.veiculo || 'Não informado')}
-                    ${aut.placa ? ` • <span class="font-mono font-bold uppercase">${escapeHTML(aut.placa)}</span>` : ''}
-                  </div>
-                ` : ''}
-                ${aut.observacao ? `<div class="text-xs text-slate-700 bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 mt-1"><strong>Obs.:</strong> ${escapeHTML(aut.observacao)}</div>` : ''}
-              </div>
-
-              ${(ehAdmin && visualizacoes.length > 0) ? `
-                <div class="text-[11px] text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 space-y-0.5">
-                  ${visualizacoes.map(v => `<div><i class="fas fa-eye mr-1 text-emerald-700"></i>O porteiro <strong>${escapeHTML(v.nomePorteiro)}</strong> visualizou a sua autorização (${escapeHTML(formatarDataHoraRegistro(v.visualizadoEm))}).</div>`).join('')}
-                </div>
-              ` : ''}
-
-              <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-                ${naoVista ? `
-                  <button type="button" onclick="marcarAutorizacaoComoVista('${aut.id}')"
-                    class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold px-3 py-1.5 rounded-xl transition cursor-pointer">
-                    <i class="fas fa-eye mr-1"></i>Marcar como vista
-                  </button>
-                ` : ''}
-                <button type="button" onclick="limparAutorizacaoPorteiro('${aut.id}')"
-                  class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3.5 py-1.5 rounded-xl transition cursor-pointer">
-                  <i class="fas fa-eraser mr-1"></i>Limpar
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
 
       if (todas.length === 0) {
         listaAutorizacoesAdminEl.innerHTML = `
@@ -3038,4 +2943,4 @@
   </script>
 
 </body>
-</html>
+            </html>
