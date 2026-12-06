@@ -1064,8 +1064,8 @@
 
     formModalOperador.addEventListener('submit', (e) => {
       e.preventDefault();
-      const user = usuarioModalSelect.value;
-      const pass = (senhaModalInput.value || '').trim();
+      const user = String(usuarioModalSelect.value || '').trim().toLowerCase();
+      const pass = String(senhaModalInput.value || '').trim();
       const conta = USUARIOS_PERMITIDOS[user];
 
       if (!conta || conta.senha !== pass) {
@@ -1714,8 +1714,10 @@
       const conta = USUARIOS_PERMITIDOS[chaveUsuario];
       if (!conta) return;
       usuarioAtivo = { usuario: chaveUsuario, ...conta };
-      localStorage.setItem(SESSAO_KEY, chaveUsuario);
-      erroLogin?.classList?.add?.('hidden');
+      try {
+        localStorage.setItem(SESSAO_KEY, chaveUsuario);
+      } catch {}
+      erroModalOperador.classList.add('hidden');
       painelNotificacoes.classList.add('hidden');
       atualizarBotoesOperadores();
       aplicarBloqueioEscritaGeral();
@@ -1735,7 +1737,9 @@
 
     window.sairDoSistema = function() {
       usuarioAtivo = null;
-      localStorage.removeItem(SESSAO_KEY);
+      try {
+        localStorage.removeItem(SESSAO_KEY);
+      } catch {}
       painelNotificacoes.classList.add('hidden');
       atualizarBotoesOperadores();
       aplicarBloqueioEscritaGeral();
@@ -2839,7 +2843,11 @@
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
 
-    const sessaoSalva = localStorage.getItem(SESSAO_KEY);
+    let sessaoSalva = '';
+    try {
+      sessaoSalva = localStorage.getItem(SESSAO_KEY) || '';
+    } catch {}
+
     if (sessaoSalva && USUARIOS_PERMITIDOS[sessaoSalva]) {
       ativarSessao(sessaoSalva);
     } else {
