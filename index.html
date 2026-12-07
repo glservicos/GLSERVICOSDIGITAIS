@@ -11,29 +11,123 @@
   <style>
     html { scroll-behavior: smooth; }
 
-    /* Fundo claro e elegante para a tela de login */
-    .fundo-login-claro {
-      background-color: #eef4fb;
+    /* Fundo animado temático de portaria com foco no login central */
+    .fundo-login-animado {
+      position: relative;
+      overflow: hidden;
+      background-color: #e8f0f9;
       background-image:
-        radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
-        radial-gradient(#cbd5e1 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 22px 22px;
-      /* Se quiser usar uma foto de fundo no lugar do padrão, descomente as 3 linhas abaixo:
-      background-image: linear-gradient(rgba(238, 244, 251, 0.78), rgba(238, 244, 251, 0.85)), url('fundo.jpg');
-      background-size: cover;
-      background-position: center;
-      */
+        radial-gradient(circle at 18% 22%, rgba(37, 99, 235, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(16, 185, 129, 0.15) 0%, transparent 45%),
+        linear-gradient(135deg, #eff5fc 0%, #e4edf8 50%, #eef4fb 100%);
+    }
+
+    /* Véu suave que ajuda a desfocar visualmente o fundo e destacar o cartão central */
+    .veu-foco-login {
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0%, rgba(232, 240, 249, 0.72) 70%);
+      backdrop-filter: blur(2px);
+    }
+
+    .camada-portaria-animada {
+      filter: blur(1.6px);
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .icone-portaria-flutuante {
+      position: absolute;
+      color: #1e3a8a;
+      will-change: transform;
+    }
+
+    @keyframes flutuarSuaveA {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) rotate(-3deg);
+      }
+      50% {
+        transform: translate3d(14px, -18px, 0) rotate(3deg);
+      }
+    }
+
+    @keyframes flutuarSuaveB {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) rotate(4deg);
+      }
+      50% {
+        transform: translate3d(-16px, 14px, 0) rotate(-4deg);
+      }
+    }
+
+    @keyframes flutuarSuaveC {
+      0%, 100% {
+        transform: translate3d(0px, 0px, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(10px, 12px, 0) scale(1.05);
+      }
+    }
+
+    .anim-flutuar-a {
+      animation: flutuarSuaveA 11s ease-in-out infinite;
+    }
+
+    .anim-flutuar-b {
+      animation: flutuarSuaveB 13s ease-in-out infinite;
+    }
+
+    .anim-flutuar-c {
+      animation: flutuarSuaveC 9.5s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-flutuar-a,
+      .anim-flutuar-b,
+      .anim-flutuar-c {
+        animation: none;
+      }
     }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- ========================================================== -->
-  <!-- TELA DE LOGIN (FUNDO CLARO + CAIXINHA DE SELEÇÃO + SENHA)  -->
+  <!-- TELA DE LOGIN (FUNDO ANIMADO DE PORTARIA DESFOCADO + FOCO)  -->
   <!-- ========================================================== -->
-  <div id="telaLogin" class="min-h-screen flex items-center justify-center fundo-login-claro px-4 py-8">
-    <div class="w-full max-w-md bg-white/95 backdrop-blur-sm rounded-2xl shadow-xl border border-slate-200/90 p-6 sm:p-8 space-y-5">
+  <div id="telaLogin" class="min-h-screen flex items-center justify-center fundo-login-animado px-4 py-8">
+
+    <!-- Elementos temáticos de portaria/condomínio em movimento lento e desfocado -->
+    <div aria-hidden="true" class="absolute inset-0 camada-portaria-animada">
+      <div class="icone-portaria-flutuante anim-flutuar-a top-[8%] left-[7%] text-6xl sm:text-7xl text-blue-800/45">
+        <i class="fas fa-building"></i>
+      </div>
+      <div class="icone-portaria-flutuante anim-flutuar-b top-[14%] right-[10%] text-5xl sm:text-6xl text-emerald-700/40">
+        <i class="fas fa-key"></i>
+      </div>
+      <div class="icone-portaria-flutuante anim-flutuar-c top-[46%] left-[4%] text-5xl sm:text-6xl text-slate-700/35">
+        <i class="fas fa-door-open"></i>
+      </div>
+      <div class="icone-portaria-flutuante anim-flutuar-a bottom-[12%] left-[12%] text-5xl sm:text-6xl text-blue-700/40">
+        <i class="fas fa-box-open"></i>
+      </div>
+      <div class="icone-portaria-flutuante anim-flutuar-b top-[52%] right-[6%] text-5xl sm:text-6xl text-blue-900/35">
+        <i class="fas fa-shield-halved"></i>
+      </div>
+      <div class="icone-portaria-flutuante anim-flutuar-c bottom-[10%] right-[14%] text-5xl sm:text-6xl text-slate-700/35">
+        <i class="fas fa-video"></i>
+      </div>
+      <div class="icone-portaria-flutuante anim-flutuar-b top-[24%] left-[28%] text-4xl sm:text-5xl text-blue-600/30 hidden sm:block">
+        <i class="fas fa-id-card"></i>
+      </div>
+      <div class="icone-portaria-flutuante anim-flutuar-a bottom-[24%] right-[28%] text-4xl sm:text-5xl text-emerald-600/30 hidden sm:block">
+        <i class="fas fa-bell"></i>
+      </div>
+    </div>
+
+    <!-- Véu de foco para deixar o fundo mais suave e o centro em evidência -->
+    <div aria-hidden="true" class="absolute inset-0 veu-foco-login pointer-events-none"></div>
+
+    <!-- Cartão principal de login em foco -->
+    <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white ring-1 ring-slate-200/90 p-6 sm:p-8 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-md">
           <i class="fas fa-building-shield"></i>
