@@ -1017,20 +1017,6 @@
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const ALERTA_ADMIN_KEY = 'portaria_alerta_ativo_admin_v1';
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
-    const LIMPEZA_INICIAL_KEY = 'portaria_zerado_condominio_v2';
-
-    if (!localStorage.getItem(LIMPEZA_INICIAL_KEY)) {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem(CADASTROS_KEY);
-      localStorage.removeItem(HISTORICO_CADASTROS_KEY);
-      localStorage.removeItem(PORTARIA_OCULTOS_ADMIN_KEY);
-      localStorage.removeItem(PORTARIA_VISUALIZADOS_ADMIN_KEY);
-      localStorage.removeItem(MORADORES_KEY);
-      localStorage.removeItem(AUTORIZACOES_ADMIN_KEY);
-      localStorage.removeItem(ALERTA_ADMIN_KEY);
-      localStorage.removeItem('portaria_notificacoes_admin_v1');
-      localStorage.setItem(LIMPEZA_INICIAL_KEY, 'ok');
-    }
 
     const USUARIOS_PERMITIDOS = {
       antonio:     { senha: '1101', perfil: 'porteiro', nomeExibicao: 'Antônio Ferreira' },
@@ -1629,20 +1615,24 @@
       const idsAtivos = new Set(ativosDireto.filter(i => i && i.id && i.tipo !== 'Morador').map(i => i.id));
       const mapa = new Map();
 
-      histDireto.forEach(item => {
-        if (!item || !item.id || item.tipo === 'Morador') return;
-        mapa.set(item.id, {
+      histDireto.forEach((item, idx) => {
+        if (!item || item.tipo === 'Morador') return;
+        const itemId = item.id || ('hist_' + idx + '_' + String(item.criadoEm || ''));
+        mapa.set(itemId, {
           ...item,
-          saiu: idsAtivos.has(item.id) ? false : (item.saiu === true || Boolean(item.saidaEm))
+          id: itemId,
+          saiu: idsAtivos.has(itemId) ? false : (item.saiu === true || Boolean(item.saidaEm))
         });
       });
 
-      ativosDireto.forEach(item => {
-        if (!item || !item.id || item.tipo === 'Morador') return;
-        const anterior = mapa.get(item.id) || {};
-        mapa.set(item.id, {
+      ativosDireto.forEach((item, idx) => {
+        if (!item || item.tipo === 'Morador') return;
+        const itemId = item.id || ('cad_' + idx + '_' + String(item.criadoEm || ''));
+        const anterior = mapa.get(itemId) || {};
+        mapa.set(itemId, {
           ...anterior,
           ...item,
+          id: itemId,
           saiu: false
         });
       });
@@ -2674,7 +2664,7 @@
       }
 
       if (docLimpo.length >= 3) {
-        const porDoc = base.find(item => normalizarCodigo(item.documento) === docLimpo);
+        const porDoc = base.find(item => item.documento && normalizarCodigo(item.documento) === docLimpo);
         if (porDoc) return { registro: porDoc, criterio: 'RG / CPF' };
       }
 
