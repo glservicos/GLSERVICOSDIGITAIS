@@ -286,37 +286,58 @@
           </div>
 
           <form id="formCadastroPessoa" class="space-y-3">
+            <!-- LINHA 1: PLACA DO VEÍCULO (1º) AO LADO DO RG OU CPF (2º) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="placaCadastro" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                  Placa do Veículo
+                </label>
+                <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
+                  class="w-full px-3 py-2 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold uppercase">
+                <p class="text-[11px] text-slate-500 mt-0.5">
+                  Digite a placa ou o RG/CPF e saia do campo para puxar dados já cadastrados.
+                </p>
+              </div>
+
               <div>
                 <label for="documentoPessoa" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                   RG ou CPF *
                 </label>
                 <input type="text" id="documentoPessoa" name="documentoPessoa" required placeholder="Digite o RG ou CPF"
-                  class="w-full px-3 py-2 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
-                <p class="text-[11px] text-slate-500 mt-0.5">
-                  Ao digitar o RG/CPF ou a placa e passar para o próximo campo, os dados já cadastrados aparecem automaticamente.
-                </p>
-              </div>
-
-              <div>
-                <label for="tipoPessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                  Tipo de Acesso *
-                </label>
-                <select id="tipoPessoa" required
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
-                  <option value="Visitante">Visitante</option>
-                  <option value="Prestador de Serviço">Prestador de Serviço</option>
-                </select>
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+            <!-- LINHA 2: CARRO / MOTO / COR (EMBAIXO DA PLACA) AO LADO DO NOME COMPLETO (EMBAIXO DO RG) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="carroCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                  Carro / Moto (Modelo / Cor)
+                </label>
+                <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata ou CG 160"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              </div>
+
               <div>
                 <label for="nomePessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                   Nome Completo *
                 </label>
                 <input type="text" id="nomePessoa" required placeholder="Digite o nome completo"
                   class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              </div>
+            </div>
+
+            <!-- LINHA 3: TIPO DE ACESSO (PADRÃO: PRESTADOR DE SERVIÇO) + APARTAMENTO/BLOCO + OBSERVAÇÃO -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-start">
+              <div>
+                <label for="tipoPessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                  Tipo de Acesso *
+                </label>
+                <select id="tipoPessoa" required
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                  <option value="Prestador de Serviço" selected>Prestador de Serviço</option>
+                  <option value="Visitante">Visitante</option>
+                </select>
               </div>
 
               <!-- APARTAMENTO + BLOCO BEM PRÓXIMOS -->
@@ -331,31 +352,13 @@
                 </div>
                 <div class="flex items-center gap-1.5">
                   <input type="text" id="aptoCadastro" required placeholder="Ex: 101"
-                    class="w-36 sm:w-44 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                    class="w-32 sm:w-36 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                   <select id="blocoCadastro" aria-label="Bloco / Torre"
-                    class="w-28 shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
+                    class="w-24 shrink-0 px-2 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
                     <option value="Bloco A" selected>Bloco A</option>
                     <option value="Bloco B">Bloco B</option>
                   </select>
                 </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="carroCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                  Carro / Moto (Modelo / Cor)
-                </label>
-                <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata ou CG 160"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
-              </div>
-
-              <div>
-                <label for="placaCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                  Placa do Veículo
-                </label>
-                <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
               </div>
 
               <div>
@@ -2272,7 +2275,7 @@
     function preencherCamposComRegistro(registro, criterioTexto) {
       if (!registro) return;
       cadastroVinculadoId = registro.id;
-      tipoPessoaInput.value = registro.tipo === 'Prestador de Serviço' ? 'Prestador de Serviço' : 'Visitante';
+      tipoPessoaInput.value = registro.tipo === 'Visitante' ? 'Visitante' : 'Prestador de Serviço';
       nomePessoaInput.value = registro.nome || '';
       documentoPessoaInput.value = registro.documento || documentoPessoaInput.value;
       aptoCadastroInput.value = registro.apartamento || '';
@@ -2290,17 +2293,17 @@
       const docLimpo = normalizarCodigo(docTexto);
       const placaLimpa = normalizarCodigo(placaTexto);
 
-      if (docLimpo.length >= 3) {
-        const porDoc = base.find(item => normalizarCodigo(item.documento) === docLimpo);
-        if (porDoc) {
-          return { registro: porDoc, criterio: 'RG / CPF' };
-        }
-      }
-
       if (placaLimpa.length >= 4) {
         const porPlaca = base.find(item => item.placa && normalizarCodigo(item.placa) === placaLimpa);
         if (porPlaca) {
           return { registro: porPlaca, criterio: 'placa do veículo' };
+        }
+      }
+
+      if (docLimpo.length >= 3) {
+        const porDoc = base.find(item => normalizarCodigo(item.documento) === docLimpo);
+        if (porDoc) {
+          return { registro: porDoc, criterio: 'RG / CPF' };
         }
       }
 
@@ -2576,11 +2579,14 @@
       mostrarAlerta(`Retorno de ${alvo.nome} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso');
     };
 
-    btnLimparCadastro.addEventListener('click', () => {
+    function resetarFormCadastroPessoa() {
       formCadastroPessoa.reset();
+      tipoPessoaInput.value = 'Prestador de Serviço';
       blocoCadastroInput.value = 'Bloco A';
       esconderAvisoAutoPreenchimento();
-    });
+    }
+
+    btnLimparCadastro.addEventListener('click', resetarFormCadastroPessoa);
 
     formCadastroPessoa.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -2611,9 +2617,7 @@
         salvarCadastrosAtivos([atualizado, ...ativos.filter(item => item.id !== atualizado.id)]);
         salvarHistoricoCadastros([atualizado, ...historico.filter(item => item.id !== atualizado.id)]);
         renderizarCadastros();
-        formCadastroPessoa.reset();
-        blocoCadastroInput.value = 'Bloco A';
-        esconderAvisoAutoPreenchimento();
+        resetarFormCadastroPessoa();
         mostrarAlerta(`Entrada registrada por ${operador} para ${atualizado.nome}!`, 'sucesso');
         return;
       }
@@ -2629,9 +2633,7 @@
       salvarCadastrosAtivos([novoCadastro, ...ativos]);
       salvarHistoricoCadastros([novoCadastro, ...historico]);
       renderizarCadastros();
-      formCadastroPessoa.reset();
-      blocoCadastroInput.value = 'Bloco A';
-      esconderAvisoAutoPreenchimento();
+      resetarFormCadastroPessoa();
       mostrarAlerta(`Entrada salva e registrada por ${operador}!`, 'sucesso');
     });
 
