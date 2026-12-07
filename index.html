@@ -792,9 +792,16 @@
                 </p>
               </div>
             </div>
-            <span id="resumoCadastrosPorteiroAdmin" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">
-              0 cadastros
-            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="renderizarPainelCadastrosPorteiroAdmin()"
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full transition cursor-pointer inline-flex items-center gap-1">
+                <i class="fas fa-rotate-right"></i>
+                <span>Atualizar</span>
+              </button>
+              <span id="resumoCadastrosPorteiroAdmin" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">
+                0 cadastros
+              </span>
+            </div>
           </div>
 
           <div id="listaCadastrosPorteiroAdmin" class="space-y-2.5">
@@ -1803,7 +1810,15 @@
       }
     }
 
-    function renderizarPainelCadastrosPorteiroAdmin() {
+    function ehRegistroDePorteiro(item) {
+      if (!item || item.tipo === 'Morador') return false;
+      const resp = String(item.autorizadoPor || '').trim().toLowerCase();
+      if (!resp) return false;
+      if (resp === 'administração' || resp === 'administracao' || resp === 'portaria') return false;
+      return true;
+    }
+
+    window.renderizarPainelCadastrosPorteiroAdmin = function() {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
       if (!ehAdmin) {
         painelCadastrosPorteiroAdmin.classList.add('hidden');
@@ -1814,11 +1829,7 @@
       const ocultosAdmin = new Set(obterIdsOcultosAdmin());
 
       const cadastrosPorteiros = sincronizarBaseCompleta()
-        .filter(item => {
-          if (ocultosAdmin.has(item.id)) return false;
-          const resp = String(item.autorizadoPor || '').trim().toLowerCase();
-          return resp && resp !== 'administração' && resp !== 'administracao' && resp !== 'portaria';
-        });
+        .filter(item => !ocultosAdmin.has(item.id) && ehRegistroDePorteiro(item));
 
       painelCadastrosPorteiroAdmin.classList.remove('hidden');
       resumoCadastrosPorteiroAdminEl.textContent = cadastrosPorteiros.length === 1
@@ -1834,7 +1845,7 @@
         return;
       }
 
-      listaCadastrosPorteiroAdminEl.innerHTML = cadastrosPorteiros.slice(0, 10).map(item => {
+      listaCadastrosPorteiroAdminEl.innerHTML = cadastrosPorteiros.slice(0, 15).map(item => {
         const unidade = formatarAptoComBloco(item.apartamento, item.bloco);
         const nomeMaiusculo = String(item.nome || '').toLocaleUpperCase('pt-BR');
         const porteiroNome = item.autorizadoPor || 'Porteiro';
@@ -1864,7 +1875,7 @@
           </div>
         `;
       }).join('');
-    }
+    };
 
     function renderizarPainelVisualizacoesAdmin(todasAutorizacoes) {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
@@ -2819,7 +2830,8 @@
         });
       });
 
-      const listaCompleta = Array.from(mapaCombinado.values());
+      const listaCompleta = Array.from(mapaCombinado.values())
+        .sort((a, b) => new Date(b.criadoEm || 0) - new Date(a.criadoEm || 0));
       localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(listaCompleta));
       return listaCompleta;
     }
