@@ -1065,6 +1065,20 @@
       return `${prefixo}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     }
 
+    function salvarComSeguranca(chave, valorObj) {
+      try {
+        localStorage.setItem(chave, JSON.stringify(valorObj));
+        return true;
+      } catch (err) {
+        console.error('Erro ao salvar no localStorage:', chave, err);
+        mostrarAlerta(
+          'O navegador bloqueou ou não conseguiu salvar os dados. Verifique se não está em modo anônimo ou com bloqueio de armazenamento.',
+          'aviso'
+        );
+        return false;
+      }
+    }
+
     const telaLogin = document.getElementById('telaLogin');
     const selectUsuarioLogin = document.getElementById('selectUsuarioLogin');
     const erroLogin = document.getElementById('erroLogin');
@@ -1349,7 +1363,7 @@
     }
 
     function nomeOperadorAtual() {
-      return usuarioAtivo ? usuarioAtivo.nomeExibicao : '';
+      return usuarioAtivo ? usuarioAtivo.nomeExibicao : 'Porteiro';
     }
 
     function formatarRotuloResponsavel(nomeResponsavel, ehBaixa = false) {
@@ -1371,9 +1385,9 @@
 
     function salvarAlertaAtivoAdmin(alertaObj) {
       if (alertaObj) {
-        localStorage.setItem(ALERTA_ADMIN_KEY, JSON.stringify(alertaObj));
+        salvarComSeguranca(ALERTA_ADMIN_KEY, alertaObj);
       } else {
-        localStorage.removeItem(ALERTA_ADMIN_KEY);
+        try { localStorage.removeItem(ALERTA_ADMIN_KEY); } catch {}
       }
       renderizarAlertaAtivo();
       renderizarEstadoPainelAlertaAdmin();
@@ -1499,7 +1513,7 @@
     }
 
     function salvarAutorizacoesAdmin(lista) {
-      localStorage.setItem(AUTORIZACOES_ADMIN_KEY, JSON.stringify(lista));
+      salvarComSeguranca(AUTORIZACOES_ADMIN_KEY, lista);
       renderizarAutorizacoes();
       renderizarNotificacoesSinoAutorizacao();
     }
@@ -1583,7 +1597,7 @@
       const atuais = obterIdsVisualizadosAdmin();
       if (!atuais.includes(id)) {
         atuais.push(id);
-        localStorage.setItem(PORTARIA_VISUALIZADOS_ADMIN_KEY, JSON.stringify(Array.from(new Set(atuais))));
+        salvarComSeguranca(PORTARIA_VISUALIZADOS_ADMIN_KEY, Array.from(new Set(atuais)));
       }
     }
 
@@ -1597,7 +1611,7 @@
     }
 
     function salvarIdsOcultosAdmin(ids) {
-      localStorage.setItem(PORTARIA_OCULTOS_ADMIN_KEY, JSON.stringify(Array.from(new Set(ids))));
+      salvarComSeguranca(PORTARIA_OCULTOS_ADMIN_KEY, Array.from(new Set(ids)));
     }
 
     function ocultarCadastroDaAdministracao(id) {
@@ -2476,7 +2490,7 @@
     }
 
     function salvarEncomendas(lista) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+      salvarComSeguranca(STORAGE_KEY, lista);
     }
 
     function renderizarEncomendas() {
@@ -2634,8 +2648,9 @@
     }
 
     function salvarCadastrosAtivos(lista) {
-      localStorage.setItem(CADASTROS_KEY, JSON.stringify(lista));
+      const ok = salvarComSeguranca(CADASTROS_KEY, lista);
       renderizarPainelCadastrosPorteiroAdmin();
+      return ok;
     }
 
     function obterHistoricoCadastros() {
@@ -2643,13 +2658,14 @@
     }
 
     function salvarHistoricoCadastros(lista) {
-      localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(lista));
+      const ok = salvarComSeguranca(HISTORICO_CADASTROS_KEY, lista);
       renderizarPainelCadastrosPorteiroAdmin();
+      return ok;
     }
 
     function sincronizarBaseCompleta() {
       const listaCompleta = lerCadastrosDiretosDoStorage();
-      localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(listaCompleta));
+      salvarComSeguranca(HISTORICO_CADASTROS_KEY, listaCompleta);
       return listaCompleta;
     }
 
@@ -2706,11 +2722,17 @@
     }
 
     function aoSairDoCampoDocumentoOuPlaca() {
-      const encontrado = buscarRegistroExistentePorDocumentoOuPlaca(documentoPessoaInput.value, placaCadastroInput.value);
-      if (encontrado) {
-        preencherCamposComRegistro(encontrado.registro, encontrado.criterio);
-      } else if (cadastroVinculadoId && !normalizarCodigo(documentoPessoaInput.value) && !normalizarCodigo(placaCadastroInput.value)) {
+      const docLimpo = normalizarCodigo(documentoPessoaInput.value);
+      const placaLimpa = normalizarCodigo(placaCadastroInput.value);
+
+      if (!docLimpo && !placaLimpa) {
         esconderAvisoAutoPreenchimento();
+        return;
+      }
+
+      const encontrado = buscarRegistroExistentePorDocumentoOuPlaca(documentoPessoaInput.value, placaCadastroInput.value);
+      if (encontrado && !cadastroVinculadoId) {
+        preencherCamposComRegistro(encontrado.registro, encontrado.criterio);
       }
     }
 
@@ -2943,12 +2965,19 @@
       const operador = nomeOperadorAtual();
       const tipoFinal = tipoAcessoSelecionado || transporteSelecionado || 'Acesso';
       const nomeMaiusculo = nomePessoaInput.value.trim().toLocaleUpperCase('pt-BR');
+      const docLimpo = documentoPessoaInput.value.trim();
+      const aptoLimpo = aptoCadastroInput.value.trim();
+
+      if (!nomeMaiusculo || !docLimpo || !aptoLimpo) {
+        mostrarAlerta('Preencha Apartamento, RG ou CPF e Nome Completo.', 'aviso');
+        return;
+      }
 
       const dadosForm = {
         tipo: tipoFinal,
         nome: nomeMaiusculo,
-        documento: documentoPessoaInput.value.trim(),
-        apartamento: aptoCadastroInput.value.trim(),
+        documento: docLimpo,
+        apartamento: aptoLimpo,
         bloco: normalizarBlocoSelecionavel(blocoCadastroInput.value),
         carro: carroCadastroInput.value.trim(),
         placa: placaCadastroInput.value.trim().toLocaleUpperCase('pt-BR'),
@@ -2959,19 +2988,7 @@
       const historico = obterHistoricoCadastros();
       const ativos = obterCadastrosAtivos();
 
-      if (cadastroVinculadoId) {
-        const matchVinculado = historico.find(item => item.id === cadastroVinculadoId);
-        if (matchVinculado) {
-          const atualizado = { ...matchVinculado, ...dadosForm, saiu: false, criadoEm: agoraISO };
-          salvarCadastrosAtivos([atualizado, ...ativos.filter(item => item.id !== atualizado.id)]);
-          salvarHistoricoCadastros([atualizado, ...historico.filter(item => item.id !== atualizado.id)]);
-          renderizarCadastros();
-          resetarFormCadastroPessoa();
-          mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso', atualizado);
-          return;
-        }
-      }
-
+      // Cria sempre um novo registro único para não apagar ou sobrescrever outros cadastros
       const novoCadastro = {
         id: gerarIdUnico('cad'),
         ...dadosForm,
@@ -2980,8 +2997,14 @@
         criadoEm: agoraISO
       };
 
-      salvarCadastrosAtivos([novoCadastro, ...ativos]);
-      salvarHistoricoCadastros([novoCadastro, ...historico]);
+      const novosAtivos = [novoCadastro, ...ativos];
+      const novoHistorico = [novoCadastro, ...historico];
+
+      const okAtivos = salvarCadastrosAtivos(novosAtivos);
+      const okHist = salvarHistoricoCadastros(novoHistorico);
+
+      if (!okAtivos || !okHist) return;
+
       renderizarCadastros();
       resetarFormCadastroPessoa();
       mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso', novoCadastro);
@@ -2995,7 +3018,7 @@
     }
 
     function salvarMoradores(lista) {
-      localStorage.setItem(MORADORES_KEY, JSON.stringify(lista));
+      salvarComSeguranca(MORADORES_KEY, lista);
       atualizarListaSelecaoMoradores();
       renderizarCadastros();
     }
