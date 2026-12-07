@@ -426,18 +426,28 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS (CADASTRO NO PORTEIRO / CONSULTA ADMIN) -->
+      <!-- MÓDULO 1: ENCOMENDAS (COMPACTO E JUSTO COMO VISITANTES)   -->
       <!-- ========================================================== -->
-      <div id="secaoEncomendas" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div id="secaoEncomendas" class="hidden space-y-5">
 
-        <!-- Coluna Esquerda: Formulário de Cadastro (exclusivo do fluxo do porteiro) -->
-        <section id="painelCadastroEncomendaPorteiro" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-            <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
-              <i class="fas fa-plus-circle text-blue-600"></i>
-              <span>Nova Encomenda (Porteiro)</span>
-            </h2>
-            <button type="button" id="btnLimparForm" class="text-xs text-slate-500 hover:text-slate-800 underline">
+        <!-- Formulário Compacto no Topo -->
+        <section id="painelCadastroEncomendaPorteiro" class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shadow-sm shrink-0">
+                <i class="fas fa-box-open"></i>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                  Nova Encomenda (Porteiro)
+                </h2>
+                <p class="text-xs text-slate-500">
+                  Selecione o apartamento/morador e o remetente para registrar.
+                </p>
+              </div>
+            </div>
+
+            <button type="button" id="btnLimparForm" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
               Limpar tudo
             </button>
           </div>
@@ -448,136 +458,142 @@
           </div>
 
           <form id="formEncomenda" class="space-y-3.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
 
-            <!-- 1. SELECIONAR APARTAMENTO / MORADOR (DESTINATÁRIO) -->
-            <div>
-              <label for="selecaoMoradorWhats" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                1. Selecionar Apartamento / Morador • Destinatário *
-              </label>
-              <select id="selecaoMoradorWhats" required
-                class="w-full px-3 py-2 rounded-xl border-2 border-emerald-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
-                <option value="">selecione</option>
-              </select>
-            </div>
+              <!-- COLUNA ESQUERDA: SELEÇÃO COMPACTA + APARTAMENTO -->
+              <div class="space-y-3">
+                <div>
+                  <label for="selecaoMoradorWhats" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                    1. Selecionar Apartamento / Morador • Destinatário *
+                  </label>
+                  <select id="selecaoMoradorWhats" required
+                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border-2 border-emerald-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium cursor-pointer">
+                    <option value="">selecione</option>
+                  </select>
+                </div>
 
-            <!-- APARTAMENTO E MORADOR (DESTINATÁRIO) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="apartamento" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                  Apartamento / Unidade *
-                </label>
-                <input type="text" id="apartamento" required placeholder="Selecionado na lista acima"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <div>
+                  <label for="apartamento" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                    Apartamento / Unidade *
+                  </label>
+                  <input type="text" id="apartamento" required placeholder="Selecionado na lista"
+                    class="w-44 sm:w-52 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                </div>
               </div>
 
-              <div>
-                <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                  Nome do Morador
-                </label>
-                <input type="text" id="morador" placeholder="Selecionado na lista acima"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+              <!-- COLUNA DIREITA: MORADOR + REMETENTE COMPACTOS -->
+              <div class="space-y-3">
+                <div>
+                  <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                    Nome do Morador
+                  </label>
+                  <input type="text" id="morador" placeholder="Selecionado na lista"
+                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                </div>
+
+                <div>
+                  <label for="remetenteSelect" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                    Remetente (seleção rápida) *
+                  </label>
+                  <select id="remetenteSelect" required
+                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800 cursor-pointer">
+                    <option value="">Selecione o remetente...</option>
+
+                    <optgroup label="E-commerce & Plataformas">
+                      <option value="Mercado Livre">Mercado Livre</option>
+                      <option value="Shopee">Shopee</option>
+                      <option value="TikTok">TikTok</option>
+                      <option value="Kwai">Kwai</option>
+                      <option value="Amazon">Amazon</option>
+                      <option value="AliExpress">AliExpress</option>
+                      <option value="Shein">Shein</option>
+                      <option value="Temu">Temu</option>
+                      <option value="Magalu">Magalu</option>
+                      <option value="OLX">OLX</option>
+                    </optgroup>
+
+                    <optgroup label="Lojas & Varejo">
+                      <option value="Zara">Zara</option>
+                      <option value="Casas Bahia">Casas Bahia</option>
+                      <option value="Lojas Americanas">Lojas Americanas</option>
+                      <option value="Renner">Renner</option>
+                      <option value="C&A">C&amp;A</option>
+                      <option value="Riachuelo">Riachuelo</option>
+                      <option value="Pernambucanas">Pernambucanas</option>
+                      <option value="Centauro">Centauro</option>
+                      <option value="Nike">Nike</option>
+                      <option value="Adidas">Adidas</option>
+                      <option value="Decathlon">Decathlon</option>
+                      <option value="Kalunga">Kalunga</option>
+                      <option value="Droga Raia / Drogasil">Droga Raia / Drogasil</option>
+                    </optgroup>
+
+                    <optgroup label="Mercados & Supermercados">
+                      <option value="Supermercado Mambo">Supermercado Mambo</option>
+                      <option value="Carrefour">Carrefour</option>
+                      <option value="Extra">Extra</option>
+                      <option value="Pão de Açúcar">Pão de Açúcar</option>
+                      <option value="Assaí Atacadista">Assaí Atacadista</option>
+                      <option value="Atacadão">Atacadão</option>
+                      <option value="Dia">Dia</option>
+                      <option value="Hirota">Hirota</option>
+                      <option value="St Marche">St Marche</option>
+                    </optgroup>
+
+                    <optgroup label="Delivery, Lanches, Comida & Restaurantes">
+                      <option value="iFood">iFood</option>
+                      <option value="Rappi">Rappi</option>
+                      <option value="99Food">99Food</option>
+                      <option value="Zé Delivery">Zé Delivery</option>
+                      <option value="McDonald's">McDonald's</option>
+                      <option value="Burger King">Burger King</option>
+                      <option value="Habib's">Habib's</option>
+                      <option value="Ragazzo">Ragazzo</option>
+                      <option value="KFC">KFC</option>
+                      <option value="Subway">Subway</option>
+                      <option value="Restaurante / Lanchonete">Restaurante / Lanchonete</option>
+                    </optgroup>
+
+                    <optgroup label="Outros">
+                      <option value="Correios">Correios</option>
+                      <option value="Transportadora">Transportadora</option>
+                      <option value="Outros">Outros</option>
+                    </optgroup>
+                  </select>
+                </div>
               </div>
+
             </div>
 
             <!-- Número interno do morador (oculto na tela do porteiro) -->
             <input type="hidden" id="whatsapp" value="">
 
-            <!-- 2. REMETENTE (SELEÇÃO RÁPIDA COM LOJAS, MERCADOS E DELIVERY) -->
-            <div>
-              <label for="remetenteSelect" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                Remetente (seleção rápida) *
-              </label>
-              <select id="remetenteSelect" required
-                class="w-full px-3 py-2.5 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800">
-                <option value="">Selecione o remetente...</option>
-
-                <optgroup label="E-commerce & Plataformas">
-                  <option value="Mercado Livre">Mercado Livre</option>
-                  <option value="Shopee">Shopee</option>
-                  <option value="TikTok">TikTok</option>
-                  <option value="Kwai">Kwai</option>
-                  <option value="Amazon">Amazon</option>
-                  <option value="AliExpress">AliExpress</option>
-                  <option value="Shein">Shein</option>
-                  <option value="Temu">Temu</option>
-                  <option value="Magalu">Magalu</option>
-                  <option value="OLX">OLX</option>
-                </optgroup>
-
-                <optgroup label="Lojas & Varejo">
-                  <option value="Zara">Zara</option>
-                  <option value="Casas Bahia">Casas Bahia</option>
-                  <option value="Lojas Americanas">Lojas Americanas</option>
-                  <option value="Renner">Renner</option>
-                  <option value="C&A">C&amp;A</option>
-                  <option value="Riachuelo">Riachuelo</option>
-                  <option value="Pernambucanas">Pernambucanas</option>
-                  <option value="Centauro">Centauro</option>
-                  <option value="Nike">Nike</option>
-                  <option value="Adidas">Adidas</option>
-                  <option value="Decathlon">Decathlon</option>
-                  <option value="Kalunga">Kalunga</option>
-                  <option value="Droga Raia / Drogasil">Droga Raia / Drogasil</option>
-                </optgroup>
-
-                <optgroup label="Mercados & Supermercados">
-                  <option value="Supermercado Mambo">Supermercado Mambo</option>
-                  <option value="Carrefour">Carrefour</option>
-                  <option value="Extra">Extra</option>
-                  <option value="Pão de Açúcar">Pão de Açúcar</option>
-                  <option value="Assaí Atacadista">Assaí Atacadista</option>
-                  <option value="Atacadão">Atacadão</option>
-                  <option value="Dia">Dia</option>
-                  <option value="Hirota">Hirota</option>
-                  <option value="St Marche">St Marche</option>
-                </optgroup>
-
-                <optgroup label="Delivery, Lanches, Comida & Restaurantes">
-                  <option value="iFood">iFood</option>
-                  <option value="Rappi">Rappi</option>
-                  <option value="99Food">99Food</option>
-                  <option value="Zé Delivery">Zé Delivery</option>
-                  <option value="McDonald's">McDonald's</option>
-                  <option value="Burger King">Burger King</option>
-                  <option value="Habib's">Habib's</option>
-                  <option value="Ragazzo">Ragazzo</option>
-                  <option value="KFC">KFC</option>
-                  <option value="Subway">Subway</option>
-                  <option value="Restaurante / Lanchonete">Restaurante / Lanchonete</option>
-                </optgroup>
-
-                <optgroup label="Outros">
-                  <option value="Correios">Correios</option>
-                  <option value="Transportadora">Transportadora</option>
-                  <option value="Outros">Outros</option>
-                </optgroup>
-              </select>
-            </div>
-
             <!-- Opção de abrir WhatsApp automaticamente -->
-            <div class="flex items-center space-x-2">
+            <div class="flex items-center space-x-2 pt-0.5">
               <input type="checkbox" id="abrirWhatsAuto" checked
-                class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
-              <label for="abrirWhatsAuto" class="text-xs text-slate-700 select-none">
+                class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer">
+              <label for="abrirWhatsAuto" class="text-xs text-slate-700 select-none cursor-pointer">
                 Abrir WhatsApp do morador assim que registrar
               </label>
             </div>
 
-            <!-- Botão Registrar e Enviar WhatsApp -->
-            <button type="submit" id="btnRegistrarEncomenda"
-              class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl shadow-md hover:shadow-emerald-600/20 transition duration-200 flex items-center justify-center space-x-2">
-              <i class="fab fa-whatsapp text-lg"></i>
-              <span>Registrar e Enviar WhatsApp</span>
-            </button>
+            <!-- Botão Compacto Registrar e Enviar WhatsApp -->
+            <div class="flex flex-wrap items-center gap-3 pt-0.5">
+              <button type="submit" id="btnRegistrarEncomenda"
+                class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-5 rounded-xl shadow-sm transition duration-200 inline-flex items-center space-x-2 text-sm cursor-pointer">
+                <i class="fab fa-whatsapp text-base"></i>
+                <span>Registrar e Enviar WhatsApp</span>
+              </button>
+            </div>
           </form>
         </section>
 
-        <!-- Coluna Direita / Pesquisa de Encomendas (Porteiro + Pesquisa da Administração) -->
-        <section id="painelListaEncomendas" class="lg:col-span-7 space-y-3">
+        <!-- Lista / Pesquisa de Encomendas Abaixo -->
+        <section id="painelListaEncomendas" class="space-y-3">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <h2 id="tituloListaEncomendas" class="text-lg font-bold text-slate-900">Encomendas Registradas</h2>
-              <p id="subtituloListaEncomendas" class="text-xs text-slate-500">Pesquise encomendas por apartamento, morador, remetente ou porteiro</p>
+              <h2 id="tituloListaEncomendas" class="text-base sm:text-lg font-bold text-slate-900">Encomendas Registradas</h2>
+              <p id="subtituloListaEncomendas" class="text-xs text-slate-500">Salvas neste dispositivo • Reenvie pelo WhatsApp ou marque retirada com 1 clique</p>
             </div>
 
             <div class="flex items-center gap-2">
@@ -1786,12 +1802,12 @@
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
       if (ehAdmin) {
         painelCadastroEncomendaPorteiro.classList.add('hidden');
-        painelListaEncomendas.className = 'lg:col-span-12 space-y-3';
+        painelListaEncomendas.className = 'space-y-3';
         tituloListaEncomendas.textContent = 'Pesquisar Encomendas (Administração)';
         subtituloListaEncomendas.textContent = 'Consulte e pesquise encomendas registradas por apartamento, morador, remetente ou porteiro';
       } else {
         painelCadastroEncomendaPorteiro.classList.remove('hidden');
-        painelListaEncomendas.className = 'lg:col-span-7 space-y-3';
+        painelListaEncomendas.className = 'space-y-3';
         tituloListaEncomendas.textContent = 'Encomendas Registradas';
         subtituloListaEncomendas.textContent = 'Salvas neste dispositivo • Reenvie pelo WhatsApp ou marque retirada com 1 clique';
       }
