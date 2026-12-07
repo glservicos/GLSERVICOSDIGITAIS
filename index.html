@@ -288,7 +288,7 @@
           <form id="formCadastroPessoa" class="space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
 
-              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO (MENOR), CARRO/MOTO (MENOR), TIPO DE ACESSO + APARTAMENTO (MENOR) E BLOCO -->
+              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO (MENOR), CARRO/MOTO (MENOR), TIPO DE ACESSO + APARTAMENTO (MENOR) E BLOCO + SELETORES UBER / TÁXI -->
               <div class="space-y-3">
                 <div>
                   <label for="placaCadastro" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
@@ -340,6 +340,19 @@
                     </select>
                   </div>
                 </div>
+
+                <!-- DOIS BLOQUINHOS PEQUENOS SELECIONÁVEIS ABAIXO: UBER E TÁXI -->
+                <div class="flex items-center gap-2 pt-0.5">
+                  <button type="button" id="btnSeletorUber" onclick="alternarTransporteSelecionado('Uber')" aria-pressed="false"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition">
+                    Uber
+                  </button>
+
+                  <button type="button" id="btnSeletorTaxi" onclick="alternarTransporteSelecionado('Táxi')" aria-pressed="false"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition">
+                    Táxi
+                  </button>
+                </div>
               </div>
 
               <!-- COLUNA DIREITA ALINHADA UM EMBAIXO DO OUTRO: 1º RG OU CPF, 2º NOME COMPLETO, 3º OBSERVAÇÃO / EMPRESA (OPCIONAL) -->
@@ -385,7 +398,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div>
                 <h2 class="text-base sm:text-lg font-bold text-slate-900">Entradas, Saídas e Histórico</h2>
-                <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busca em visitantes, prestadores, moradores e veículos de moradores</p>
+                <p class="text-xs text-slate-500">O porteiro logado é registrado automaticamente • Busca em visitantes, prestadores, uber, táxi, moradores e veículos de moradores</p>
               </div>
             </div>
 
@@ -397,7 +410,7 @@
                 <option value="saiu">Apenas que já saíram</option>
               </select>
 
-              <input type="text" id="buscaCadastro" placeholder="Buscar RG, CPF, placa, morador ou porteiro..."
+              <input type="text" id="buscaCadastro" placeholder="Buscar RG, CPF, placa, uber, táxi, morador ou porteiro..."
                 class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
           </div>
@@ -937,6 +950,7 @@
     let horaRecebimentoAuto = '';
     let cadastroVinculadoId = null;
     let moradorSubstituirId = null;
+    let transporteSelecionado = ''; // '', 'Uber' ou 'Táxi'
 
     const telaLogin = document.getElementById('telaLogin');
     const selectUsuarioLogin = document.getElementById('selectUsuarioLogin');
@@ -1032,6 +1046,8 @@
     const nomePessoaInput = document.getElementById('nomePessoa');
     const aptoCadastroInput = document.getElementById('aptoCadastro');
     const blocoCadastroInput = document.getElementById('blocoCadastro');
+    const btnSeletorUber = document.getElementById('btnSeletorUber');
+    const btnSeletorTaxi = document.getElementById('btnSeletorTaxi');
     const carroCadastroInput = document.getElementById('carroCadastro');
     const placaCadastroInput = document.getElementById('placaCadastro');
     const obsCadastroInput = document.getElementById('obsCadastro');
@@ -1061,6 +1077,35 @@
     const btnLimparMorador = document.getElementById('btnLimparMorador');
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
+
+    function atualizarVisualSeletoresTransporte() {
+      const uberAtivo = transporteSelecionado === 'Uber';
+      const taxiAtivo = transporteSelecionado === 'Táxi';
+
+      btnSeletorUber.setAttribute('aria-pressed', String(uberAtivo));
+      btnSeletorTaxi.setAttribute('aria-pressed', String(taxiAtivo));
+
+      if (uberAtivo) {
+        btnSeletorUber.className = 'px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-blue-600 text-xs font-extrabold text-white shadow-sm cursor-pointer select-none transition';
+      } else {
+        btnSeletorUber.className = 'px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition';
+      }
+
+      if (taxiAtivo) {
+        btnSeletorTaxi.className = 'px-3 py-1.5 rounded-lg border-2 border-amber-500 bg-amber-400 text-xs font-extrabold text-slate-950 shadow-sm cursor-pointer select-none transition';
+      } else {
+        btnSeletorTaxi.className = 'px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition';
+      }
+    }
+
+    window.alternarTransporteSelecionado = function(opcao) {
+      if (transporteSelecionado === opcao) {
+        transporteSelecionado = '';
+      } else {
+        transporteSelecionado = opcao;
+      }
+      atualizarVisualSeletoresTransporte();
+    };
 
     function popularSelectUsuariosLogin() {
       const opcoes = Object.entries(USUARIOS_PERMITIDOS).map(([chave, conta]) => {
@@ -2276,7 +2321,14 @@
     function preencherCamposComRegistro(registro, criterioTexto) {
       if (!registro) return;
       cadastroVinculadoId = registro.id;
-      tipoPessoaInput.value = registro.tipo === 'Visitante' ? 'Visitante' : 'Prestador de Serviço';
+      if (registro.tipo === 'Uber' || registro.tipo === 'Táxi') {
+        transporteSelecionado = registro.tipo;
+        tipoPessoaInput.value = 'Prestador de Serviço';
+      } else {
+        transporteSelecionado = '';
+        tipoPessoaInput.value = registro.tipo === 'Visitante' ? 'Visitante' : 'Prestador de Serviço';
+      }
+      atualizarVisualSeletoresTransporte();
       nomePessoaInput.value = registro.nome || '';
       documentoPessoaInput.value = registro.documento || documentoPessoaInput.value;
       aptoCadastroInput.value = registro.apartamento || '';
@@ -2331,6 +2383,12 @@
     });
 
     function badgeTipoPessoa(tipo) {
+      if (tipo === 'Uber') {
+        return `<span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-car-side mr-1 text-blue-400"></i>Uber</span>`;
+      }
+      if (tipo === 'Táxi') {
+        return `<span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-full"><i class="fas fa-taxi mr-1"></i>Táxi</span>`;
+      }
       if (tipo === 'Visitante') {
         return `<span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-user-check mr-1"></i>Visitante</span>`;
       }
@@ -2413,7 +2471,7 @@
 
       if (filtrados.length === 0 && moradoresCorrespondentes.length === 0) {
         const mensagemVazia = haFiltroAtivo
-          ? 'Nenhum visitante, prestador, morador ou veículo encontrado para essa busca.'
+          ? 'Nenhum visitante, prestador, uber, táxi, morador ou veículo encontrado para essa busca.'
           : (statusFiltro === 'saiu'
               ? 'Nenhum cadastro com saída registrada no momento.'
               : 'Nenhum visitante ou prestador ativo no momento.');
@@ -2422,7 +2480,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
             <i class="fas fa-id-card text-3xl text-slate-300"></i>
             <p class="font-semibold text-slate-700">${escapeHTML(mensagemVazia)}</p>
-            <p class="text-xs text-slate-500">Digite o RG, CPF, placa, nome de morador ou porteiro no campo de busca.</p>
+            <p class="text-xs text-slate-500">Digite o RG, CPF, placa, uber, táxi, nome de morador ou porteiro no campo de busca.</p>
           </div>
         `;
         return;
@@ -2505,10 +2563,11 @@
             <div class="text-sm text-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(item.nome)}</div>
               <div><strong class="text-slate-900">RG / CPF:</strong> ${escapeHTML(item.documento)}</div>
+              <div><strong class="text-slate-900">Tipo de Acesso:</strong> <strong class="text-slate-900">${escapeHTML(item.tipo)}</strong></div>
               <div><strong class="text-slate-900">Apartamento:</strong> ${escapeHTML(item.apartamento)}</div>
               <div><strong class="text-slate-900">Bloco:</strong> ${escapeHTML(blocoNorm)}</div>
               <div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(item.carro || 'Não informado')}</div>
-              <div><strong class="text-slate-900">Placa:</strong> <span class="font-mono font-bold uppercase">${escapeHTML(item.placa || 'Sem placa')}</span></div>
+              <div class="sm:col-span-2"><strong class="text-slate-900">Placa:</strong> <span class="font-mono font-bold uppercase">${escapeHTML(item.placa || 'Sem placa')}</span></div>
             </div>
 
             <div class="text-xs text-blue-950 bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -2584,6 +2643,8 @@
       formCadastroPessoa.reset();
       tipoPessoaInput.value = 'Prestador de Serviço';
       blocoCadastroInput.value = 'Bloco A';
+      transporteSelecionado = '';
+      atualizarVisualSeletoresTransporte();
       esconderAvisoAutoPreenchimento();
     }
 
@@ -2594,8 +2655,10 @@
 
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
+      const tipoFinal = transporteSelecionado ? transporteSelecionado : tipoPessoaInput.value;
+
       const dadosForm = {
-        tipo: tipoPessoaInput.value,
+        tipo: tipoFinal,
         nome: nomePessoaInput.value.trim(),
         documento: documentoPessoaInput.value.trim(),
         apartamento: aptoCadastroInput.value.trim(),
@@ -2619,7 +2682,7 @@
         salvarHistoricoCadastros([atualizado, ...historico.filter(item => item.id !== atualizado.id)]);
         renderizarCadastros();
         resetarFormCadastroPessoa();
-        mostrarAlerta(`Entrada registrada por ${operador} para ${atualizado.nome}!`, 'sucesso');
+        mostrarAlerta(`Entrada registrada por ${operador} para ${atualizado.nome} (${tipoFinal})!`, 'sucesso');
         return;
       }
 
@@ -2635,7 +2698,7 @@
       salvarHistoricoCadastros([novoCadastro, ...historico]);
       renderizarCadastros();
       resetarFormCadastroPessoa();
-      mostrarAlerta(`Entrada salva e registrada por ${operador}!`, 'sucesso');
+      mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso');
     });
 
     filtroStatusCadastroInput.addEventListener('change', renderizarCadastros);
@@ -2898,6 +2961,7 @@
 
     buscaMoradorInput.addEventListener('input', renderizarMoradores);
 
+    atualizarVisualSeletoresTransporte();
     popularSelectUsuariosLogin();
     resetarCapturaDataHora();
     atualizarRelogio();
