@@ -1061,6 +1061,10 @@
     let transporteSelecionado = '';
     let cadastroAlertaAtual = null;
 
+    function gerarIdUnico(prefixo) {
+      return `${prefixo}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
     const telaLogin = document.getElementById('telaLogin');
     const selectUsuarioLogin = document.getElementById('selectUsuarioLogin');
     const erroLogin = document.getElementById('erroLogin');
@@ -1381,7 +1385,7 @@
         return false;
       }
       salvarAlertaAtivoAdmin({
-        id: 'alerta_' + Date.now(),
+        id: gerarIdUnico('alerta'),
         mensagem: String(mensagem || '').trim(),
         criadoPor: 'Administração',
         criadoEm: new Date().toISOString()
@@ -1973,7 +1977,7 @@
       }
 
       const novaAut = {
-        id: 'aut_' + Date.now(),
+        id: gerarIdUnico('aut'),
         funcao,
         nome,
         documento,
@@ -2590,7 +2594,7 @@
       capturarDataHoraAgora();
       const blocoEscolhido = normalizarBlocoSelecionavel(blocoEncomendaInput.value);
       const novaEncomenda = {
-        id: 'enc_' + Date.now(),
+        id: gerarIdUnico('enc'),
         apartamento: formatarAptoComBloco(apartamentoInput.value, blocoEscolhido),
         bloco: blocoEscolhido,
         morador: moradorInput.value.trim().toLocaleUpperCase('pt-BR'),
@@ -2955,22 +2959,21 @@
       const historico = obterHistoricoCadastros();
       const ativos = obterCadastrosAtivos();
 
-      const matchExistente = cadastroVinculadoId
-        ? historico.find(item => item.id === cadastroVinculadoId)
-        : buscarRegistroExistentePorDocumentoOuPlaca(dadosForm.documento, dadosForm.placa)?.registro;
-
-      if (matchExistente) {
-        const atualizado = { ...matchExistente, ...dadosForm, saiu: false, criadoEm: agoraISO };
-        salvarCadastrosAtivos([atualizado, ...ativos.filter(item => item.id !== atualizado.id)]);
-        salvarHistoricoCadastros([atualizado, ...historico.filter(item => item.id !== atualizado.id)]);
-        renderizarCadastros();
-        resetarFormCadastroPessoa();
-        mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso', atualizado);
-        return;
+      if (cadastroVinculadoId) {
+        const matchVinculado = historico.find(item => item.id === cadastroVinculadoId);
+        if (matchVinculado) {
+          const atualizado = { ...matchVinculado, ...dadosForm, saiu: false, criadoEm: agoraISO };
+          salvarCadastrosAtivos([atualizado, ...ativos.filter(item => item.id !== atualizado.id)]);
+          salvarHistoricoCadastros([atualizado, ...historico.filter(item => item.id !== atualizado.id)]);
+          renderizarCadastros();
+          resetarFormCadastroPessoa();
+          mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso', atualizado);
+          return;
+        }
       }
 
       const novoCadastro = {
-        id: 'cad_' + Date.now(),
+        id: gerarIdUnico('cad'),
         ...dadosForm,
         saiu: false,
         saidaEm: null,
@@ -3061,7 +3064,7 @@
       }
 
       const novoMorador = {
-        id: 'mor_' + Date.now(),
+        id: gerarIdUnico('mor'),
         nome, numero, apartamento, bloco, rgCpf,
         possuiVeiculo, tipoVeiculo, modeloVeiculo, placaVeiculo,
         observacao, criadoEm: new Date().toISOString()
