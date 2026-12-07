@@ -426,7 +426,7 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS (COMPACTO, COM BLOCO A/B E JUNTOS)  -->
+      <!-- MÓDULO 1: ENCOMENDAS (COMPACTO, DESLOCADO E COM EXTRA)    -->
       <!-- ========================================================== -->
       <div id="secaoEncomendas" class="hidden space-y-5">
 
@@ -458,10 +458,10 @@
           </div>
 
           <form id="formEncomenda" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            <div class="flex flex-col sm:flex-row flex-wrap items-start gap-4 sm:gap-6">
 
               <!-- COLUNA ESQUERDA: SELEÇÃO COMPACTA + APARTAMENTO E BLOCO LADO A LADO -->
-              <div class="space-y-2.5">
+              <div class="space-y-2.5 shrink-0">
                 <div>
                   <label for="selecaoMoradorWhats" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                     1. Selecionar Apartamento / Morador • Destinatário *
@@ -494,8 +494,8 @@
                 </div>
               </div>
 
-              <!-- COLUNA DIREITA: NOME DO MORADOR E REMETENTE PRÓXIMOS ENTRE SI -->
-              <div class="space-y-2">
+              <!-- COLUNA DESLOCADA MAIS PARA A ESQUERDA: NOME DO MORADOR, REMETENTE (SELEÇÃO RÁPIDA) E CAIXINHA OPCIONAL EMBAIXO -->
+              <div class="space-y-2 sm:-ml-2 shrink-0">
                 <div>
                   <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-0.5">
                     Nome do Morador
@@ -506,9 +506,9 @@
 
                 <div>
                   <label for="remetenteSelect" class="block text-xs sm:text-sm font-bold text-slate-800 mb-0.5">
-                    Remetente (seleção rápida) *
+                    Remetente (seleção rápida)
                   </label>
-                  <select id="remetenteSelect" required
+                  <select id="remetenteSelect"
                     class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800 cursor-pointer">
                     <option value="">Selecione o remetente...</option>
 
@@ -573,6 +573,14 @@
                       <option value="Outros">Outros</option>
                     </optgroup>
                   </select>
+                </div>
+
+                <div>
+                  <label for="remetenteOpcional" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-0.5">
+                    Outro remetente / nome (opcional)
+                  </label>
+                  <input type="text" id="remetenteOpcional" placeholder="Digite qualquer nome..."
+                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                 </div>
               </div>
 
@@ -1046,6 +1054,7 @@
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
     const remetenteSelect = document.getElementById('remetenteSelect');
+    const remetenteOpcionalInput = document.getElementById('remetenteOpcional');
     const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
     const btnRegistrarEncomenda = document.getElementById('btnRegistrarEncomenda');
 
@@ -2134,6 +2143,7 @@
       abrirWhatsAutoInput.checked = manterMarcado;
       selecaoMoradorWhats.value = '';
       remetenteSelect.value = '';
+      remetenteOpcionalInput.value = '';
       apartamentoInput.value = '';
       blocoEncomendaInput.value = 'Bloco A';
       moradorInput.value = '';
@@ -2262,6 +2272,21 @@
         return;
       }
 
+      const selecionadoRapido = remetenteSelect.value.trim();
+      const digitadoOpcional = remetenteOpcionalInput.value.trim();
+      let remetenteFinal = '';
+      if (selecionadoRapido && digitadoOpcional) {
+        remetenteFinal = `${selecionadoRapido} (${digitadoOpcional})`;
+      } else {
+        remetenteFinal = digitadoOpcional || selecionadoRapido;
+      }
+
+      if (!remetenteFinal) {
+        mostrarAlerta('Escolha um remetente na lista ou digite um nome no campo opcional.', 'aviso');
+        remetenteOpcionalInput.focus();
+        return;
+      }
+
       capturarDataHoraAgora();
       const blocoEscolhido = normalizarBlocoSelecionavel(blocoEncomendaInput.value);
       const aptoFormatado = formatarAptoComBloco(apartamentoInput.value, blocoEscolhido);
@@ -2274,7 +2299,7 @@
         whatsapp: whatsappInput.value.trim(),
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
-        descricao: remetenteSelect.value.trim(),
+        descricao: remetenteFinal,
         registradoPor: nomeOperadorAtual(),
         status: 'pendente',
         criadoEm: new Date().toISOString()
