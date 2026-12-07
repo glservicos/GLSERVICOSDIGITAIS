@@ -319,9 +319,16 @@
       </div>
 
       <!-- Aviso de status / feedback -->
-      <div id="alertaSistema" class="hidden rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-3">
-        <span id="alertaSistemaTexto"></span>
-        <button type="button" onclick="ocultarAlerta()" class="text-xs underline opacity-80 hover:opacity-100">Fechar</button>
+      <div id="alertaSistema" class="hidden rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2.5">
+        <span id="alertaSistemaTexto" class="flex-1 min-w-0"></span>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" id="btnVisualizarCadastroAlerta" onclick="abrirModalCadastroAlerta()"
+            class="hidden bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-lg transition cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
+            <i class="fas fa-id-card"></i>
+            <span>Visualizar cadastro</span>
+          </button>
+          <button type="button" onclick="ocultarAlerta()" class="text-xs font-bold underline opacity-85 hover:opacity-100 cursor-pointer">Fechar</button>
+        </div>
       </div>
 
       <!-- ========================================================== -->
@@ -1044,6 +1051,39 @@
 
     </main>
 
+    <!-- MODAL DE DETALHES DO CADASTRO PARA A ADMINISTRAÇÃO -->
+    <div id="modalDetalhesCadastroAdmin"
+      class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border-2 border-blue-200 overflow-hidden">
+        <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i class="fas fa-id-card text-emerald-400"></i>
+            <h3 class="text-sm sm:text-base font-extrabold">Detalhes do Cadastro da Pessoa</h3>
+          </div>
+          <button type="button" onclick="fecharModalCadastroAlerta()"
+            class="text-slate-300 hover:text-white text-sm font-bold px-2 py-1 rounded-lg cursor-pointer">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div id="conteudoModalCadastroAdmin" class="p-5 space-y-3 text-sm text-slate-700">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
+          <button type="button" onclick="limparAlertaEFecharModal()"
+            class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
+            <i class="fas fa-trash-alt"></i>
+            <span>Limpar aviso</span>
+          </button>
+          <button type="button" onclick="fecharModalCadastroAlerta()"
+            class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Rodapé -->
     <footer class="bg-slate-950 text-slate-400 py-4 px-4 border-t border-slate-800 text-center text-xs mt-8">
       <div class="max-w-6xl mx-auto space-y-0.5">
@@ -1115,6 +1155,7 @@
     let cadastroVinculadoId = null;
     let moradorSubstituirId = null;
     let transporteSelecionado = '';
+    let cadastroAlertaAtual = null;
 
     const telaLogin = document.getElementById('telaLogin');
     const selectUsuarioLogin = document.getElementById('selectUsuarioLogin');
@@ -1149,6 +1190,10 @@
 
     const alertaSistema = document.getElementById('alertaSistema');
     const alertaSistemaTexto = document.getElementById('alertaSistemaTexto');
+    const btnVisualizarCadastroAlerta = document.getElementById('btnVisualizarCadastroAlerta');
+
+    const modalDetalhesCadastroAdmin = document.getElementById('modalDetalhesCadastroAdmin');
+    const conteudoModalCadastroAdmin = document.getElementById('conteudoModalCadastroAdmin');
 
     const abaEncomendas = document.getElementById('abaEncomendas');
     const abaPortariaAcessos = document.getElementById('abaPortariaAcessos');
@@ -1899,7 +1944,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY) {
+      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY) {
         renderizarAlertaAtivo();
         renderizarNotificacoesSinoAutorizacao();
         renderizarAutorizacoes();
@@ -2020,6 +2065,8 @@
     window.sairDoSistema = function() {
       usuarioAtivo = null;
       abaAtual = 'portaria_acessos';
+      cadastroAlertaAtual = null;
+      fecharModalCadastroAlerta();
       try {
         localStorage.removeItem(SESSAO_KEY);
       } catch {}
@@ -2049,19 +2096,82 @@
     formLogin.addEventListener('submit', processarTentativaLogin);
     btnEntrarSistema.addEventListener('click', processarTentativaLogin);
 
-    function mostrarAlerta(mensagem, tipo) {
+    function mostrarAlerta(mensagem, tipo, cadastroObj = null) {
       alertaSistemaTexto.textContent = mensagem;
-      if (tipo === 'aviso') {
-        alertaSistema.className = 'rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-3';
+      cadastroAlertaAtual = cadastroObj;
+
+      const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
+      if (ehAdmin && cadastroObj) {
+        btnVisualizarCadastroAlerta.classList.remove('hidden');
       } else {
-        alertaSistema.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3.5 py-2 text-xs sm:text-sm font-medium flex items-center justify-between gap-3';
+        btnVisualizarCadastroAlerta.classList.add('hidden');
+      }
+
+      if (tipo === 'aviso') {
+        alertaSistema.className = 'rounded-xl border border-amber-300 bg-amber-50 text-amber-900 px-3.5 py-2.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2.5';
+      } else {
+        alertaSistema.className = 'rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 px-3.5 py-2.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2.5';
       }
       alertaSistema.classList.remove('hidden');
     }
 
     window.ocultarAlerta = function() {
       alertaSistema.classList.add('hidden');
+      btnVisualizarCadastroAlerta.classList.add('hidden');
+      cadastroAlertaAtual = null;
     };
+
+    window.abrirModalCadastroAlerta = function() {
+      if (!cadastroAlertaAtual) return;
+      const item = cadastroAlertaAtual;
+      const blocoNorm = normalizarBlocoSelecionavel(item.bloco);
+      const unidadeTexto = formatarAptoComBloco(item.apartamento, blocoNorm);
+      const entradaFormatada = formatarDataHoraRegistro(item.criadoEm);
+
+      conteudoModalCadastroAdmin.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+          <div class="flex items-center gap-2 flex-wrap">
+            ${badgeTipoPessoa(item.tipo)}
+            <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg">${escapeHTML(unidadeTexto)}</span>
+          </div>
+          <span class="text-xs text-slate-500 font-medium">${escapeHTML(entradaFormatada)}</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+          <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(item.nome || 'Não informado')}</div>
+          <div><strong class="text-slate-900">RG / CPF:</strong> ${escapeHTML(item.documento || 'Não informado')}</div>
+          <div><strong class="text-slate-900">Tipo de Acesso:</strong> ${escapeHTML(item.tipo || 'Não informado')}</div>
+          <div><strong class="text-slate-900">Autorizado / Registrado por:</strong> <span class="font-bold text-blue-700">${escapeHTML(item.autorizadoPor || 'Portaria')}</span></div>
+          <div><strong class="text-slate-900">Apartamento:</strong> ${escapeHTML(item.apartamento || 'Não informado')}</div>
+          <div><strong class="text-slate-900">Bloco:</strong> ${escapeHTML(blocoNorm)}</div>
+          <div><strong class="text-slate-900">Veículo:</strong> ${escapeHTML(item.carro || 'Não informado')}</div>
+          <div><strong class="text-slate-900">Placa:</strong> <span class="font-mono font-bold uppercase">${escapeHTML(item.placa || 'Sem placa')}</span></div>
+        </div>
+
+        ${item.observacao ? `
+          <div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
+            <strong>Observação / Empresa:</strong> ${escapeHTML(item.observacao)}
+          </div>
+        ` : ''}
+      `;
+
+      modalDetalhesCadastroAdmin.classList.remove('hidden');
+    };
+
+    window.fecharModalCadastroAlerta = function() {
+      modalDetalhesCadastroAdmin.classList.add('hidden');
+    };
+
+    window.limparAlertaEFecharModal = function() {
+      fecharModalCadastroAlerta();
+      ocultarAlerta();
+    };
+
+    modalDetalhesCadastroAdmin.addEventListener('click', (e) => {
+      if (e.target === modalDetalhesCadastroAdmin) {
+        fecharModalCadastroAlerta();
+      }
+    });
 
     function estiloAba(ativa) {
       return ativa
@@ -2831,7 +2941,7 @@
       const novoHistorico = historico.map(item => item.id === id ? retornoAtualizado : item);
       salvarHistoricoCadastros(novoHistorico);
       renderizarCadastros();
-      mostrarAlerta(`Retorno de ${alvo.nome} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso');
+      mostrarAlerta(`Retorno de ${alvo.nome} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso', retornoAtualizado);
     };
 
     function resetarFormCadastroPessoa() {
@@ -2877,7 +2987,7 @@
         salvarHistoricoCadastros([atualizado, ...historico.filter(item => item.id !== atualizado.id)]);
         renderizarCadastros();
         resetarFormCadastroPessoa();
-        mostrarAlerta(`Entrada registrada por ${operador} para ${atualizado.nome} (${tipoFinal})!`, 'sucesso');
+        mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso', atualizado);
         return;
       }
 
@@ -2893,7 +3003,7 @@
       salvarHistoricoCadastros([novoCadastro, ...historico]);
       renderizarCadastros();
       resetarFormCadastroPessoa();
-      mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso');
+      mostrarAlerta(`Entrada salva como ${tipoFinal} por ${operador}!`, 'sucesso', novoCadastro);
     });
 
     filtroStatusCadastroInput.addEventListener('change', renderizarCadastros);
@@ -3182,4 +3292,4 @@
   </script>
 
 </body>
-</html>
+                </html>
