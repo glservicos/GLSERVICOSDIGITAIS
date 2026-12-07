@@ -288,7 +288,7 @@
           <form id="formCadastroPessoa" class="space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
 
-              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO (MENOR), CARRO/MOTO (MENOR) E TIPO DE ACESSO -->
+              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO (MENOR), CARRO/MOTO (MENOR), TIPO DE ACESSO + APARTAMENTO (MENOR) E BLOCO -->
               <div class="space-y-3">
                 <div>
                   <label for="placaCadastro" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
@@ -309,8 +309,8 @@
                     class="w-44 sm:w-56 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start pt-0.5">
-                  <div>
+                <div class="flex flex-wrap items-end gap-2.5 pt-0.5">
+                  <div class="w-40 sm:w-44">
                     <label for="tipoPessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                       Tipo de Acesso *
                     </label>
@@ -325,8 +325,19 @@
                     <label for="aptoCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                       Apartamento *
                     </label>
-                    <input type="text" id="aptoCadastro" required placeholder="Ex: 101"
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                    <input type="text" id="aptoCadastro" required placeholder="100"
+                      class="w-24 sm:w-28 px-2.5 py-2 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                  </div>
+
+                  <div>
+                    <label for="blocoCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                      Bloco
+                    </label>
+                    <select id="blocoCadastro" aria-label="Bloco do cadastro"
+                      class="w-28 px-2.5 py-2 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800 cursor-pointer">
+                      <option value="Bloco A" selected>Bloco A</option>
+                      <option value="Bloco B">Bloco B</option>
+                    </select>
                   </div>
                 </div>
               </div>
@@ -1020,6 +1031,7 @@
     const tipoPessoaInput = document.getElementById('tipoPessoa');
     const nomePessoaInput = document.getElementById('nomePessoa');
     const aptoCadastroInput = document.getElementById('aptoCadastro');
+    const blocoCadastroInput = document.getElementById('blocoCadastro');
     const carroCadastroInput = document.getElementById('carroCadastro');
     const placaCadastroInput = document.getElementById('placaCadastro');
     const obsCadastroInput = document.getElementById('obsCadastro');
@@ -2268,6 +2280,7 @@
       nomePessoaInput.value = registro.nome || '';
       documentoPessoaInput.value = registro.documento || documentoPessoaInput.value;
       aptoCadastroInput.value = registro.apartamento || '';
+      blocoCadastroInput.value = normalizarBlocoSelecionavel(registro.bloco);
       carroCadastroInput.value = registro.carro || '';
       placaCadastroInput.value = registro.placa || placaCadastroInput.value;
       obsCadastroInput.value = registro.observacao || '';
@@ -2570,6 +2583,7 @@
     function resetarFormCadastroPessoa() {
       formCadastroPessoa.reset();
       tipoPessoaInput.value = 'Prestador de Serviço';
+      blocoCadastroInput.value = 'Bloco A';
       esconderAvisoAutoPreenchimento();
     }
 
@@ -2585,7 +2599,7 @@
         nome: nomePessoaInput.value.trim(),
         documento: documentoPessoaInput.value.trim(),
         apartamento: aptoCadastroInput.value.trim(),
-        bloco: 'Bloco A',
+        bloco: normalizarBlocoSelecionavel(blocoCadastroInput.value),
         carro: carroCadastroInput.value.trim(),
         placa: placaCadastroInput.value.trim().toUpperCase(),
         observacao: obsCadastroInput.value.trim(),
