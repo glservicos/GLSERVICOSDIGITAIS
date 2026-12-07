@@ -288,28 +288,29 @@
           <form id="formCadastroPessoa" class="space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
 
-              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO, CARRO/MOTO (MENOR) + UBER E TÁXI DO LADO, TIPO DE ACESSO + APARTAMENTO + BLOCO -->
+              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO + CARRO/MOTO LADO A LADO, UBER E TÁXI EMBAIXO, TIPO DE ACESSO + APARTAMENTO + BLOCO -->
               <div class="space-y-3">
-                <div>
-                  <label for="placaCadastro" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                    Placa do Veículo
-                  </label>
-                  <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
-                    class="w-36 sm:w-44 px-3 py-2 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold uppercase">
-                  <p class="text-[11px] text-slate-500 mt-0.5">
-                    Digite a placa ou o RG/CPF e saia do campo para puxar dados já cadastrados.
-                  </p>
-                </div>
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-end gap-3">
+                    <div>
+                      <label for="placaCadastro" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                        Placa do Veículo
+                      </label>
+                      <input type="text" id="placaCadastro" placeholder="Ex: ABC-1D23"
+                        class="w-36 sm:w-40 px-3 py-2 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold uppercase">
+                    </div>
 
-                <!-- CARRO / MOTO MENOR + BOTÕES SELECIONÁVEIS UBER E TÁXI DO LADO -->
-                <div>
-                  <label for="carroCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                    Carro / Moto (Modelo / Cor)
-                  </label>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata"
-                      class="w-32 sm:w-36 px-2.5 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                    <div>
+                      <label for="carroCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                        Carro / Moto (Modelo / Cor)
+                      </label>
+                      <input type="text" id="carroCadastro" placeholder="Ex: HB20 Prata"
+                        class="w-36 sm:w-44 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                    </div>
+                  </div>
 
+                  <!-- BOTÕES UBER E TÁXI EMBAIXO DA PLACA E DO CARRO / MOTO -->
+                  <div class="flex flex-wrap items-center gap-2 pt-0.5">
                     <button type="button" id="btnSeletorUber" onclick="alternarTransporteSelecionado('Uber')" aria-pressed="false"
                       class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition">
                       Uber
@@ -320,6 +321,10 @@
                       Táxi
                     </button>
                   </div>
+
+                  <p class="text-[11px] text-slate-500">
+                    Digite a placa ou o RG/CPF e saia do campo para puxar dados já cadastrados.
+                  </p>
                 </div>
 
                 <div class="flex flex-wrap items-end gap-2.5 pt-0.5">
