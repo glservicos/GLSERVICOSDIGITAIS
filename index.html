@@ -472,7 +472,7 @@
                     <label for="aptoCadastro" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                       Apartamento *
                     </label>
-                    <input type="text" id="aptoCadastro" required placeholder="100"
+                    <input type="text" id="aptoCadastro" inputmode="numeric" pattern="[0-9]*" required placeholder="100"
                       class="w-24 sm:w-28 px-2.5 py-2 rounded-xl border-2 border-blue-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
                   </div>
 
@@ -503,8 +503,8 @@
                   <label for="nomePessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                     Nome Completo *
                   </label>
-                  <input type="text" id="nomePessoa" required placeholder="Digite o nome completo"
-                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  <input type="text" id="nomePessoa" required placeholder="DIGITE O NOME COMPLETO"
+                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
                 </div>
 
                 <div>
@@ -606,7 +606,7 @@
                     <label for="apartamento" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
                       Apartamento / Unidade *
                     </label>
-                    <input type="text" id="apartamento" required placeholder="Ex: 101"
+                    <input type="text" id="apartamento" inputmode="numeric" pattern="[0-9]*" required placeholder="Ex: 101"
                       class="w-32 sm:w-36 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
                   </div>
 
@@ -629,8 +629,8 @@
                   <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-0.5">
                     Nome do Morador
                   </label>
-                  <input type="text" id="morador" placeholder="Selecionado na lista"
-                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  <input type="text" id="morador" placeholder="SELECIONADO NA LISTA"
+                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
                 </div>
 
                 <div>
@@ -708,8 +708,8 @@
                   <label for="remetenteOpcional" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-0.5">
                     Outro remetente / nome (opcional)
                   </label>
-                  <input type="text" id="remetenteOpcional" placeholder="Digite qualquer nome..."
-                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                  <input type="text" id="remetenteOpcional" placeholder="DIGITE QUALQUER NOME..."
+                    class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
                 </div>
               </div>
 
@@ -1298,6 +1298,32 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#039;');
     }
+
+    function forcarMaiusculaEmTempoReal(inputEl) {
+      if (!inputEl) return;
+      const aplicar = () => {
+        const atual = inputEl.value;
+        const maiusculo = atual.toLocaleUpperCase('pt-BR');
+        if (atual !== maiusculo) {
+          const inicio = inputEl.selectionStart;
+          const fim = inputEl.selectionEnd;
+          inputEl.value = maiusculo;
+          if (typeof inicio === 'number' && typeof fim === 'number') {
+            try {
+              inputEl.setSelectionRange(inicio, fim);
+            } catch {}
+          }
+        }
+      };
+      inputEl.addEventListener('input', aplicar);
+      inputEl.addEventListener('change', aplicar);
+      inputEl.addEventListener('blur', aplicar);
+    }
+
+    forcarMaiusculaEmTempoReal(nomePessoaInput);
+    forcarMaiusculaEmTempoReal(moradorInput);
+    forcarMaiusculaEmTempoReal(remetenteOpcionalInput);
+    forcarMaiusculaEmTempoReal(placaCadastroInput);
 
     function atualizarVisualSeletoresTransporte() {
       const uberAtivo = transporteSelecionado === 'Uber';
@@ -2300,7 +2326,7 @@
 
       const opcoes = moradores.map(m => {
         const unidade = formatarAptoComBloco(m.apartamento, m.bloco);
-        return `<option value="${escapeHTML(m.id)}">${escapeHTML(unidade)} — ${escapeHTML(m.nome)}</option>`;
+        return `<option value="${escapeHTML(m.id)}">${escapeHTML(unidade)} — ${escapeHTML(String(m.nome || '').toLocaleUpperCase('pt-BR'))}</option>`;
       }).join('');
 
       selecaoMoradorWhats.innerHTML = `<option value="">selecione</option>${opcoes}`;
@@ -2329,12 +2355,13 @@
 
       const blocoNorm = normalizarBlocoSelecionavel(morador.bloco);
       const unidadeLabel = formatarAptoComBloco(morador.apartamento, blocoNorm);
+      const nomeMaiusculo = String(morador.nome || '').toLocaleUpperCase('pt-BR');
       apartamentoInput.value = morador.apartamento || '';
       blocoEncomendaInput.value = blocoNorm;
-      moradorInput.value = morador.nome || '';
+      moradorInput.value = nomeMaiusculo;
       whatsappInput.value = morador.numero || '';
 
-      avisoMoradorEncontradoTexto.textContent = `Destinatário selecionado: ${unidadeLabel} — ${morador.nome}.`;
+      avisoMoradorEncontradoTexto.textContent = `Destinatário selecionado: ${unidadeLabel} — ${nomeMaiusculo}.`;
       avisoMoradorEncontrado.classList.remove('hidden');
     }
 
@@ -2354,7 +2381,7 @@
 
     function gerarLinkWhatsApp(item) {
       const fone = normalizarTelefoneWhatsApp(item.whatsapp);
-      const saudacaoNome = item.morador ? `Olá, *${item.morador}*!` : 'Olá!';
+      const saudacaoNome = item.morador ? `Olá, *${String(item.morador).toLocaleUpperCase('pt-BR')}*!` : 'Olá!';
       const dataFormatada = formatarDataBR(item.dataRecebimento);
       const linhas = [
         `${saudacaoNome} 📦`,
@@ -2433,6 +2460,7 @@
         const entregue = item.status === 'entregue';
         const linkWhats = gerarLinkWhatsApp(item);
         const dataBR = formatarDataBR(item.dataRecebimento);
+        const destinatarioMaiusculo = item.morador ? String(item.morador).toLocaleUpperCase('pt-BR') : '';
 
         return `
           <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
@@ -2452,7 +2480,7 @@
             </div>
 
             <div class="text-sm text-slate-700 space-y-1">
-              ${item.morador ? `<div><strong class="text-slate-900">Destinatário:</strong> ${escapeHTML(item.morador)}</div>` : ''}
+              ${destinatarioMaiusculo ? `<div><strong class="text-slate-900">Destinatário:</strong> ${escapeHTML(destinatarioMaiusculo)}</div>` : ''}
               ${item.descricao ? `<div><strong class="text-slate-900">Remetente:</strong> ${escapeHTML(item.descricao)}</div>` : ''}
               <div><strong class="text-slate-900">Registrado por:</strong> <span class="font-semibold text-blue-700">${escapeHTML(item.registradoPor || 'Portaria')}</span></div>
             </div>
@@ -2507,7 +2535,7 @@
       }
 
       const selecionadoRapido = remetenteSelect.value.trim();
-      const digitadoOpcional = remetenteOpcionalInput.value.trim();
+      const digitadoOpcional = remetenteOpcionalInput.value.trim().toLocaleUpperCase('pt-BR');
       let remetenteFinal = '';
       if (selecionadoRapido && digitadoOpcional) {
         remetenteFinal = `${selecionadoRapido} (${digitadoOpcional})`;
@@ -2524,12 +2552,13 @@
       capturarDataHoraAgora();
       const blocoEscolhido = normalizarBlocoSelecionavel(blocoEncomendaInput.value);
       const aptoFormatado = formatarAptoComBloco(apartamentoInput.value, blocoEscolhido);
+      const moradorMaiusculo = moradorInput.value.trim().toLocaleUpperCase('pt-BR');
 
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
         apartamento: aptoFormatado,
         bloco: blocoEscolhido,
-        morador: moradorInput.value.trim(),
+        morador: moradorMaiusculo,
         whatsapp: whatsappInput.value.trim(),
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
@@ -2634,15 +2663,16 @@
         tipoPessoaInput.value = registro.tipo === 'Visitante' ? 'Visitante' : 'Prestador de Serviço';
       }
       atualizarVisualSeletoresTransporte();
-      nomePessoaInput.value = registro.nome || '';
+      const nomeMaiusculo = String(registro.nome || '').toLocaleUpperCase('pt-BR');
+      nomePessoaInput.value = nomeMaiusculo;
       documentoPessoaInput.value = registro.documento || documentoPessoaInput.value;
       aptoCadastroInput.value = registro.apartamento || '';
       blocoCadastroInput.value = normalizarBlocoSelecionavel(registro.bloco);
       carroCadastroInput.value = registro.carro || '';
-      placaCadastroInput.value = registro.placa || placaCadastroInput.value;
+      placaCadastroInput.value = String(registro.placa || placaCadastroInput.value || '').toLocaleUpperCase('pt-BR');
       obsCadastroInput.value = registro.observacao || '';
 
-      avisoAutoPreenchimentoTexto.textContent = `Dados encontrados pelo ${criterioTexto} (${registro.nome}) — preenchidos automaticamente.`;
+      avisoAutoPreenchimentoTexto.textContent = `Dados encontrados pelo ${criterioTexto} (${nomeMaiusculo}) — preenchidos automaticamente.`;
       avisoAutoPreenchimento.classList.remove('hidden');
     }
 
@@ -2818,7 +2848,7 @@
             </div>
 
             <div class="text-sm text-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div><strong class="text-slate-950">Morador:</strong> ${escapeHTML(m.nome)}</div>
+              <div><strong class="text-slate-950">Morador:</strong> ${escapeHTML(String(m.nome || '').toLocaleUpperCase('pt-BR'))}</div>
               <div><strong class="text-slate-950">RG / CPF:</strong> ${escapeHTML(m.rgCpf || 'Não informado')}</div>
               <div><strong class="text-slate-950">Apartamento:</strong> ${escapeHTML(m.apartamento)}</div>
               <div><strong class="text-slate-950">Bloco:</strong> ${escapeHTML(blocoNorm)}</div>
@@ -2844,6 +2874,7 @@
         const dataHoraSaida = formatarDataHoraRegistro(item.saidaEm);
         const rotuloRegistro = formatarRotuloResponsavel(item.autorizadoPor, false);
         const rotuloBaixa = item.baixaPor ? formatarRotuloResponsavel(item.baixaPor, true) : '';
+        const nomeMaiusculo = String(item.nome || '').toLocaleUpperCase('pt-BR');
 
         return `
           <div class="bg-white rounded-2xl border ${jaSaiu ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
@@ -2866,7 +2897,7 @@
             </div>
 
             <div class="text-sm text-slate-700 grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(item.nome)}</div>
+              <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(nomeMaiusculo)}</div>
               <div><strong class="text-slate-900">RG / CPF:</strong> ${escapeHTML(item.documento)}</div>
               <div><strong class="text-slate-900">Tipo de Acesso:</strong> <strong class="text-slate-900">${escapeHTML(item.tipo)}</strong></div>
               <div><strong class="text-slate-900">Apartamento:</strong> ${escapeHTML(item.apartamento)}</div>
@@ -2941,7 +2972,7 @@
       const novoHistorico = historico.map(item => item.id === id ? retornoAtualizado : item);
       salvarHistoricoCadastros(novoHistorico);
       renderizarCadastros();
-      mostrarAlerta(`Retorno de ${alvo.nome} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso', retornoAtualizado);
+      mostrarAlerta(`Retorno de ${String(alvo.nome || '').toLocaleUpperCase('pt-BR')} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso', retornoAtualizado);
     };
 
     function resetarFormCadastroPessoa() {
@@ -2961,15 +2992,16 @@
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
       const tipoFinal = transporteSelecionado ? transporteSelecionado : tipoPessoaInput.value;
+      const nomeMaiusculo = nomePessoaInput.value.trim().toLocaleUpperCase('pt-BR');
 
       const dadosForm = {
         tipo: tipoFinal,
-        nome: nomePessoaInput.value.trim(),
+        nome: nomeMaiusculo,
         documento: documentoPessoaInput.value.trim(),
         apartamento: aptoCadastroInput.value.trim(),
         bloco: normalizarBlocoSelecionavel(blocoCadastroInput.value),
         carro: carroCadastroInput.value.trim(),
-        placa: placaCadastroInput.value.trim().toUpperCase(),
+        placa: placaCadastroInput.value.trim().toLocaleUpperCase('pt-BR'),
         observacao: obsCadastroInput.value.trim(),
         autorizadoPor: operador
       };
