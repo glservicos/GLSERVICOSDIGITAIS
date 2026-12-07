@@ -50,7 +50,7 @@
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
         </div>
 
-        <button type="submit"
+        <button type="submit" id="btnEntrarSistema"
           class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2 cursor-pointer">
           <i class="fas fa-sign-in-alt"></i>
           <span>Entrar no Sistema</span>
@@ -950,13 +950,14 @@
     let horaRecebimentoAuto = '';
     let cadastroVinculadoId = null;
     let moradorSubstituirId = null;
-    let transporteSelecionado = ''; // '', 'Uber' ou 'Táxi'
+    let transporteSelecionado = '';
 
     const telaLogin = document.getElementById('telaLogin');
     const selectUsuarioLogin = document.getElementById('selectUsuarioLogin');
     const erroLogin = document.getElementById('erroLogin');
     const formLogin = document.getElementById('formLogin');
     const senhaLoginInput = document.getElementById('senhaLogin');
+    const btnEntrarSistema = document.getElementById('btnEntrarSistema');
 
     const sistemaPrincipal = document.getElementById('sistemaPrincipal');
     const badgePerfilAtivo = document.getElementById('badgePerfilAtivo');
@@ -1077,6 +1078,15 @@
     const btnLimparMorador = document.getElementById('btnLimparMorador');
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
 
     function atualizarVisualSeletoresTransporte() {
       const uberAtivo = transporteSelecionado === 'Uber';
@@ -1854,9 +1864,9 @@
       erroLogin.classList.add('hidden');
     };
 
-    formLogin.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const chaveSelecionada = selectUsuarioLogin.value;
+    function processarTentativaLogin(evento) {
+      if (evento) evento.preventDefault();
+      const chaveSelecionada = String(selectUsuarioLogin.value || '').trim().toLowerCase();
       const conta = chaveSelecionada ? USUARIOS_PERMITIDOS[chaveSelecionada] : null;
       const pass = String(senhaLoginInput.value || '').trim();
 
@@ -1866,7 +1876,10 @@
         erroLogin.classList.remove('hidden');
         senhaLoginInput.focus();
       }
-    });
+    }
+
+    formLogin.addEventListener('submit', processarTentativaLogin);
+    btnEntrarSistema.addEventListener('click', processarTentativaLogin);
 
     function mostrarAlerta(mensagem, tipo) {
       alertaSistemaTexto.textContent = mensagem;
@@ -2183,15 +2196,6 @@
           </div>
         `;
       }).join('');
-    }
-
-    function escapeHTML(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
     }
 
     window.alternarStatus = function(id) {
