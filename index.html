@@ -1129,6 +1129,7 @@
     const STORAGE_KEY = 'portaria_encomendas_v1';
     const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
     const HISTORICO_CADASTROS_KEY = 'portaria_cadastros_historico_v1';
+    const PORTARIA_OCULTOS_ADMIN_KEY = 'portaria_cadastros_ocultos_admin_v1';
     const MORADORES_KEY = 'portaria_moradores_admin_v1';
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const ALERTA_ADMIN_KEY = 'portaria_alerta_ativo_admin_v1';
@@ -1139,6 +1140,7 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CADASTROS_KEY);
       localStorage.removeItem(HISTORICO_CADASTROS_KEY);
+      localStorage.removeItem(PORTARIA_OCULTOS_ADMIN_KEY);
       localStorage.removeItem(MORADORES_KEY);
       localStorage.removeItem(AUTORIZACOES_ADMIN_KEY);
       localStorage.removeItem(ALERTA_ADMIN_KEY);
@@ -1779,6 +1781,28 @@
       abrirModalCadastroAlerta();
     };
 
+    function obterIdsOcultosAdmin() {
+      try {
+        const lista = JSON.parse(localStorage.getItem(PORTARIA_OCULTOS_ADMIN_KEY)) || [];
+        return Array.isArray(lista) ? lista : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarIdsOcultosAdmin(ids) {
+      localStorage.setItem(PORTARIA_OCULTOS_ADMIN_KEY, JSON.stringify(Array.from(new Set(ids))));
+    }
+
+    function ocultarCadastroDaAdministracao(id) {
+      if (!id) return;
+      const atuais = obterIdsOcultosAdmin();
+      if (!atuais.includes(id)) {
+        atuais.push(id);
+        salvarIdsOcultosAdmin(atuais);
+      }
+    }
+
     function renderizarPainelCadastrosPorteiroAdmin() {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
       if (!ehAdmin) {
@@ -1787,8 +1811,11 @@
         return;
       }
 
+      const ocultosAdmin = new Set(obterIdsOcultosAdmin());
+
       const cadastrosPorteiros = sincronizarBaseCompleta()
         .filter(item => {
+          if (ocultosAdmin.has(item.id)) return false;
           const resp = String(item.autorizadoPor || '').trim().toLowerCase();
           return resp && resp !== 'administração' && resp !== 'administracao' && resp !== 'portaria';
         });
@@ -1801,7 +1828,7 @@
       if (cadastrosPorteiros.length === 0) {
         listaCadastrosPorteiroAdminEl.innerHTML = `
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs text-slate-500 text-center">
-            Nenhum cadastro registrado pelos porteiros até o momento.
+            Nenhum cadastro pendente na visualização da Administração.
           </div>
         `;
         return;
@@ -2110,7 +2137,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY) {
+      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_OCULTOS_ADMIN_KEY) {
         renderizarAlertaAtivo();
         renderizarNotificacoesSinoAutorizacao();
         renderizarAutorizacoes();
@@ -2333,8 +2360,12 @@
     };
 
     window.limparAlertaEFecharModal = function() {
+      if (cadastroAlertaAtual && cadastroAlertaAtual.id) {
+        ocultarCadastroDaAdministracao(cadastroAlertaAtual.id);
+      }
       fecharModalCadastroAlerta();
       ocultarAlerta();
+      renderizarPainelCadastrosPorteiroAdmin();
     };
 
     modalDetalhesCadastroAdmin.addEventListener('click', (e) => {
