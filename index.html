@@ -678,7 +678,7 @@
               <div>
                 <h2 class="text-base font-extrabold text-slate-900">Cadastros Registrados pelos Porteiros</h2>
                 <p class="text-xs text-slate-500">
-                  Exibe os cadastros feitos pelos porteiros com botão para visualizar os detalhes da pessoa.
+                  Visualize o cadastro feito pelo porteiro; após visualizar, você pode excluir se quiser.
                 </p>
               </div>
             </div>
@@ -988,7 +988,7 @@
           <button type="button" onclick="limparAlertaEFecharModal()"
             class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
             <i class="fas fa-trash-alt"></i>
-            <span>Limpar aviso</span>
+            <span>Excluir cadastro</span>
           </button>
           <button type="button" onclick="fecharModalCadastroAlerta()"
             class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">
@@ -1012,6 +1012,7 @@
     const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
     const HISTORICO_CADASTROS_KEY = 'portaria_cadastros_historico_v1';
     const PORTARIA_OCULTOS_ADMIN_KEY = 'portaria_cadastros_ocultos_admin_v1';
+    const PORTARIA_VISUALIZADOS_ADMIN_KEY = 'portaria_cadastros_visualizados_admin_v1';
     const MORADORES_KEY = 'portaria_moradores_admin_v1';
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const ALERTA_ADMIN_KEY = 'portaria_alerta_ativo_admin_v1';
@@ -1023,6 +1024,7 @@
       localStorage.removeItem(CADASTROS_KEY);
       localStorage.removeItem(HISTORICO_CADASTROS_KEY);
       localStorage.removeItem(PORTARIA_OCULTOS_ADMIN_KEY);
+      localStorage.removeItem(PORTARIA_VISUALIZADOS_ADMIN_KEY);
       localStorage.removeItem(MORADORES_KEY);
       localStorage.removeItem(AUTORIZACOES_ADMIN_KEY);
       localStorage.removeItem(ALERTA_ADMIN_KEY);
@@ -1576,6 +1578,24 @@
       trocarAba('autorizacoes');
     };
 
+    function obterIdsVisualizadosAdmin() {
+      try {
+        const lista = JSON.parse(localStorage.getItem(PORTARIA_VISUALIZADOS_ADMIN_KEY)) || [];
+        return Array.isArray(lista) ? lista : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function marcarCadastroComoVisualizadoAdmin(id) {
+      if (!id) return;
+      const atuais = obterIdsVisualizadosAdmin();
+      if (!atuais.includes(id)) {
+        atuais.push(id);
+        localStorage.setItem(PORTARIA_VISUALIZADOS_ADMIN_KEY, JSON.stringify(Array.from(new Set(atuais))));
+      }
+    }
+
     function obterIdsOcultosAdmin() {
       try {
         const lista = JSON.parse(localStorage.getItem(PORTARIA_OCULTOS_ADMIN_KEY)) || [];
@@ -1637,8 +1657,22 @@
         mostrarAlerta('Cadastro não encontrado.', 'aviso');
         return;
       }
+      marcarCadastroComoVisualizadoAdmin(item.id);
       cadastroAlertaAtual = item;
+      renderizarPainelCadastrosPorteiroAdmin();
       abrirModalCadastroAlerta();
+    };
+
+    window.excluirCadastroVisualizadoAdmin = function(id) {
+      if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') return;
+      const visualizadosSet = new Set(obterIdsVisualizadosAdmin());
+      if (!visualizadosSet.has(id)) {
+        mostrarAlerta('Clique em "Visualizar cadastro" primeiro para depois poder excluir.', 'aviso');
+        return;
+      }
+      ocultarCadastroDaAdministracao(id);
+      renderizarPainelCadastrosPorteiroAdmin();
+      mostrarAlerta('Cadastro excluído da visualização da Administração.', 'sucesso');
     };
 
     window.renderizarPainelCadastrosPorteiroAdmin = function() {
@@ -1650,6 +1684,7 @@
       }
 
       const ocultosSet = new Set(obterIdsOcultosAdmin());
+      const visualizadosSet = new Set(obterIdsVisualizadosAdmin());
       const listaParaExibir = lerCadastrosDiretosDoStorage().filter(item => !ocultosSet.has(item.id));
 
       painelCadastrosPorteiroAdmin.classList.remove('hidden');
@@ -1670,9 +1705,13 @@
         const unidade = formatarAptoComBloco(item.apartamento, item.bloco);
         const nomeMaiusculo = String(item.nome || '').toLocaleUpperCase('pt-BR') || 'SEM NOME';
         const porteiroNome = item.autorizadoPor || 'Porteiro';
+        const jaVisualizado = visualizadosSet.has(item.id);
         const statusBadge = item.saiu
           ? `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Saída registrada</span>`
           : `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Ativo</span>`;
+        const vistoBadge = jaVisualizado
+          ? `<span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Visualizado</span>`
+          : '';
 
         return `
           <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -1682,17 +1721,28 @@
                 <strong class="text-slate-900">${escapeHTML(nomeMaiusculo)}</strong>
                 <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded-full">${escapeHTML(item.tipo || 'Acesso')}</span>
                 ${statusBadge}
+                ${vistoBadge}
               </div>
               <div class="text-xs text-slate-600">
                 <strong>Registrado por:</strong> ${escapeHTML(porteiroNome)} • <strong>Entrada:</strong> ${escapeHTML(formatarDataHoraRegistro(item.criadoEm))}
               </div>
             </div>
 
-            <button type="button" onclick="visualizarCadastroPorId('${item.id}')"
-              class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 shrink-0 shadow-sm">
-              <i class="fas fa-id-card"></i>
-              <span>Visualizar cadastro</span>
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="visualizarCadastroPorId('${item.id}')"
+                class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
+                <i class="fas fa-id-card"></i>
+                <span>Visualizar cadastro</span>
+              </button>
+
+              ${jaVisualizado ? `
+                <button type="button" onclick="excluirCadastroVisualizadoAdmin('${item.id}')"
+                  class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold px-3 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
+                  <i class="fas fa-trash-alt"></i>
+                  <span>Excluir</span>
+                </button>
+              ` : ''}
+            </div>
           </div>
         `;
       }).join('');
@@ -1966,7 +2016,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_OCULTOS_ADMIN_KEY) {
+      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_OCULTOS_ADMIN_KEY || e.key === PORTARIA_VISUALIZADOS_ADMIN_KEY) {
         renderizarAlertaAtivo();
         renderizarNotificacoesSinoAutorizacao();
         renderizarAutorizacoes();
@@ -2145,6 +2195,7 @@
     window.abrirModalCadastroAlerta = function() {
       if (!cadastroAlertaAtual) return;
       const item = cadastroAlertaAtual;
+      marcarCadastroComoVisualizadoAdmin(item.id);
       const blocoNorm = normalizarBlocoSelecionavel(item.bloco);
       const unidadeTexto = formatarAptoComBloco(item.apartamento, blocoNorm);
       const entradaFormatada = formatarDataHoraRegistro(item.criadoEm);
@@ -2177,6 +2228,7 @@
       `;
 
       modalDetalhesCadastroAdmin.classList.remove('hidden');
+      renderizarPainelCadastrosPorteiroAdmin();
     };
 
     window.fecharModalCadastroAlerta = function() {
@@ -2185,6 +2237,7 @@
 
     window.limparAlertaEFecharModal = function() {
       if (cadastroAlertaAtual && cadastroAlertaAtual.id) {
+        marcarCadastroComoVisualizadoAdmin(cadastroAlertaAtual.id);
         ocultarCadastroDaAdministracao(cadastroAlertaAtual.id);
       }
       fecharModalCadastroAlerta();
