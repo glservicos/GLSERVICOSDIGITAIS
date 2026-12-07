@@ -417,7 +417,7 @@
           <form id="formCadastroPessoa" class="space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
 
-              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO + CARRO/MOTO LADO A LADO, UBER E TÁXI EMBAIXO, BOTÕES PRESTADOR/VISITANTE + APARTAMENTO + BLOCO -->
+              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO + CARRO/MOTO LADO A LADO, UBER E TÁXI EMBAIXO, TIPO DE ACESSO + APARTAMENTO + BLOCO -->
               <div class="space-y-3">
                 <div class="space-y-2">
                   <div class="flex flex-wrap items-end gap-3">
@@ -457,21 +457,15 @@
                 </div>
 
                 <div class="flex flex-wrap items-end gap-2.5 pt-0.5">
-                  <div>
-                    <span class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                      Tipo de Acesso (opcional)
-                    </span>
-                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Tipo de Acesso">
-                      <button type="button" id="btnSeletorPrestador" onclick="alternarTipoAcessoSelecionado('Prestador de Serviço')" aria-pressed="false"
-                        class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition">
-                        Prestador
-                      </button>
-
-                      <button type="button" id="btnSeletorVisitante" onclick="alternarTipoAcessoSelecionado('Visitante')" aria-pressed="false"
-                        class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition">
-                        Visitante
-                      </button>
-                    </div>
+                  <div class="w-40 sm:w-44">
+                    <label for="tipoPessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                      Tipo de Acesso *
+                    </label>
+                    <select id="tipoPessoa" required
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                      <option value="Prestador de Serviço" selected>Prestador de Serviço</option>
+                      <option value="Visitante">Visitante</option>
+                    </select>
                   </div>
 
                   <div>
@@ -778,37 +772,6 @@
           </button>
         </div>
 
-        <!-- CADASTROS REGISTRADOS PELOS PORTEIROS (VISÍVEL NA TELA DA ADMINISTRAÇÃO) -->
-        <section id="painelCadastrosPorteiroAdmin" class="hidden bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-4 sm:p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
-                <i class="fas fa-user-check"></i>
-              </span>
-              <div>
-                <h2 class="text-base font-extrabold text-slate-900">Cadastros Registrados pelos Porteiros</h2>
-                <p class="text-xs text-slate-500">
-                  Exibe os cadastros feitos pelos porteiros com botão para visualizar os detalhes da pessoa.
-                </p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="renderizarPainelCadastrosPorteiroAdmin()"
-                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full transition cursor-pointer inline-flex items-center gap-1">
-                <i class="fas fa-rotate-right"></i>
-                <span>Atualizar</span>
-              </button>
-              <span id="resumoCadastrosPorteiroAdmin" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">
-                0 cadastros
-              </span>
-            </div>
-          </div>
-
-          <div id="listaCadastrosPorteiroAdmin" class="space-y-2.5">
-            <!-- Renderizado via JS -->
-          </div>
-        </section>
-
         <!-- PAINEL DE CONFIRMAÇÕES DE VISUALIZAÇÃO PARA A ADMINISTRAÇÃO (SÓ APARECE QUANDO HÁ VISUALIZAÇÃO) -->
         <section id="painelVisualizacoesAdmin" class="hidden bg-white rounded-2xl border-2 border-emerald-200 shadow-sm p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
@@ -885,7 +848,7 @@
                   </label>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <input type="text" id="aptoAutorizado" inputmode="numeric" pattern="[0-9]*" placeholder="Ex: 102"
+                  <input type="text" id="aptoAutorizado" placeholder="Ex: 102"
                     class="w-32 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
                   <select id="blocoAutorizado" aria-label="Bloco da autorização"
                     class="w-28 shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
@@ -979,7 +942,7 @@
                   </label>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <input type="text" id="aptoMoradorCad" inputmode="numeric" pattern="[0-9]*" required placeholder="Ex: 101"
+                  <input type="text" id="aptoMoradorCad" required placeholder="Ex: 101"
                     class="w-36 sm:w-40 px-3 py-2 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                   <select id="blocoMoradorCad" aria-label="Selecionar Bloco"
                     class="w-28 shrink-0 px-2.5 py-2 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
@@ -994,7 +957,7 @@
                   Nome do Morador *
                 </label>
                 <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do morador"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
             </div>
 
@@ -1003,7 +966,7 @@
                 <label for="numeroMoradorCad" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                   WhatsApp do Morador (com DDD) *
                 </label>
-                <input type="tel" id="numeroMoradorCad" inputmode="numeric" required placeholder="Ex: (11) 90000-0000"
+                <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 90000-0000"
                   class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
               </div>
 
@@ -1136,7 +1099,6 @@
     const STORAGE_KEY = 'portaria_encomendas_v1';
     const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
     const HISTORICO_CADASTROS_KEY = 'portaria_cadastros_historico_v1';
-    const PORTARIA_OCULTOS_ADMIN_KEY = 'portaria_cadastros_ocultos_admin_v1';
     const MORADORES_KEY = 'portaria_moradores_admin_v1';
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const ALERTA_ADMIN_KEY = 'portaria_alerta_ativo_admin_v1';
@@ -1147,7 +1109,6 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CADASTROS_KEY);
       localStorage.removeItem(HISTORICO_CADASTROS_KEY);
-      localStorage.removeItem(PORTARIA_OCULTOS_ADMIN_KEY);
       localStorage.removeItem(MORADORES_KEY);
       localStorage.removeItem(AUTORIZACOES_ADMIN_KEY);
       localStorage.removeItem(ALERTA_ADMIN_KEY);
@@ -1193,7 +1154,6 @@
     let horaRecebimentoAuto = '';
     let cadastroVinculadoId = null;
     let moradorSubstituirId = null;
-    let tipoAcessoSelecionado = '';
     let transporteSelecionado = '';
     let cadastroAlertaAtual = null;
 
@@ -1285,9 +1245,6 @@
     const btnLimparAutorizacao = document.getElementById('btnLimparAutorizacao');
     const avisoBloqueioAutorizacoes = document.getElementById('avisoBloqueioAutorizacoes');
     const listaAutorizacoesAdminEl = document.getElementById('listaAutorizacoesAdmin');
-    const painelCadastrosPorteiroAdmin = document.getElementById('painelCadastrosPorteiroAdmin');
-    const listaCadastrosPorteiroAdminEl = document.getElementById('listaCadastrosPorteiroAdmin');
-    const resumoCadastrosPorteiroAdminEl = document.getElementById('resumoCadastrosPorteiroAdmin');
     const painelVisualizacoesAdmin = document.getElementById('painelVisualizacoesAdmin');
     const listaVisualizacoesAdminEl = document.getElementById('listaVisualizacoesAdmin');
     const resumoVisualizacoesAdminEl = document.getElementById('resumoVisualizacoesAdmin');
@@ -1297,8 +1254,7 @@
     const avisoAutoPreenchimentoTexto = document.getElementById('avisoAutoPreenchimentoTexto');
     const btnDesvincularAuto = document.getElementById('btnDesvincularAuto');
     const documentoPessoaInput = document.getElementById('documentoPessoa');
-    const btnSeletorPrestador = document.getElementById('btnSeletorPrestador');
-    const btnSeletorVisitante = document.getElementById('btnSeletorVisitante');
+    const tipoPessoaInput = document.getElementById('tipoPessoa');
     const nomePessoaInput = document.getElementById('nomePessoa');
     const aptoCadastroInput = document.getElementById('aptoCadastro');
     const blocoCadastroInput = document.getElementById('blocoCadastro');
@@ -1368,39 +1324,6 @@
     forcarMaiusculaEmTempoReal(moradorInput);
     forcarMaiusculaEmTempoReal(remetenteOpcionalInput);
     forcarMaiusculaEmTempoReal(placaCadastroInput);
-    forcarMaiusculaEmTempoReal(nomeMoradorCadInput);
-    forcarMaiusculaEmTempoReal(nomeAutorizadoInput);
-    forcarMaiusculaEmTempoReal(placaAutorizadoInput);
-    forcarMaiusculaEmTempoReal(placaVeiculoMoradorInput);
-
-    function atualizarVisualSeletoresTipoAcesso() {
-      const prestadorAtivo = tipoAcessoSelecionado === 'Prestador de Serviço';
-      const visitanteAtivo = tipoAcessoSelecionado === 'Visitante';
-
-      btnSeletorPrestador.setAttribute('aria-pressed', String(prestadorAtivo));
-      btnSeletorVisitante.setAttribute('aria-pressed', String(visitanteAtivo));
-
-      if (prestadorAtivo) {
-        btnSeletorPrestador.className = 'px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-500 text-xs sm:text-sm font-extrabold text-white shadow-sm cursor-pointer select-none transition';
-      } else {
-        btnSeletorPrestador.className = 'px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition';
-      }
-
-      if (visitanteAtivo) {
-        btnSeletorVisitante.className = 'px-3 py-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-xs sm:text-sm font-extrabold text-white shadow-sm cursor-pointer select-none transition';
-      } else {
-        btnSeletorVisitante.className = 'px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition';
-      }
-    }
-
-    window.alternarTipoAcessoSelecionado = function(opcao) {
-      if (tipoAcessoSelecionado === opcao) {
-        tipoAcessoSelecionado = '';
-      } else {
-        tipoAcessoSelecionado = opcao;
-      }
-      atualizarVisualSeletoresTipoAcesso();
-    };
 
     function atualizarVisualSeletoresTransporte() {
       const uberAtivo = transporteSelecionado === 'Uber';
@@ -1777,111 +1700,6 @@
       trocarAba('autorizacoes');
     };
 
-    window.visualizarCadastroPorId = function(id) {
-      const base = sincronizarBaseCompleta();
-      const item = base.find(c => c.id === id);
-      if (!item) {
-        mostrarAlerta('Cadastro não encontrado.', 'aviso');
-        return;
-      }
-      cadastroAlertaAtual = item;
-      abrirModalCadastroAlerta();
-    };
-
-    function obterIdsOcultosAdmin() {
-      try {
-        const lista = JSON.parse(localStorage.getItem(PORTARIA_OCULTOS_ADMIN_KEY)) || [];
-        return Array.isArray(lista) ? lista : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function salvarIdsOcultosAdmin(ids) {
-      localStorage.setItem(PORTARIA_OCULTOS_ADMIN_KEY, JSON.stringify(Array.from(new Set(ids))));
-    }
-
-    function ocultarCadastroDaAdministracao(id) {
-      if (!id) return;
-      const atuais = obterIdsOcultosAdmin();
-      if (!atuais.includes(id)) {
-        atuais.push(id);
-        salvarIdsOcultosAdmin(atuais);
-      }
-    }
-
-    function ehCadastroDeAcessoOuPessoa(item) {
-      if (!item) return false;
-      if (item.tipo === 'Morador') return false;
-      const temDados = Boolean(
-        String(item.nome || '').trim() ||
-        String(item.documento || '').trim() ||
-        String(item.placa || '').trim() ||
-        String(item.carro || '').trim() ||
-        String(item.apartamento || '').trim()
-      );
-      return temDados;
-    }
-
-    window.renderizarPainelCadastrosPorteiroAdmin = function() {
-      const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
-      if (!ehAdmin) {
-        painelCadastrosPorteiroAdmin.classList.add('hidden');
-        listaCadastrosPorteiroAdminEl.innerHTML = '';
-        return;
-      }
-
-      const ocultosAdmin = new Set(obterIdsOcultosAdmin());
-
-      const cadastrosPorteiros = sincronizarBaseCompleta()
-        .filter(item => !ocultosAdmin.has(item.id) && ehCadastroDeAcessoOuPessoa(item));
-
-      painelCadastrosPorteiroAdmin.classList.remove('hidden');
-      resumoCadastrosPorteiroAdminEl.textContent = cadastrosPorteiros.length === 1
-        ? '1 cadastro'
-        : `${cadastrosPorteiros.length} cadastros`;
-
-      if (cadastrosPorteiros.length === 0) {
-        listaCadastrosPorteiroAdminEl.innerHTML = `
-          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs text-slate-500 text-center">
-            Nenhum cadastro pendente na visualização da Administração.
-          </div>
-        `;
-        return;
-      }
-
-      listaCadastrosPorteiroAdminEl.innerHTML = cadastrosPorteiros.slice(0, 20).map(item => {
-        const unidade = formatarAptoComBloco(item.apartamento, item.bloco);
-        const nomeMaiusculo = String(item.nome || '').toLocaleUpperCase('pt-BR') || 'SEM NOME';
-        const porteiroNome = item.autorizadoPor || 'Porteiro';
-        const statusBadge = item.saiu
-          ? `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Saída registrada</span>`
-          : `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Ativo</span>`;
-
-        return `
-          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="space-y-1 text-xs sm:text-sm">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
-                <strong class="text-slate-900">${escapeHTML(nomeMaiusculo)}</strong>
-                <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded-full">${escapeHTML(item.tipo || 'Acesso')}</span>
-                ${statusBadge}
-              </div>
-              <div class="text-xs text-slate-600">
-                <strong>Registrado por:</strong> ${escapeHTML(porteiroNome)} • <strong>Entrada:</strong> ${escapeHTML(formatarDataHoraRegistro(item.criadoEm))}
-              </div>
-            </div>
-
-            <button type="button" onclick="visualizarCadastroPorId('${item.id}')"
-              class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 shrink-0 shadow-sm">
-              <i class="fas fa-id-card"></i>
-              <span>Visualizar cadastro</span>
-            </button>
-          </div>
-        `;
-      }).join('');
-    };
-
     function renderizarPainelVisualizacoesAdmin(todasAutorizacoes) {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
       if (!ehAdmin) {
@@ -2024,7 +1842,6 @@
         badgeAbaAutorizacoes.classList.add('hidden');
       }
 
-      renderizarPainelCadastrosPorteiroAdmin();
       renderizarPainelVisualizacoesAdmin(todas);
 
       if (todas.length === 0) {
@@ -2103,12 +1920,12 @@
       }
 
       const funcao = funcaoAutorizacaoInput.value.trim() || 'Autorização';
-      const nome = nomeAutorizadoInput.value.trim().toLocaleUpperCase('pt-BR');
+      const nome = nomeAutorizadoInput.value.trim();
       const documento = docAutorizadoInput.value.trim();
       const apartamento = aptoAutorizadoInput.value.trim();
       const bloco = normalizarBlocoSelecionavel(blocoAutorizadoInput.value);
       const veiculo = veiculoAutorizadoInput.value.trim();
-      const placa = placaAutorizadoInput.value.trim().toLocaleUpperCase('pt-BR');
+      const placa = placaAutorizadoInput.value.trim().toUpperCase();
       const observacao = obsAutorizadoInput.value.trim();
 
       if (!nome) {
@@ -2153,7 +1970,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_OCULTOS_ADMIN_KEY) {
+      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY) {
         renderizarAlertaAtivo();
         renderizarNotificacoesSinoAutorizacao();
         renderizarAutorizacoes();
@@ -2222,7 +2039,7 @@
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
-        subtituloPerfilHeader.textContent = 'Administração • Tela principal de autorizações';
+        subtituloPerfilHeader.textContent = 'Administração • Alertas fixos e autorizações';
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
         btnSalvarMorador.disabled = false;
@@ -2249,7 +2066,7 @@
       renderizarNotificacoesSinoAutorizacao();
     }
 
-    function ativarSessao(chaveUsuario, forcarTelaPrincipal = true) {
+    function ativarSessao(chaveUsuario) {
       const conta = USUARIOS_PERMITIDOS[chaveUsuario];
       if (!conta) return;
       usuarioAtivo = { usuario: chaveUsuario, ...conta };
@@ -2261,11 +2078,7 @@
       telaLogin.classList.add('hidden');
       sistemaPrincipal.classList.remove('hidden');
       aplicarPermissoesPorPerfil();
-      if (conta.perfil === 'admin') {
-        trocarAba('autorizacoes');
-      } else if (forcarTelaPrincipal) {
-        trocarAba('portaria_acessos');
-      }
+      trocarAba(conta.perfil === 'admin' ? 'alertas' : 'portaria_acessos');
       renderizarAutorizacoes();
       renderizarAlertaAtivo();
       renderizarNotificacoesSinoAutorizacao();
@@ -2299,7 +2112,7 @@
       const pass = String(senhaLoginInput.value || '').trim();
 
       if (conta && conta.senha === pass) {
-        ativarSessao(chaveSelecionada, true);
+        ativarSessao(chaveSelecionada);
       } else {
         erroLogin.classList.remove('hidden');
         senhaLoginInput.focus();
@@ -2351,7 +2164,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-          <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(String(item.nome || '').toLocaleUpperCase('pt-BR') || 'Não informado')}</div>
+          <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(item.nome || 'Não informado')}</div>
           <div><strong class="text-slate-900">RG / CPF:</strong> ${escapeHTML(item.documento || 'Não informado')}</div>
           <div><strong class="text-slate-900">Tipo de Acesso:</strong> ${escapeHTML(item.tipo || 'Não informado')}</div>
           <div><strong class="text-slate-900">Autorizado / Registrado por:</strong> <span class="font-bold text-blue-700">${escapeHTML(item.autorizadoPor || 'Portaria')}</span></div>
@@ -2376,12 +2189,8 @@
     };
 
     window.limparAlertaEFecharModal = function() {
-      if (cadastroAlertaAtual && cadastroAlertaAtual.id) {
-        ocultarCadastroDaAdministracao(cadastroAlertaAtual.id);
-      }
       fecharModalCadastroAlerta();
       ocultarAlerta();
-      renderizarPainelCadastrosPorteiroAdmin();
     };
 
     modalDetalhesCadastroAdmin.addEventListener('click', (e) => {
@@ -2398,12 +2207,11 @@
 
     window.trocarAba = function(aba) {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
-      const abasAdmin = ['autorizacoes', 'alertas', 'encomendas', 'moradores'];
+      const abasAdmin = ['alertas', 'encomendas', 'autorizacoes', 'moradores'];
       const abasPorteiro = ['portaria_acessos', 'encomendas'];
-      const abaSolicitada = String(aba || '').trim();
       const abaPermitida = ehAdmin
-        ? (abasAdmin.includes(abaSolicitada) ? abaSolicitada : 'autorizacoes')
-        : (abasPorteiro.includes(abaSolicitada) ? abaSolicitada : 'portaria_acessos');
+        ? (abasAdmin.includes(aba) ? aba : 'alertas')
+        : (abasPorteiro.includes(aba) ? aba : 'portaria_acessos');
 
       abaAtual = abaPermitida;
       secaoAlertasAdmin.classList.add('hidden');
@@ -2794,7 +2602,6 @@
 
     function salvarCadastrosAtivos(lista) {
       localStorage.setItem(CADASTROS_KEY, JSON.stringify(lista));
-      renderizarPainelCadastrosPorteiroAdmin();
     }
 
     function obterHistoricoCadastros() {
@@ -2807,7 +2614,6 @@
 
     function salvarHistoricoCadastros(lista) {
       localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(lista));
-      renderizarPainelCadastrosPorteiroAdmin();
     }
 
     function sincronizarBaseCompleta() {
@@ -2835,9 +2641,8 @@
         });
       });
 
-      const listaCompleta = Array.from(mapaCombinado.values())
-        .sort((a, b) => new Date(b.criadoEm || 0) - new Date(a.criadoEm || 0));
-      localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(listaCompleta));
+      const listaCompleta = Array.from(mapaCombinado.values());
+      salvarHistoricoCadastros(listaCompleta);
       return listaCompleta;
     }
 
@@ -2852,15 +2657,11 @@
       cadastroVinculadoId = registro.id;
       if (registro.tipo === 'Uber' || registro.tipo === 'Táxi') {
         transporteSelecionado = registro.tipo;
-        tipoAcessoSelecionado = '';
-      } else if (registro.tipo === 'Visitante' || registro.tipo === 'Prestador de Serviço') {
-        tipoAcessoSelecionado = registro.tipo;
-        transporteSelecionado = '';
+        tipoPessoaInput.value = 'Prestador de Serviço';
       } else {
-        tipoAcessoSelecionado = '';
         transporteSelecionado = '';
+        tipoPessoaInput.value = registro.tipo === 'Visitante' ? 'Visitante' : 'Prestador de Serviço';
       }
-      atualizarVisualSeletoresTipoAcesso();
       atualizarVisualSeletoresTransporte();
       const nomeMaiusculo = String(registro.nome || '').toLocaleUpperCase('pt-BR');
       nomePessoaInput.value = nomeMaiusculo;
@@ -2926,10 +2727,7 @@
       if (tipo === 'Visitante') {
         return `<span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-user-check mr-1"></i>Visitante</span>`;
       }
-      if (tipo === 'Prestador de Serviço') {
-        return `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-tools mr-1"></i>Prestador</span>`;
-      }
-      return `<span class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-door-open mr-1"></i>${escapeHTML(tipo || 'Acesso')}</span>`;
+      return `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-tools mr-1"></i>Prestador de Serviço</span>`;
     }
 
     function renderizarCadastros() {
@@ -2938,7 +2736,6 @@
       const moradoresCadastrados = obterMoradores();
 
       contadorCadastrosEl.textContent = `${ativos.length} ${ativos.length === 1 ? 'ativo' : 'ativos'}`;
-      renderizarPainelCadastrosPorteiroAdmin();
 
       const statusFiltro = filtroStatusCadastroInput.value;
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
@@ -3180,10 +2977,9 @@
 
     function resetarFormCadastroPessoa() {
       formCadastroPessoa.reset();
+      tipoPessoaInput.value = 'Prestador de Serviço';
       blocoCadastroInput.value = 'Bloco A';
-      tipoAcessoSelecionado = '';
       transporteSelecionado = '';
-      atualizarVisualSeletoresTipoAcesso();
       atualizarVisualSeletoresTransporte();
       esconderAvisoAutoPreenchimento();
     }
@@ -3195,7 +2991,7 @@
 
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
-      const tipoFinal = tipoAcessoSelecionado || transporteSelecionado || 'Acesso';
+      const tipoFinal = transporteSelecionado ? transporteSelecionado : tipoPessoaInput.value;
       const nomeMaiusculo = nomePessoaInput.value.trim().toLocaleUpperCase('pt-BR');
 
       const dadosForm = {
@@ -3302,7 +3098,7 @@
         return;
       }
 
-      const nome = nomeMoradorCadInput.value.trim().toLocaleUpperCase('pt-BR');
+      const nome = nomeMoradorCadInput.value.trim();
       const numero = numeroMoradorCadInput.value.trim();
       const apartamento = aptoMoradorCadInput.value.trim();
       const bloco = normalizarBlocoSelecionavel(blocoMoradorCadInput.value);
@@ -3310,7 +3106,7 @@
       const possuiVeiculo = possuiVeiculoMoradorCheckbox.checked;
       const tipoVeiculo = possuiVeiculo ? tipoVeiculoMoradorSelect.value : '';
       const modeloVeiculo = possuiVeiculo ? modeloVeiculoMoradorInput.value.trim() : '';
-      const placaVeiculo = possuiVeiculo ? placaVeiculoMoradorInput.value.trim().toLocaleUpperCase('pt-BR') : '';
+      const placaVeiculo = possuiVeiculo ? placaVeiculoMoradorInput.value.trim().toUpperCase() : '';
       const observacao = obsMoradorCadInput.value.trim();
 
       if (!nome || !numero || !apartamento) {
@@ -3502,7 +3298,6 @@
 
     buscaMoradorInput.addEventListener('input', renderizarMoradores);
 
-    atualizarVisualSeletoresTipoAcesso();
     atualizarVisualSeletoresTransporte();
     popularSelectUsuariosLogin();
     resetarCapturaDataHora();
@@ -3515,7 +3310,7 @@
     } catch {}
 
     if (sessaoSalva && USUARIOS_PERMITIDOS[sessaoSalva]) {
-      ativarSessao(sessaoSalva, true);
+      ativarSessao(sessaoSalva);
     } else {
       atualizarEstadoAbasNavegacao(false);
       renderizarAutorizacoes();
