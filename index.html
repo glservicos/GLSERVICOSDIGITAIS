@@ -4,14 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portaria Digital — Encomendas e Cadastros</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     html { scroll-behavior: smooth; }
 
-    /* Fundo escuro temático de portaria com foco no login central */
     .fundo-login-escuro-portaria {
       position: relative;
       overflow: hidden;
@@ -22,7 +19,6 @@
         linear-gradient(160deg, #060b14 0%, #0d172a 55%, #080f1d 100%);
     }
 
-    /* Desfoque e escurecimento direcionado para manter o foco no centro */
     .camada-portaria-escura {
       filter: blur(2.2px);
       opacity: 0.45;
@@ -44,102 +40,46 @@
     }
 
     @keyframes moverPortariaA {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0) rotate(-2deg);
-      }
-      50% {
-        transform: translate3d(14px, -16px, 0) rotate(2deg);
-      }
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-2deg); }
+      50% { transform: translate3d(14px, -16px, 0) rotate(2deg); }
     }
 
     @keyframes moverPortariaB {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0) rotate(3deg);
-      }
-      50% {
-        transform: translate3d(-15px, 14px, 0) rotate(-3deg);
-      }
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(3deg); }
+      50% { transform: translate3d(-15px, 14px, 0) rotate(-3deg); }
     }
 
     @keyframes pulsoSinalPortaria {
-      0%, 100% {
-        transform: translate3d(0px, 0px, 0) scale(1);
-        opacity: 0.75;
-      }
-      50% {
-        transform: translate3d(8px, -8px, 0) scale(1.06);
-        opacity: 1;
-      }
+      0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate3d(8px, -8px, 0) scale(1.06); opacity: 1; }
     }
 
-    .anim-portaria-a {
-      animation: moverPortariaA 12s ease-in-out infinite;
-    }
-
-    .anim-portaria-b {
-      animation: moverPortariaB 14s ease-in-out infinite;
-    }
-
-    .anim-sinal-portaria {
-      animation: pulsoSinalPortaria 8s ease-in-out infinite;
-    }
+    .anim-portaria-a { animation: moverPortariaA 12s ease-in-out infinite; }
+    .anim-portaria-b { animation: moverPortariaB 14s ease-in-out infinite; }
+    .anim-sinal-portaria { animation: pulsoSinalPortaria 8s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-portaria-a,
-      .anim-portaria-b,
-      .anim-sinal-portaria {
-        animation: none;
-      }
+      .anim-portaria-a, .anim-portaria-b, .anim-sinal-portaria { animation: none; }
     }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- ========================================================== -->
-  <!-- TELA DE LOGIN (FUNDO ESCURO DE PORTARIA DESFOCADO + FOCO)  -->
-  <!-- ========================================================== -->
+  <!-- TELA DE LOGIN -->
   <div id="telaLogin" class="min-h-screen flex items-center justify-center fundo-login-escuro-portaria px-4 py-8">
-
-    <!-- Elementos visuais de portaria/condomínio em fundo escuro e desfocado -->
     <div aria-hidden="true" class="absolute inset-0 camada-portaria-escura">
-      <!-- Prédio / Condomínio -->
-      <div class="icone-portaria-escuro anim-portaria-a top-[8%] left-[7%] text-6xl sm:text-7xl text-blue-400/55">
-        <i class="fas fa-building"></i>
-      </div>
-      <!-- Escudo de segurança -->
-      <div class="icone-portaria-escuro anim-portaria-b top-[13%] right-[9%] text-5xl sm:text-6xl text-emerald-400/50">
-        <i class="fas fa-shield-halved"></i>
-      </div>
-      <!-- Porta / Acesso da portaria -->
-      <div class="icone-portaria-escuro anim-sinal-portaria top-[46%] left-[5%] text-5xl sm:text-6xl text-slate-300/45">
-        <i class="fas fa-door-open"></i>
-      </div>
-      <!-- Câmera de monitoramento -->
-      <div class="icone-portaria-escuro anim-portaria-b top-[50%] right-[7%] text-5xl sm:text-6xl text-blue-300/50">
-        <i class="fas fa-video"></i>
-      </div>
-      <!-- Encomendas / Entregas -->
-      <div class="icone-portaria-escuro anim-portaria-a bottom-[11%] left-[11%] text-5xl sm:text-6xl text-amber-300/45">
-        <i class="fas fa-box-open"></i>
-      </div>
-      <!-- Chaves de acesso -->
-      <div class="icone-portaria-escuro anim-portaria-b bottom-[11%] right-[12%] text-5xl sm:text-6xl text-emerald-300/45">
-        <i class="fas fa-key"></i>
-      </div>
-      <!-- Identificação / Cadastro -->
-      <div class="icone-portaria-escuro anim-sinal-portaria top-[23%] left-[26%] text-4xl sm:text-5xl text-slate-400/40 hidden sm:block">
-        <i class="fas fa-id-card"></i>
-      </div>
-      <!-- Interfone / Alerta -->
-      <div class="icone-portaria-escuro anim-portaria-a bottom-[23%] right-[26%] text-4xl sm:text-5xl text-blue-400/40 hidden sm:block">
-        <i class="fas fa-bell"></i>
-      </div>
+      <div class="icone-portaria-escuro anim-portaria-a top-[8%] left-[7%] text-6xl sm:text-7xl text-blue-400/55"><i class="fas fa-building"></i></div>
+      <div class="icone-portaria-escuro anim-portaria-b top-[13%] right-[9%] text-5xl sm:text-6xl text-emerald-400/50"><i class="fas fa-shield-halved"></i></div>
+      <div class="icone-portaria-escuro anim-sinal-portaria top-[46%] left-[5%] text-5xl sm:text-6xl text-slate-300/45"><i class="fas fa-door-open"></i></div>
+      <div class="icone-portaria-escuro anim-portaria-b top-[50%] right-[7%] text-5xl sm:text-6xl text-blue-300/50"><i class="fas fa-video"></i></div>
+      <div class="icone-portaria-escuro anim-portaria-a bottom-[11%] left-[11%] text-5xl sm:text-6xl text-amber-300/45"><i class="fas fa-box-open"></i></div>
+      <div class="icone-portaria-escuro anim-portaria-b bottom-[11%] right-[12%] text-5xl sm:text-6xl text-emerald-300/45"><i class="fas fa-key"></i></div>
+      <div class="icone-portaria-escuro anim-sinal-portaria top-[23%] left-[26%] text-4xl sm:text-5xl text-slate-400/40 hidden sm:block"><i class="fas fa-id-card"></i></div>
+      <div class="icone-portaria-escuro anim-portaria-a bottom-[23%] right-[26%] text-4xl sm:text-5xl text-blue-400/40 hidden sm:block"><i class="fas fa-bell"></i></div>
     </div>
 
-    <!-- Véu escuro de foco no centro -->
     <div aria-hidden="true" class="absolute inset-0 veu-foco-escuro pointer-events-none"></div>
 
-    <!-- Cartão principal de login em foco -->
     <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-200/90 ring-4 ring-blue-500/20 p-6 sm:p-8 space-y-5">
       <div class="text-center space-y-2">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-md">
@@ -181,12 +121,9 @@
     </div>
   </div>
 
-  <!-- ========================================================== -->
-  <!-- SISTEMA PRINCIPAL                                          -->
-  <!-- ========================================================== -->
+  <!-- SISTEMA PRINCIPAL -->
   <div id="sistemaPrincipal" class="hidden min-h-screen flex flex-col">
 
-    <!-- Header / Navbar -->
     <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md">
       <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center space-x-2.5">
@@ -200,7 +137,6 @@
         </div>
 
         <div class="flex items-center space-x-2 flex-wrap gap-y-1">
-          <!-- SININHO DE NOTIFICAÇÃO (EXCLUSIVO PARA AUTORIZAÇÕES) -->
           <div id="wrapperSinoNotificacao" class="relative hidden">
             <button type="button" id="btnSinoNotificacao" onclick="alternarPainelNotificacoes()" title="Notificações de autorizações"
               class="relative bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white w-9 h-9 rounded-full flex items-center justify-center transition cursor-pointer">
@@ -211,7 +147,6 @@
               </span>
             </button>
 
-            <!-- Dropdown de Notificações (Autorizações) -->
             <div id="painelNotificacoes"
               class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white text-slate-800 rounded-2xl shadow-2xl border-2 border-blue-300 z-50 overflow-hidden">
               <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
@@ -224,9 +159,7 @@
                 </span>
               </div>
 
-              <div id="listaNotificacoesPainel" class="max-h-80 overflow-y-auto divide-y divide-slate-100">
-                <!-- Renderizado via JS -->
-              </div>
+              <div id="listaNotificacoesPainel" class="max-h-80 overflow-y-auto divide-y divide-slate-100"></div>
             </div>
           </div>
 
@@ -250,7 +183,6 @@
         </div>
       </div>
 
-      <!-- Navegação entre Módulos -->
       <div id="barraAbasNavegacao" class="hidden bg-slate-950/80 border-t border-slate-800">
         <div class="max-w-6xl mx-auto px-4 flex gap-2 py-1.5 flex-wrap items-center justify-between">
           <div class="flex gap-2 flex-wrap">
@@ -292,10 +224,9 @@
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-3.5 space-y-4">
 
-      <!-- ALERTA FIXO NA TELA (criado e excluído SOMENTE pela Administração; fica fixo até apagar) -->
+      <!-- ALERTA FIXO NA TELA -->
       <div id="bannerAlertaAtivo"
         class="hidden sticky top-[98px] z-30 rounded-xl border-2 border-red-600 bg-red-600 text-white px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2 shadow-lg">
         <div class="flex items-center gap-2.5 flex-1 min-w-0">
@@ -318,7 +249,7 @@
         </div>
       </div>
 
-      <!-- Aviso de status / feedback -->
+      <!-- FAIXA DE AVISO / FEEDBACK -->
       <div id="alertaSistema" class="hidden rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2.5">
         <span id="alertaSistemaTexto" class="flex-1 min-w-0"></span>
         <div class="flex items-center gap-3 shrink-0">
@@ -331,9 +262,7 @@
         </div>
       </div>
 
-      <!-- ========================================================== -->
-      <!-- MÓDULO DE ALERTAS (EXCLUSIVO DA ADMINISTRAÇÃO)             -->
-      <!-- ========================================================== -->
+      <!-- MÓDULO ALERTAS ADMIN -->
       <div id="secaoAlertasAdmin" class="hidden max-w-4xl mx-auto space-y-5">
         <div class="bg-white rounded-2xl border-2 border-red-200 shadow-sm p-5 sm:p-6 space-y-4">
           <div class="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
@@ -341,7 +270,7 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-red-700">Área de Alertas • Exclusivo da Administração</span>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Criar e Excluir Alerta Fixo da Portaria</h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Diferente de autorizações: o alerta criado aqui fica <strong>fixo</strong> na tela do porteiro até ser excluído pela Administração.
+                O alerta criado aqui fica <strong>fixo</strong> na tela do porteiro até ser excluído pela Administração.
               </p>
             </div>
           </div>
@@ -377,12 +306,8 @@
         </div>
       </div>
 
-      <!-- ========================================================== -->
-      <!-- MÓDULO 2: VISITANTES E PRESTADORES (+ ENCOMENDAS NO FLUXO) -->
-      <!-- ========================================================== -->
+      <!-- MÓDULO VISITANTES E PRESTADORES -->
       <div id="secaoPortariaAcessos" class="space-y-5">
-
-        <!-- 1. FORMULÁRIO DE CADASTRO PRINCIPAL NO TOPO -->
         <section class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
             <div class="flex items-center gap-2.5">
@@ -390,23 +315,20 @@
                 <i class="fas fa-user-plus"></i>
               </div>
               <div>
-                <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
                   Cadastro de Visitante / Prestador de Serviço
-                </h1>
+                </h2>
                 <p id="subtituloPrincipal" class="text-xs text-slate-500">
                   Preencha o cadastro abaixo para liberar o acesso.
                 </p>
               </div>
             </div>
 
-            <div class="flex items-center gap-3">
-              <button type="button" id="btnLimparCadastro" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
-                Limpar campos
-              </button>
-            </div>
+            <button type="button" id="btnLimparCadastro" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
+              Limpar campos
+            </button>
           </div>
 
-          <!-- Aviso de preenchimento automático do histórico -->
           <div id="avisoAutoPreenchimento" class="hidden mb-3 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900 flex items-center justify-between gap-2">
             <span id="avisoAutoPreenchimentoTexto" class="font-medium"></span>
             <button type="button" id="btnDesvincularAuto" class="text-[11px] font-bold underline text-blue-700 hover:text-blue-900 shrink-0">
@@ -416,8 +338,6 @@
 
           <form id="formCadastroPessoa" class="space-y-3.5">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-
-              <!-- COLUNA ESQUERDA: PLACA DO VEÍCULO + CARRO/MOTO LADO A LADO, UBER E TÁXI EMBAIXO, TIPO DE ACESSO + APARTAMENTO + BLOCO -->
               <div class="space-y-3">
                 <div class="space-y-2">
                   <div class="flex flex-wrap items-end gap-3">
@@ -438,7 +358,6 @@
                     </div>
                   </div>
 
-                  <!-- BOTÕES UBER E TÁXI EMBAIXO DA PLACA E DO CARRO / MOTO -->
                   <div class="flex flex-wrap items-center gap-2 pt-0.5">
                     <button type="button" id="btnSeletorUber" onclick="alternarTransporteSelecionado('Uber')" aria-pressed="false"
                       class="px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition">
@@ -457,15 +376,21 @@
                 </div>
 
                 <div class="flex flex-wrap items-end gap-2.5 pt-0.5">
-                  <div class="w-40 sm:w-44">
-                    <label for="tipoPessoa" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                      Tipo de Acesso *
-                    </label>
-                    <select id="tipoPessoa" required
-                      class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
-                      <option value="Prestador de Serviço" selected>Prestador de Serviço</option>
-                      <option value="Visitante">Visitante</option>
-                    </select>
+                  <div>
+                    <span class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                      Tipo de Acesso (opcional)
+                    </span>
+                    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Tipo de Acesso">
+                      <button type="button" id="btnSeletorPrestador" onclick="alternarTipoAcessoSelecionado('Prestador de Serviço')" aria-pressed="false"
+                        class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition">
+                        Prestador
+                      </button>
+
+                      <button type="button" id="btnSeletorVisitante" onclick="alternarTipoAcessoSelecionado('Visitante')" aria-pressed="false"
+                        class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition">
+                        Visitante
+                      </button>
+                    </div>
                   </div>
 
                   <div>
@@ -489,7 +414,6 @@
                 </div>
               </div>
 
-              <!-- COLUNA DIREITA COM BARRAS AJUSTADAS AO TAMANHO DO CONTEÚDO: 1º RG OU CPF, 2º NOME COMPLETO, 3º OBSERVAÇÃO / EMPRESA (OPCIONAL) -->
               <div class="space-y-3">
                 <div>
                   <label for="documentoPessoa" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
@@ -515,7 +439,6 @@
                     class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
                 </div>
               </div>
-
             </div>
 
             <button type="submit" id="btnSalvarEntrada"
@@ -526,7 +449,6 @@
           </form>
         </section>
 
-        <!-- 2. ENTRADAS, SAÍDAS E HISTÓRICO ABAIXO -->
         <section class="space-y-3">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col gap-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -551,15 +473,10 @@
 
           <div id="listaCadastros" class="space-y-3"></div>
         </section>
-
       </div>
 
-      <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS (COMPACTO, DESLOCADO E COM EXTRA)    -->
-      <!-- ========================================================== -->
+      <!-- MÓDULO ENCOMENDAS -->
       <div id="secaoEncomendas" class="hidden space-y-5">
-
-        <!-- Formulário Compacto no Topo -->
         <section id="painelCadastroEncomendaPorteiro" class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3">
             <div class="flex items-center gap-2.5">
@@ -581,15 +498,12 @@
             </button>
           </div>
 
-          <!-- Aviso de morador cadastrado selecionado -->
           <div id="avisoMoradorEncontrado" class="hidden mb-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 px-3 py-1.5 text-xs font-medium">
             <span id="avisoMoradorEncontradoTexto"></span>
           </div>
 
           <form id="formEncomenda" class="space-y-3">
             <div class="flex flex-col sm:flex-row flex-wrap items-start gap-4 sm:gap-6">
-
-              <!-- COLUNA ESQUERDA: SELEÇÃO COMPACTA + APARTAMENTO E BLOCO LADO A LADO -->
               <div class="space-y-2.5 shrink-0">
                 <div>
                   <label for="selecaoMoradorWhats" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
@@ -623,7 +537,6 @@
                 </div>
               </div>
 
-              <!-- COLUNA DESLOCADA MAIS PARA A ESQUERDA: NOME DO MORADOR, REMETENTE (SELEÇÃO RÁPIDA) E CAIXINHA OPCIONAL EMBAIXO -->
               <div class="space-y-2 sm:-ml-2 shrink-0">
                 <div>
                   <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-0.5">
@@ -640,7 +553,6 @@
                   <select id="remetenteSelect"
                     class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold text-slate-800 cursor-pointer">
                     <option value="">Selecione o remetente...</option>
-
                     <optgroup label="E-commerce & Plataformas">
                       <option value="Mercado Livre">Mercado Livre</option>
                       <option value="Shopee">Shopee</option>
@@ -653,7 +565,6 @@
                       <option value="Magalu">Magalu</option>
                       <option value="OLX">OLX</option>
                     </optgroup>
-
                     <optgroup label="Lojas & Varejo">
                       <option value="Zara">Zara</option>
                       <option value="Casas Bahia">Casas Bahia</option>
@@ -669,7 +580,6 @@
                       <option value="Kalunga">Kalunga</option>
                       <option value="Droga Raia / Drogasil">Droga Raia / Drogasil</option>
                     </optgroup>
-
                     <optgroup label="Mercados & Supermercados">
                       <option value="Supermercado Mambo">Supermercado Mambo</option>
                       <option value="Carrefour">Carrefour</option>
@@ -681,7 +591,6 @@
                       <option value="Hirota">Hirota</option>
                       <option value="St Marche">St Marche</option>
                     </optgroup>
-
                     <optgroup label="Delivery, Lanches, Comida & Restaurantes">
                       <option value="iFood">iFood</option>
                       <option value="Rappi">Rappi</option>
@@ -695,7 +604,6 @@
                       <option value="Subway">Subway</option>
                       <option value="Restaurante / Lanchonete">Restaurante / Lanchonete</option>
                     </optgroup>
-
                     <optgroup label="Outros">
                       <option value="Correios">Correios</option>
                       <option value="Transportadora">Transportadora</option>
@@ -712,13 +620,10 @@
                     class="w-56 sm:w-64 px-3 py-1.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm uppercase">
                 </div>
               </div>
-
             </div>
 
-            <!-- Número interno do morador (oculto na tela do porteiro) -->
             <input type="hidden" id="whatsapp" value="">
 
-            <!-- Opção de abrir WhatsApp automaticamente -->
             <div class="flex items-center space-x-2 pt-0.5">
               <input type="checkbox" id="abrirWhatsAuto" checked
                 class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer">
@@ -727,7 +632,6 @@
               </label>
             </div>
 
-            <!-- Botão Compacto Registrar e Enviar WhatsApp -->
             <div class="flex flex-wrap items-center gap-3 pt-0.5">
               <button type="submit" id="btnRegistrarEncomenda"
                 class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-5 rounded-xl shadow-sm transition duration-200 inline-flex items-center space-x-2 text-sm cursor-pointer">
@@ -738,7 +642,6 @@
           </form>
         </section>
 
-        <!-- Lista / Pesquisa de Encomendas Abaixo -->
         <section id="painelListaEncomendas" class="space-y-3">
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
@@ -752,19 +655,12 @@
             </div>
           </div>
 
-          <!-- Container dos Cards -->
-          <div id="listaEncomendas" class="space-y-3">
-            <!-- Renderizado via JavaScript -->
-          </div>
+          <div id="listaEncomendas" class="space-y-3"></div>
         </section>
-
       </div>
 
-      <!-- ========================================================== -->
-      <!-- MÓDULO 3: AUTORIZAÇÕES (PARTE SEPARADA)                    -->
-      <!-- ========================================================== -->
+      <!-- MÓDULO AUTORIZAÇÕES -->
       <div id="secaoAutorizacoes" class="hidden max-w-4xl mx-auto space-y-5">
-
         <div id="avisoBloqueioAutorizacoes" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-3.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
           <span>Enviar novas autorizações é exclusivo da <strong>Administração</strong>. Aqui na portaria você visualiza as autorizações e faz o cadastro manual na aba <strong>Visitantes e Prestadores</strong>.</span>
           <button type="button" onclick="sairDoSistema()" class="bg-amber-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
@@ -772,7 +668,36 @@
           </button>
         </div>
 
-        <!-- PAINEL DE CONFIRMAÇÕES DE VISUALIZAÇÃO PARA A ADMINISTRAÇÃO (SÓ APARECE QUANDO HÁ VISUALIZAÇÃO) -->
+        <!-- CADASTROS REGISTRADOS PELOS PORTEIROS -->
+        <section id="painelCadastrosPorteiroAdmin" class="hidden bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <i class="fas fa-user-check"></i>
+              </span>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Cadastros Registrados pelos Porteiros</h2>
+                <p class="text-xs text-slate-500">
+                  Exibe os cadastros feitos pelos porteiros com botão para visualizar os detalhes da pessoa.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="renderizarPainelCadastrosPorteiroAdmin()"
+                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-2.5 py-1 rounded-full transition cursor-pointer inline-flex items-center gap-1">
+                <i class="fas fa-rotate-right"></i>
+                <span>Atualizar</span>
+              </button>
+              <span id="resumoCadastrosPorteiroAdmin" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">
+                0 cadastros
+              </span>
+            </div>
+          </div>
+
+          <div id="listaCadastrosPorteiroAdmin" class="space-y-2.5"></div>
+        </section>
+
+        <!-- PAINEL DE CONFIRMAÇÕES DE VISUALIZAÇÃO -->
         <section id="painelVisualizacoesAdmin" class="hidden bg-white rounded-2xl border-2 border-emerald-200 shadow-sm p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
             <div class="flex items-center gap-2">
@@ -791,9 +716,7 @@
             </span>
           </div>
 
-          <div id="listaVisualizacoesAdmin" class="space-y-2.5">
-            <!-- Renderizado via JS -->
-          </div>
+          <div id="listaVisualizacoesAdmin" class="space-y-2.5"></div>
         </section>
 
         <div class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-5 sm:p-6 space-y-4">
@@ -848,7 +771,7 @@
                   </label>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <input type="text" id="aptoAutorizado" placeholder="Ex: 102"
+                  <input type="text" id="aptoAutorizado" inputmode="numeric" pattern="[0-9]*" placeholder="Ex: 102"
                     class="w-32 px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
                   <select id="blocoAutorizado" aria-label="Bloco da autorização"
                     class="w-28 shrink-0 px-2.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800">
@@ -890,20 +813,15 @@
             </button>
           </form>
 
-          <!-- Lista de Autorizações Enviadas -->
           <div class="pt-3 border-t border-slate-100 space-y-2">
             <h3 class="text-sm font-bold text-slate-800">Autorizações Enviadas (Zelador Francisco)</h3>
             <div id="listaAutorizacoesAdmin" class="divide-y divide-slate-100"></div>
           </div>
         </div>
-
       </div>
 
-      <!-- ========================================================== -->
-      <!-- MÓDULO 4: MORADORES (PARTE SEPARADA)                        -->
-      <!-- ========================================================== -->
+      <!-- MÓDULO MORADORES -->
       <div id="secaoMoradores" class="hidden max-w-4xl mx-auto space-y-5">
-
         <div id="avisoBloqueioMorador" class="hidden rounded-2xl border border-amber-300 bg-amber-50 text-amber-900 p-3.5 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
           <span>Cadastrar ou alterar moradores e WhatsApps é exclusivo da <strong>Administração</strong>.</span>
           <button type="button" onclick="sairDoSistema()" class="bg-amber-900 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
@@ -942,7 +860,7 @@
                   </label>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <input type="text" id="aptoMoradorCad" required placeholder="Ex: 101"
+                  <input type="text" id="aptoMoradorCad" inputmode="numeric" pattern="[0-9]*" required placeholder="Ex: 101"
                     class="w-36 sm:w-40 px-3 py-2 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                   <select id="blocoMoradorCad" aria-label="Selecionar Bloco"
                     class="w-28 shrink-0 px-2.5 py-2 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold text-slate-800">
@@ -957,7 +875,7 @@
                   Nome do Morador *
                 </label>
                 <input type="text" id="nomeMoradorCad" required placeholder="Digite o nome do morador"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm uppercase">
               </div>
             </div>
 
@@ -966,7 +884,7 @@
                 <label for="numeroMoradorCad" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                   WhatsApp do Morador (com DDD) *
                 </label>
-                <input type="tel" id="numeroMoradorCad" required placeholder="Ex: (11) 90000-0000"
+                <input type="tel" id="numeroMoradorCad" inputmode="numeric" required placeholder="Ex: (11) 90000-0000"
                   class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
               </div>
 
@@ -979,7 +897,6 @@
               </div>
             </div>
 
-            <!-- OPÇÃO DE MARCAR SE O MORADOR TEM VEÍCULO (CARRO / MOTO) -->
             <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
               <label class="flex items-center space-x-2 text-xs sm:text-sm font-bold text-slate-800 cursor-pointer select-none">
                 <input type="checkbox" id="possuiVeiculoMorador"
@@ -1046,12 +963,11 @@
 
           <div id="listaMoradores" class="divide-y divide-slate-100"></div>
         </div>
-
       </div>
 
     </main>
 
-    <!-- MODAL DE DETALHES DO CADASTRO PARA A ADMINISTRAÇÃO -->
+    <!-- MODAL DE DETALHES DO CADASTRO -->
     <div id="modalDetalhesCadastroAdmin"
       class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
       <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border-2 border-blue-200 overflow-hidden">
@@ -1066,9 +982,7 @@
           </button>
         </div>
 
-        <div id="conteudoModalCadastroAdmin" class="p-5 space-y-3 text-sm text-slate-700">
-          <!-- Renderizado via JS -->
-        </div>
+        <div id="conteudoModalCadastroAdmin" class="p-5 space-y-3 text-sm text-slate-700"></div>
 
         <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
           <button type="button" onclick="limparAlertaEFecharModal()"
@@ -1084,7 +998,6 @@
       </div>
     </div>
 
-    <!-- Rodapé -->
     <footer class="bg-slate-950 text-slate-400 py-4 px-4 border-t border-slate-800 text-center text-xs mt-8">
       <div class="max-w-6xl mx-auto space-y-0.5">
         <p class="font-semibold text-slate-300">Portaria Digital — Encomendas e Cadastros</p>
@@ -1094,11 +1007,11 @@
 
   </div>
 
-  <!-- Script de Funcionamento -->
   <script>
     const STORAGE_KEY = 'portaria_encomendas_v1';
     const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
     const HISTORICO_CADASTROS_KEY = 'portaria_cadastros_historico_v1';
+    const PORTARIA_OCULTOS_ADMIN_KEY = 'portaria_cadastros_ocultos_admin_v1';
     const MORADORES_KEY = 'portaria_moradores_admin_v1';
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const ALERTA_ADMIN_KEY = 'portaria_alerta_ativo_admin_v1';
@@ -1109,6 +1022,7 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(CADASTROS_KEY);
       localStorage.removeItem(HISTORICO_CADASTROS_KEY);
+      localStorage.removeItem(PORTARIA_OCULTOS_ADMIN_KEY);
       localStorage.removeItem(MORADORES_KEY);
       localStorage.removeItem(AUTORIZACOES_ADMIN_KEY);
       localStorage.removeItem(ALERTA_ADMIN_KEY);
@@ -1154,6 +1068,7 @@
     let horaRecebimentoAuto = '';
     let cadastroVinculadoId = null;
     let moradorSubstituirId = null;
+    let tipoAcessoSelecionado = '';
     let transporteSelecionado = '';
     let cadastroAlertaAtual = null;
 
@@ -1223,7 +1138,6 @@
     const remetenteSelect = document.getElementById('remetenteSelect');
     const remetenteOpcionalInput = document.getElementById('remetenteOpcional');
     const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
-    const btnRegistrarEncomenda = document.getElementById('btnRegistrarEncomenda');
 
     const btnLimparForm = document.getElementById('btnLimparForm');
     const listaEncomendasEl = document.getElementById('listaEncomendas');
@@ -1245,6 +1159,9 @@
     const btnLimparAutorizacao = document.getElementById('btnLimparAutorizacao');
     const avisoBloqueioAutorizacoes = document.getElementById('avisoBloqueioAutorizacoes');
     const listaAutorizacoesAdminEl = document.getElementById('listaAutorizacoesAdmin');
+    const painelCadastrosPorteiroAdmin = document.getElementById('painelCadastrosPorteiroAdmin');
+    const listaCadastrosPorteiroAdminEl = document.getElementById('listaCadastrosPorteiroAdmin');
+    const resumoCadastrosPorteiroAdminEl = document.getElementById('resumoCadastrosPorteiroAdmin');
     const painelVisualizacoesAdmin = document.getElementById('painelVisualizacoesAdmin');
     const listaVisualizacoesAdminEl = document.getElementById('listaVisualizacoesAdmin');
     const resumoVisualizacoesAdminEl = document.getElementById('resumoVisualizacoesAdmin');
@@ -1254,7 +1171,8 @@
     const avisoAutoPreenchimentoTexto = document.getElementById('avisoAutoPreenchimentoTexto');
     const btnDesvincularAuto = document.getElementById('btnDesvincularAuto');
     const documentoPessoaInput = document.getElementById('documentoPessoa');
-    const tipoPessoaInput = document.getElementById('tipoPessoa');
+    const btnSeletorPrestador = document.getElementById('btnSeletorPrestador');
+    const btnSeletorVisitante = document.getElementById('btnSeletorVisitante');
     const nomePessoaInput = document.getElementById('nomePessoa');
     const aptoCadastroInput = document.getElementById('aptoCadastro');
     const blocoCadastroInput = document.getElementById('blocoCadastro');
@@ -1263,7 +1181,6 @@
     const carroCadastroInput = document.getElementById('carroCadastro');
     const placaCadastroInput = document.getElementById('placaCadastro');
     const obsCadastroInput = document.getElementById('obsCadastro');
-    const btnSalvarEntrada = document.getElementById('btnSalvarEntrada');
     const btnLimparCadastro = document.getElementById('btnLimparCadastro');
     const filtroStatusCadastroInput = document.getElementById('filtroStatusCadastro');
     const buscaCadastroInput = document.getElementById('buscaCadastro');
@@ -1309,9 +1226,7 @@
           const fim = inputEl.selectionEnd;
           inputEl.value = maiusculo;
           if (typeof inicio === 'number' && typeof fim === 'number') {
-            try {
-              inputEl.setSelectionRange(inicio, fim);
-            } catch {}
+            try { inputEl.setSelectionRange(inicio, fim); } catch {}
           }
         }
       };
@@ -1324,6 +1239,31 @@
     forcarMaiusculaEmTempoReal(moradorInput);
     forcarMaiusculaEmTempoReal(remetenteOpcionalInput);
     forcarMaiusculaEmTempoReal(placaCadastroInput);
+    forcarMaiusculaEmTempoReal(nomeMoradorCadInput);
+    forcarMaiusculaEmTempoReal(nomeAutorizadoInput);
+    forcarMaiusculaEmTempoReal(placaAutorizadoInput);
+    forcarMaiusculaEmTempoReal(placaVeiculoMoradorInput);
+
+    function atualizarVisualSeletoresTipoAcesso() {
+      const prestadorAtivo = tipoAcessoSelecionado === 'Prestador de Serviço';
+      const visitanteAtivo = tipoAcessoSelecionado === 'Visitante';
+
+      btnSeletorPrestador.setAttribute('aria-pressed', String(prestadorAtivo));
+      btnSeletorVisitante.setAttribute('aria-pressed', String(visitanteAtivo));
+
+      btnSeletorPrestador.className = prestadorAtivo
+        ? 'px-3 py-2 rounded-xl border-2 border-amber-500 bg-amber-500 text-xs sm:text-sm font-extrabold text-white shadow-sm cursor-pointer select-none transition'
+        : 'px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition';
+
+      btnSeletorVisitante.className = visitanteAtivo
+        ? 'px-3 py-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-xs sm:text-sm font-extrabold text-white shadow-sm cursor-pointer select-none transition'
+        : 'px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer select-none transition';
+    }
+
+    window.alternarTipoAcessoSelecionado = function(opcao) {
+      tipoAcessoSelecionado = (tipoAcessoSelecionado === opcao) ? '' : opcao;
+      atualizarVisualSeletoresTipoAcesso();
+    };
 
     function atualizarVisualSeletoresTransporte() {
       const uberAtivo = transporteSelecionado === 'Uber';
@@ -1332,25 +1272,17 @@
       btnSeletorUber.setAttribute('aria-pressed', String(uberAtivo));
       btnSeletorTaxi.setAttribute('aria-pressed', String(taxiAtivo));
 
-      if (uberAtivo) {
-        btnSeletorUber.className = 'px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-blue-600 text-xs font-extrabold text-white shadow-sm cursor-pointer select-none transition';
-      } else {
-        btnSeletorUber.className = 'px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition';
-      }
+      btnSeletorUber.className = uberAtivo
+        ? 'px-3 py-1.5 rounded-lg border-2 border-blue-600 bg-blue-600 text-xs font-extrabold text-white shadow-sm cursor-pointer select-none transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition';
 
-      if (taxiAtivo) {
-        btnSeletorTaxi.className = 'px-3 py-1.5 rounded-lg border-2 border-amber-500 bg-amber-400 text-xs font-extrabold text-slate-950 shadow-sm cursor-pointer select-none transition';
-      } else {
-        btnSeletorTaxi.className = 'px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition';
-      }
+      btnSeletorTaxi.className = taxiAtivo
+        ? 'px-3 py-1.5 rounded-lg border-2 border-amber-500 bg-amber-400 text-xs font-extrabold text-slate-950 shadow-sm cursor-pointer select-none transition'
+        : 'px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer select-none transition';
     }
 
     window.alternarTransporteSelecionado = function(opcao) {
-      if (transporteSelecionado === opcao) {
-        transporteSelecionado = '';
-      } else {
-        transporteSelecionado = opcao;
-      }
+      transporteSelecionado = (transporteSelecionado === opcao) ? '' : opcao;
       atualizarVisualSeletoresTransporte();
     };
 
@@ -1440,15 +1372,8 @@
       return usuarioAtivo ? usuarioAtivo.usuario : '';
     }
 
-    /* ========================================================== */
-    /* ALERTAS (SOMENTE ADMINISTRAÇÃO CRIA E EXCLUI; FIXO ATÉ APAGAR) */
-    /* ========================================================== */
     function obterAlertaAtivoAdmin() {
-      try {
-        return JSON.parse(localStorage.getItem(ALERTA_ADMIN_KEY)) || null;
-      } catch {
-        return null;
-      }
+      try { return JSON.parse(localStorage.getItem(ALERTA_ADMIN_KEY)) || null; } catch { return null; }
     }
 
     function salvarAlertaAtivoAdmin(alertaObj) {
@@ -1543,15 +1468,8 @@
       }
     });
 
-    /* ========================================================== */
-    /* AUTORIZAÇÕES E NOTIFICAÇÕES NO SININHO (SÓ AUTORIZAÇÃO)    */
-    /* ========================================================== */
     function obterAutorizacoesAdmin() {
-      try {
-        return JSON.parse(localStorage.getItem(AUTORIZACOES_ADMIN_KEY)) || [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(AUTORIZACOES_ADMIN_KEY)) || []; } catch { return []; }
     }
 
     function normalizarDetalhesVisualizacao(aut) {
@@ -1614,11 +1532,7 @@
         const jaViu = detalhes.some(v => v.usuario === user);
 
         if (!jaViu) {
-          detalhes.push({
-            usuario: user,
-            nomePorteiro,
-            visualizadoEm: agoraISO
-          });
+          detalhes.push({ usuario: user, nomePorteiro, visualizadoEm: agoraISO });
           alterou = true;
         }
 
@@ -1637,44 +1551,6 @@
       }
       return alterou;
     }
-
-    window.marcarAutorizacaoComoVista = function(id) {
-      if (usuarioAtivo && usuarioAtivo.perfil === 'porteiro') {
-        registrarCliqueVisualizacaoPorteiro(id, false);
-      }
-    };
-
-    window.limparAutorizacaoPorteiro = function(id) {
-      const agoraISO = new Date().toISOString();
-      const nomePorteiro = nomeOperadorAtual();
-
-      const atualizadas = obterAutorizacoesAdmin().map(aut => {
-        if (aut.id !== id) return aut;
-        const detalhes = normalizarDetalhesVisualizacao(aut);
-
-        if (usuarioAtivo && usuarioAtivo.perfil === 'porteiro') {
-          const user = chaveUsuarioAtual();
-          if (!detalhes.some(v => v.usuario === user)) {
-            detalhes.push({
-              usuario: user,
-              nomePorteiro,
-              visualizadoEm: agoraISO
-            });
-          }
-        }
-
-        return {
-          ...aut,
-          vistaPor: detalhes.map(v => v.usuario),
-          detalhesVisualizacao: detalhes,
-          status: 'concluida',
-          concluidaEm: agoraISO
-        };
-      });
-
-      salvarAutorizacoesAdmin(atualizadas);
-      mostrarAlerta('Autorização limpa da lista. Faça o cadastro manualmente na aba Visitantes e Prestadores.', 'sucesso');
-    };
 
     window.concluirAutorizacaoAdmin = function(id) {
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') return;
@@ -1698,6 +1574,128 @@
       }
       painelNotificacoes.classList.add('hidden');
       trocarAba('autorizacoes');
+    };
+
+    function obterIdsOcultosAdmin() {
+      try {
+        const lista = JSON.parse(localStorage.getItem(PORTARIA_OCULTOS_ADMIN_KEY)) || [];
+        return Array.isArray(lista) ? lista : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function salvarIdsOcultosAdmin(ids) {
+      localStorage.setItem(PORTARIA_OCULTOS_ADMIN_KEY, JSON.stringify(Array.from(new Set(ids))));
+    }
+
+    function ocultarCadastroDaAdministracao(id) {
+      if (!id) return;
+      const atuais = obterIdsOcultosAdmin();
+      if (!atuais.includes(id)) {
+        atuais.push(id);
+        salvarIdsOcultosAdmin(atuais);
+      }
+    }
+
+    function lerCadastrosDiretosDoStorage() {
+      let ativosDireto = [];
+      let histDireto = [];
+      try { ativosDireto = JSON.parse(localStorage.getItem(CADASTROS_KEY)) || []; } catch {}
+      try { histDireto = JSON.parse(localStorage.getItem(HISTORICO_CADASTROS_KEY)) || []; } catch {}
+      if (!Array.isArray(ativosDireto)) ativosDireto = [];
+      if (!Array.isArray(histDireto)) histDireto = [];
+
+      const idsAtivos = new Set(ativosDireto.filter(i => i && i.id && i.tipo !== 'Morador').map(i => i.id));
+      const mapa = new Map();
+
+      histDireto.forEach(item => {
+        if (!item || !item.id || item.tipo === 'Morador') return;
+        mapa.set(item.id, {
+          ...item,
+          saiu: idsAtivos.has(item.id) ? false : (item.saiu === true || Boolean(item.saidaEm))
+        });
+      });
+
+      ativosDireto.forEach(item => {
+        if (!item || !item.id || item.tipo === 'Morador') return;
+        const anterior = mapa.get(item.id) || {};
+        mapa.set(item.id, {
+          ...anterior,
+          ...item,
+          saiu: false
+        });
+      });
+
+      return Array.from(mapa.values()).sort((a, b) => new Date(b.criadoEm || 0) - new Date(a.criadoEm || 0));
+    }
+
+    window.visualizarCadastroPorId = function(id) {
+      const todos = lerCadastrosDiretosDoStorage();
+      const item = todos.find(c => c.id === id);
+      if (!item) {
+        mostrarAlerta('Cadastro não encontrado.', 'aviso');
+        return;
+      }
+      cadastroAlertaAtual = item;
+      abrirModalCadastroAlerta();
+    };
+
+    window.renderizarPainelCadastrosPorteiroAdmin = function() {
+      const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
+      if (!ehAdmin) {
+        painelCadastrosPorteiroAdmin.classList.add('hidden');
+        listaCadastrosPorteiroAdminEl.innerHTML = '';
+        return;
+      }
+
+      const ocultosSet = new Set(obterIdsOcultosAdmin());
+      const listaParaExibir = lerCadastrosDiretosDoStorage().filter(item => !ocultosSet.has(item.id));
+
+      painelCadastrosPorteiroAdmin.classList.remove('hidden');
+      resumoCadastrosPorteiroAdminEl.textContent = listaParaExibir.length === 1
+        ? '1 cadastro'
+        : `${listaParaExibir.length} cadastros`;
+
+      if (listaParaExibir.length === 0) {
+        listaCadastrosPorteiroAdminEl.innerHTML = `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs text-slate-500 text-center">
+            Nenhum cadastro pendente na visualização da Administração.
+          </div>
+        `;
+        return;
+      }
+
+      listaCadastrosPorteiroAdminEl.innerHTML = listaParaExibir.map(item => {
+        const unidade = formatarAptoComBloco(item.apartamento, item.bloco);
+        const nomeMaiusculo = String(item.nome || '').toLocaleUpperCase('pt-BR') || 'SEM NOME';
+        const porteiroNome = item.autorizadoPor || 'Porteiro';
+        const statusBadge = item.saiu
+          ? `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Saída registrada</span>`
+          : `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Ativo</span>`;
+
+        return `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
+                <strong class="text-slate-900">${escapeHTML(nomeMaiusculo)}</strong>
+                <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded-full">${escapeHTML(item.tipo || 'Acesso')}</span>
+                ${statusBadge}
+              </div>
+              <div class="text-xs text-slate-600">
+                <strong>Registrado por:</strong> ${escapeHTML(porteiroNome)} • <strong>Entrada:</strong> ${escapeHTML(formatarDataHoraRegistro(item.criadoEm))}
+              </div>
+            </div>
+
+            <button type="button" onclick="visualizarCadastroPorId('${item.id}')"
+              class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 shrink-0 shadow-sm">
+              <i class="fas fa-id-card"></i>
+              <span>Visualizar cadastro</span>
+            </button>
+          </div>
+        `;
+      }).join('');
     };
 
     function renderizarPainelVisualizacoesAdmin(todasAutorizacoes) {
@@ -1763,8 +1761,7 @@
     }
 
     function renderizarNotificacoesSinoAutorizacao() {
-      const temAcesso = Boolean(usuarioAtivo);
-      if (!temAcesso) {
+      if (!usuarioAtivo) {
         wrapperSinoNotificacao.classList.add('hidden');
         painelNotificacoes.classList.add('hidden');
         return;
@@ -1842,6 +1839,7 @@
         badgeAbaAutorizacoes.classList.add('hidden');
       }
 
+      renderizarPainelCadastrosPorteiroAdmin();
       renderizarPainelVisualizacoesAdmin(todas);
 
       if (todas.length === 0) {
@@ -1920,12 +1918,12 @@
       }
 
       const funcao = funcaoAutorizacaoInput.value.trim() || 'Autorização';
-      const nome = nomeAutorizadoInput.value.trim();
+      const nome = nomeAutorizadoInput.value.trim().toLocaleUpperCase('pt-BR');
       const documento = docAutorizadoInput.value.trim();
       const apartamento = aptoAutorizadoInput.value.trim();
       const bloco = normalizarBlocoSelecionavel(blocoAutorizadoInput.value);
       const veiculo = veiculoAutorizadoInput.value.trim();
-      const placa = placaAutorizadoInput.value.trim().toUpperCase();
+      const placa = placaAutorizadoInput.value.trim().toLocaleUpperCase('pt-BR');
       const observacao = obsAutorizadoInput.value.trim();
 
       if (!nome) {
@@ -1950,9 +1948,7 @@
         detalhesVisualizacao: []
       };
 
-      const atualizadas = [novaAut, ...obterAutorizacoesAdmin()];
-      salvarAutorizacoesAdmin(atualizadas);
-
+      salvarAutorizacoesAdmin([novaAut, ...obterAutorizacoesAdmin()]);
       formAutorizacaoAdmin.reset();
       blocoAutorizadoInput.value = 'Bloco A';
       mostrarAlerta(`Autorização enviada no nome de ${RESPONSAVEL_AUTORIZACAO_ADMIN}! Notificação enviada.`, 'sucesso');
@@ -1970,7 +1966,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY) {
+      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_OCULTOS_ADMIN_KEY) {
         renderizarAlertaAtivo();
         renderizarNotificacoesSinoAutorizacao();
         renderizarAutorizacoes();
@@ -2008,8 +2004,7 @@
         abaMoradores.classList.add('hidden');
       }
 
-      const abas = document.querySelectorAll('.aba-navegacao');
-      abas.forEach(btn => {
+      document.querySelectorAll('.aba-navegacao').forEach(btn => {
         btn.disabled = false;
         btn.removeAttribute('aria-disabled');
         btn.classList.remove('cursor-not-allowed', 'opacity-50', 'pointer-events-none');
@@ -2039,7 +2034,7 @@
 
       if (ehAdmin) {
         badgePerfilAtivo.textContent = usuarioAtivo.nomeExibicao;
-        subtituloPerfilHeader.textContent = 'Administração • Alertas fixos e autorizações';
+        subtituloPerfilHeader.textContent = 'Administração • Tela principal de autorizações';
         avisoBloqueioMorador.classList.add('hidden');
         avisoBloqueioAutorizacoes.classList.add('hidden');
         btnSalvarMorador.disabled = false;
@@ -2066,19 +2061,21 @@
       renderizarNotificacoesSinoAutorizacao();
     }
 
-    function ativarSessao(chaveUsuario) {
+    function ativarSessao(chaveUsuario, forcarTelaPrincipal = true) {
       const conta = USUARIOS_PERMITIDOS[chaveUsuario];
       if (!conta) return;
       usuarioAtivo = { usuario: chaveUsuario, ...conta };
-      try {
-        localStorage.setItem(SESSAO_KEY, chaveUsuario);
-      } catch {}
+      try { localStorage.setItem(SESSAO_KEY, chaveUsuario); } catch {}
       erroLogin.classList.add('hidden');
       painelNotificacoes.classList.add('hidden');
       telaLogin.classList.add('hidden');
       sistemaPrincipal.classList.remove('hidden');
       aplicarPermissoesPorPerfil();
-      trocarAba(conta.perfil === 'admin' ? 'alertas' : 'portaria_acessos');
+      if (conta.perfil === 'admin') {
+        trocarAba('autorizacoes');
+      } else if (forcarTelaPrincipal) {
+        trocarAba('portaria_acessos');
+      }
       renderizarAutorizacoes();
       renderizarAlertaAtivo();
       renderizarNotificacoesSinoAutorizacao();
@@ -2093,9 +2090,7 @@
       abaAtual = 'portaria_acessos';
       cadastroAlertaAtual = null;
       fecharModalCadastroAlerta();
-      try {
-        localStorage.removeItem(SESSAO_KEY);
-      } catch {}
+      try { localStorage.removeItem(SESSAO_KEY); } catch {}
       painelNotificacoes.classList.add('hidden');
       atualizarEstadoAbasNavegacao(false);
       sistemaPrincipal.classList.add('hidden');
@@ -2112,7 +2107,7 @@
       const pass = String(senhaLoginInput.value || '').trim();
 
       if (conta && conta.senha === pass) {
-        ativarSessao(chaveSelecionada);
+        ativarSessao(chaveSelecionada, true);
       } else {
         erroLogin.classList.remove('hidden');
         senhaLoginInput.focus();
@@ -2164,7 +2159,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-          <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(item.nome || 'Não informado')}</div>
+          <div><strong class="text-slate-900">Nome:</strong> ${escapeHTML(String(item.nome || '').toLocaleUpperCase('pt-BR') || 'Não informado')}</div>
           <div><strong class="text-slate-900">RG / CPF:</strong> ${escapeHTML(item.documento || 'Não informado')}</div>
           <div><strong class="text-slate-900">Tipo de Acesso:</strong> ${escapeHTML(item.tipo || 'Não informado')}</div>
           <div><strong class="text-slate-900">Autorizado / Registrado por:</strong> <span class="font-bold text-blue-700">${escapeHTML(item.autorizadoPor || 'Portaria')}</span></div>
@@ -2189,8 +2184,12 @@
     };
 
     window.limparAlertaEFecharModal = function() {
+      if (cadastroAlertaAtual && cadastroAlertaAtual.id) {
+        ocultarCadastroDaAdministracao(cadastroAlertaAtual.id);
+      }
       fecharModalCadastroAlerta();
       ocultarAlerta();
+      renderizarPainelCadastrosPorteiroAdmin();
     };
 
     modalDetalhesCadastroAdmin.addEventListener('click', (e) => {
@@ -2207,11 +2206,12 @@
 
     window.trocarAba = function(aba) {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
-      const abasAdmin = ['alertas', 'encomendas', 'autorizacoes', 'moradores'];
+      const abasAdmin = ['autorizacoes', 'alertas', 'encomendas', 'moradores'];
       const abasPorteiro = ['portaria_acessos', 'encomendas'];
+      const abaSolicitada = String(aba || '').trim();
       const abaPermitida = ehAdmin
-        ? (abasAdmin.includes(aba) ? aba : 'alertas')
-        : (abasPorteiro.includes(aba) ? aba : 'portaria_acessos');
+        ? (abasAdmin.includes(abaSolicitada) ? abaSolicitada : 'autorizacoes')
+        : (abasPorteiro.includes(abaSolicitada) ? abaSolicitada : 'portaria_acessos');
 
       abaAtual = abaPermitida;
       secaoAlertasAdmin.classList.add('hidden');
@@ -2256,14 +2256,8 @@
 
     function capturarDataHoraAgora() {
       const agora = new Date();
-      const ano = agora.getFullYear();
-      const mes = String(agora.getMonth() + 1).padStart(2, '0');
-      const dia = String(agora.getDate()).padStart(2, '0');
-      const horas = String(agora.getHours()).padStart(2, '0');
-      const minutos = String(agora.getMinutes()).padStart(2, '0');
-
-      dataRecebimentoAuto = `${ano}-${mes}-${dia}`;
-      horaRecebimentoAuto = `${horas}:${minutos}`;
+      dataRecebimentoAuto = `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`;
+      horaRecebimentoAuto = `${String(agora.getHours()).padStart(2, '0')}:${String(agora.getMinutes()).padStart(2, '0')}`;
     }
 
     function resetarCapturaDataHora() {
@@ -2272,30 +2266,20 @@
     }
 
     function atualizarRelogio() {
-      const agora = new Date();
-      relogioAtualEl.textContent = agora.toLocaleString('pt-BR', {
-        dateStyle: 'short',
-        timeStyle: 'short'
-      });
+      relogioAtualEl.textContent = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
     }
 
     function formatarDataBR(dataISO) {
       if (!dataISO) return '';
       const partes = dataISO.split('-');
-      if (partes.length !== 3) return dataISO;
-      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+      return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : dataISO;
     }
 
     function formatarDataHoraRegistro(isoString) {
       if (!isoString) return 'Não registrada';
       const data = new Date(isoString);
       if (Number.isNaN(data.getTime())) return 'Não registrada';
-      const dia = String(data.getDate()).padStart(2, '0');
-      const mes = String(data.getMonth() + 1).padStart(2, '0');
-      const ano = data.getFullYear();
-      const horas = String(data.getHours()).padStart(2, '0');
-      const minutos = String(data.getMinutes()).padStart(2, '0');
-      return `${dia}/${mes}/${ano} às ${horas}:${minutos}`;
+      return `${String(data.getDate()).padStart(2, '0')}/${String(data.getMonth() + 1).padStart(2, '0')}/${data.getFullYear()} às ${String(data.getHours()).padStart(2, '0')}:${String(data.getMinutes()).padStart(2, '0')}`;
     }
 
     function normalizarCodigo(valor) {
@@ -2368,14 +2352,10 @@
     selecaoMoradorWhats.addEventListener('change', aplicarSelecaoMorador);
 
     function normalizarTelefoneWhatsApp(telefone) {
-      let digitos = (telefone || '').replace(/\D/g, '');
+      const digitos = (telefone || '').replace(/\D/g, '');
       if (!digitos) return '';
-      if (digitos.startsWith('55') && (digitos.length === 12 || digitos.length === 13)) {
-        return digitos;
-      }
-      if (digitos.length === 10 || digitos.length === 11) {
-        return '55' + digitos;
-      }
+      if (digitos.startsWith('55') && (digitos.length === 12 || digitos.length === 13)) return digitos;
+      if (digitos.length === 10 || digitos.length === 11) return '55' + digitos;
       return '';
     }
 
@@ -2392,10 +2372,9 @@
       ].filter(Boolean);
 
       const textoEncoded = encodeURIComponent(linhas.join('\n'));
-      if (fone) {
-        return `https://web.whatsapp.com/send?phone=${fone}&text=${textoEncoded}`;
-      }
-      return `https://web.whatsapp.com/send?text=${textoEncoded}`;
+      return fone
+        ? `https://web.whatsapp.com/send?phone=${fone}&text=${textoEncoded}`
+        : `https://web.whatsapp.com/send?text=${textoEncoded}`;
     }
 
     function limparFormularioEncomenda() {
@@ -2416,11 +2395,7 @@
     btnLimparForm.addEventListener('click', limparFormularioEncomenda);
 
     function obterEncomendas() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; }
     }
 
     function salvarEncomendas(lista) {
@@ -2466,9 +2441,7 @@
           <div class="bg-white rounded-2xl border ${entregue ? 'border-slate-200 opacity-80' : 'border-slate-200'} shadow-sm p-5 transition space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1 rounded-lg">
-                  ${escapeHTML(item.apartamento)}
-                </span>
+                <span class="bg-blue-600 text-white font-bold text-sm px-3 py-1 rounded-lg">${escapeHTML(item.apartamento)}</span>
                 ${entregue
                   ? `<span class="bg-slate-200 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-check mr-1"></i>Retirada</span>`
                   : `<span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-clock mr-1"></i>Aguardando retirada</span>`
@@ -2511,19 +2484,14 @@
     }
 
     window.alternarStatus = function(id) {
-      const lista = obterEncomendas().map(item => {
-        if (item.id === id) {
-          return { ...item, status: item.status === 'entregue' ? 'pendente' : 'entregue' };
-        }
-        return item;
-      });
-      salvarEncomendas(lista);
+      salvarEncomendas(obterEncomendas().map(item =>
+        item.id === id ? { ...item, status: item.status === 'entregue' ? 'pendente' : 'entregue' } : item
+      ));
       renderizarEncomendas();
     };
 
     window.excluirEncomenda = function(id) {
-      const lista = obterEncomendas().filter(item => item.id !== id);
-      salvarEncomendas(lista);
+      salvarEncomendas(obterEncomendas().filter(item => item.id !== id));
       renderizarEncomendas();
     };
 
@@ -2536,12 +2504,9 @@
 
       const selecionadoRapido = remetenteSelect.value.trim();
       const digitadoOpcional = remetenteOpcionalInput.value.trim().toLocaleUpperCase('pt-BR');
-      let remetenteFinal = '';
-      if (selecionadoRapido && digitadoOpcional) {
-        remetenteFinal = `${selecionadoRapido} (${digitadoOpcional})`;
-      } else {
-        remetenteFinal = digitadoOpcional || selecionadoRapido;
-      }
+      const remetenteFinal = (selecionadoRapido && digitadoOpcional)
+        ? `${selecionadoRapido} (${digitadoOpcional})`
+        : (digitadoOpcional || selecionadoRapido);
 
       if (!remetenteFinal) {
         mostrarAlerta('Escolha um remetente na lista ou digite um nome no campo opcional.', 'aviso');
@@ -2551,14 +2516,11 @@
 
       capturarDataHoraAgora();
       const blocoEscolhido = normalizarBlocoSelecionavel(blocoEncomendaInput.value);
-      const aptoFormatado = formatarAptoComBloco(apartamentoInput.value, blocoEscolhido);
-      const moradorMaiusculo = moradorInput.value.trim().toLocaleUpperCase('pt-BR');
-
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
-        apartamento: aptoFormatado,
+        apartamento: formatarAptoComBloco(apartamentoInput.value, blocoEscolhido),
         bloco: blocoEscolhido,
-        morador: moradorMaiusculo,
+        morador: moradorInput.value.trim().toLocaleUpperCase('pt-BR'),
         whatsapp: whatsappInput.value.trim(),
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
@@ -2568,9 +2530,7 @@
         criadoEm: new Date().toISOString()
       };
 
-      const listaAtual = obterEncomendas();
-      listaAtual.unshift(novaEncomenda);
-      salvarEncomendas(listaAtual);
+      salvarEncomendas([novaEncomenda, ...obterEncomendas()]);
       renderizarEncomendas();
 
       const deveAbrirWhats = abrirWhatsAutoInput.checked;
@@ -2593,56 +2553,26 @@
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
 
     function obterCadastrosAtivos() {
-      try {
-        return JSON.parse(localStorage.getItem(CADASTROS_KEY)) || [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(CADASTROS_KEY)) || []; } catch { return []; }
     }
 
     function salvarCadastrosAtivos(lista) {
       localStorage.setItem(CADASTROS_KEY, JSON.stringify(lista));
+      renderizarPainelCadastrosPorteiroAdmin();
     }
 
     function obterHistoricoCadastros() {
-      try {
-        return JSON.parse(localStorage.getItem(HISTORICO_CADASTROS_KEY)) || [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(HISTORICO_CADASTROS_KEY)) || []; } catch { return []; }
     }
 
     function salvarHistoricoCadastros(lista) {
       localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(lista));
+      renderizarPainelCadastrosPorteiroAdmin();
     }
 
     function sincronizarBaseCompleta() {
-      const ativos = obterCadastrosAtivos();
-      const historico = obterHistoricoCadastros();
-      const idsAtivos = new Set(ativos.map(item => item.id));
-      const mapaCombinado = new Map();
-
-      historico.forEach(item => {
-        if (item.tipo === 'Morador') return;
-        const estaAtivo = idsAtivos.has(item.id);
-        mapaCombinado.set(item.id, {
-          ...item,
-          saiu: estaAtivo ? false : (item.saiu === true || Boolean(item.saidaEm))
-        });
-      });
-
-      ativos.forEach(item => {
-        if (item.tipo === 'Morador') return;
-        const anterior = mapaCombinado.get(item.id) || {};
-        mapaCombinado.set(item.id, {
-          ...anterior,
-          ...item,
-          saiu: false
-        });
-      });
-
-      const listaCompleta = Array.from(mapaCombinado.values());
-      salvarHistoricoCadastros(listaCompleta);
+      const listaCompleta = lerCadastrosDiretosDoStorage();
+      localStorage.setItem(HISTORICO_CADASTROS_KEY, JSON.stringify(listaCompleta));
       return listaCompleta;
     }
 
@@ -2657,11 +2587,15 @@
       cadastroVinculadoId = registro.id;
       if (registro.tipo === 'Uber' || registro.tipo === 'Táxi') {
         transporteSelecionado = registro.tipo;
-        tipoPessoaInput.value = 'Prestador de Serviço';
-      } else {
+        tipoAcessoSelecionado = '';
+      } else if (registro.tipo === 'Visitante' || registro.tipo === 'Prestador de Serviço') {
+        tipoAcessoSelecionado = registro.tipo;
         transporteSelecionado = '';
-        tipoPessoaInput.value = registro.tipo === 'Visitante' ? 'Visitante' : 'Prestador de Serviço';
+      } else {
+        tipoAcessoSelecionado = '';
+        transporteSelecionado = '';
       }
+      atualizarVisualSeletoresTipoAcesso();
       atualizarVisualSeletoresTransporte();
       const nomeMaiusculo = String(registro.nome || '').toLocaleUpperCase('pt-BR');
       nomePessoaInput.value = nomeMaiusculo;
@@ -2683,16 +2617,12 @@
 
       if (placaLimpa.length >= 4) {
         const porPlaca = base.find(item => item.placa && normalizarCodigo(item.placa) === placaLimpa);
-        if (porPlaca) {
-          return { registro: porPlaca, criterio: 'placa do veículo' };
-        }
+        if (porPlaca) return { registro: porPlaca, criterio: 'placa do veículo' };
       }
 
       if (docLimpo.length >= 3) {
         const porDoc = base.find(item => normalizarCodigo(item.documento) === docLimpo);
-        if (porDoc) {
-          return { registro: porDoc, criterio: 'RG / CPF' };
-        }
+        if (porDoc) return { registro: porDoc, criterio: 'RG / CPF' };
       }
 
       return null;
@@ -2718,16 +2648,11 @@
     });
 
     function badgeTipoPessoa(tipo) {
-      if (tipo === 'Uber') {
-        return `<span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-car-side mr-1 text-blue-400"></i>Uber</span>`;
-      }
-      if (tipo === 'Táxi') {
-        return `<span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-full"><i class="fas fa-taxi mr-1"></i>Táxi</span>`;
-      }
-      if (tipo === 'Visitante') {
-        return `<span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-user-check mr-1"></i>Visitante</span>`;
-      }
-      return `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-tools mr-1"></i>Prestador de Serviço</span>`;
+      if (tipo === 'Uber') return `<span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-car-side mr-1 text-blue-400"></i>Uber</span>`;
+      if (tipo === 'Táxi') return `<span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-1 rounded-full"><i class="fas fa-taxi mr-1"></i>Táxi</span>`;
+      if (tipo === 'Visitante') return `<span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-user-check mr-1"></i>Visitante</span>`;
+      if (tipo === 'Prestador de Serviço') return `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-tools mr-1"></i>Prestador</span>`;
+      return `<span class="bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-door-open mr-1"></i>${escapeHTML(tipo || 'Acesso')}</span>`;
     }
 
     function renderizarCadastros() {
@@ -2736,6 +2661,7 @@
       const moradoresCadastrados = obterMoradores();
 
       contadorCadastrosEl.textContent = `${ativos.length} ${ativos.length === 1 ? 'ativo' : 'ativos'}`;
+      renderizarPainelCadastrosPorteiroAdmin();
 
       const statusFiltro = filtroStatusCadastroInput.value;
       const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
@@ -2755,24 +2681,12 @@
         if (statusFiltro === 'saiu' && !jaSaiu) return false;
 
         const camposTexto = [
-          item.nome,
-          item.documento,
-          item.apartamento,
-          item.bloco,
-          item.carro,
-          item.placa,
-          item.tipo,
-          item.observacao,
-          item.autorizadoPor,
-          item.baixaPor
+          item.nome, item.documento, item.apartamento, item.bloco,
+          item.carro, item.placa, item.tipo, item.observacao,
+          item.autorizadoPor, item.baixaPor
         ].join(' ').toLowerCase();
 
-        const camposLimpos = normalizarCodigo([
-          item.documento,
-          item.placa,
-          item.apartamento
-        ].join(' '));
-
+        const camposLimpos = normalizarCodigo([item.documento, item.placa, item.apartamento].join(' '));
         return camposTexto.includes(termo) || (termoLimpo && camposLimpos.includes(termoLimpo));
       });
 
@@ -2780,26 +2694,12 @@
         ? moradoresCadastrados.filter(m => {
             const resumoVeic = formatarResumoVeiculoMorador(m);
             const camposTexto = [
-              m.nome,
-              m.rgCpf,
-              m.apartamento,
-              m.bloco,
-              formatarAptoComBloco(m.apartamento, m.bloco),
-              m.numero,
-              m.tipoVeiculo,
-              m.modeloVeiculo,
-              m.placaVeiculo,
-              resumoVeic,
-              m.observacao
+              m.nome, m.rgCpf, m.apartamento, m.bloco,
+              formatarAptoComBloco(m.apartamento, m.bloco), m.numero,
+              m.tipoVeiculo, m.modeloVeiculo, m.placaVeiculo, resumoVeic, m.observacao
             ].join(' ').toLowerCase();
 
-            const camposLimpos = normalizarCodigo([
-              m.rgCpf,
-              m.placaVeiculo,
-              m.apartamento,
-              m.numero
-            ].join(' '));
-
+            const camposLimpos = normalizarCodigo([m.rgCpf, m.placaVeiculo, m.apartamento, m.numero].join(' '));
             return camposTexto.includes(termo) || (termoLimpo && camposLimpos.includes(termoLimpo));
           })
         : [];
@@ -2833,14 +2733,8 @@
                 <span class="bg-emerald-700 text-white text-xs font-bold px-2.5 py-1 rounded-full">
                   <i class="fas fa-home mr-1"></i>Morador Cadastrado
                 </span>
-                <span class="bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">
-                  ${escapeHTML(unidadeTexto)}
-                </span>
-                ${resumoVeic ? `
-                  <span class="bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold px-2.5 py-1 rounded-full">
-                    <i class="fas fa-car mr-1"></i>Veículo do Morador
-                  </span>
-                ` : ''}
+                <span class="bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">${escapeHTML(unidadeTexto)}</span>
+                ${resumoVeic ? `<span class="bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-car mr-1"></i>Veículo do Morador</span>` : ''}
               </div>
               <span class="text-xs font-semibold text-emerald-800">
                 <i class="fas fa-user-shield mr-1"></i>Cadastro da Administração
@@ -2856,11 +2750,7 @@
               <div><strong class="text-slate-950">Veículo / Placa:</strong> ${escapeHTML(resumoVeic || 'Sem veículo cadastrado')}</div>
             </div>
 
-            ${m.observacao ? `
-              <div class="text-xs text-slate-700 bg-white/90 border border-emerald-200 rounded-xl px-3 py-2">
-                <strong>Obs.:</strong> ${escapeHTML(m.observacao)}
-              </div>
-            ` : ''}
+            ${m.observacao ? `<div class="text-xs text-slate-700 bg-white/90 border border-emerald-200 rounded-xl px-3 py-2"><strong>Obs.:</strong> ${escapeHTML(m.observacao)}</div>` : ''}
           </div>
         `;
       }).join('');
@@ -2868,7 +2758,6 @@
       const htmlCadastros = filtrados.map(item => {
         const blocoNorm = normalizarBlocoSelecionavel(item.bloco);
         const unidadeTexto = formatarAptoComBloco(item.apartamento, blocoNorm);
-
         const jaSaiu = item.saiu === true;
         const dataHoraEntrada = formatarDataHoraRegistro(item.criadoEm);
         const dataHoraSaida = formatarDataHoraRegistro(item.saidaEm);
@@ -2881,9 +2770,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-wrap">
                 ${badgeTipoPessoa(item.tipo)}
-                <span class="bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">
-                  ${escapeHTML(unidadeTexto)}
-                </span>
+                <span class="bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-1 rounded-lg">${escapeHTML(unidadeTexto)}</span>
                 ${jaSaiu
                   ? `<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-full"><i class="fas fa-right-from-bracket mr-1"></i>Baixa / Saída registrada</span>`
                   : `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full"><i class="fas fa-circle-check mr-1"></i>Ativo na portaria</span>`
@@ -2911,11 +2798,7 @@
               ${rotuloBaixa ? `<span><strong>${escapeHTML(rotuloBaixa)}</strong></span>` : ''}
             </div>
 
-            ${item.observacao ? `
-              <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-                <strong>Obs.:</strong> ${escapeHTML(item.observacao)}
-              </div>
-            ` : ''}
+            ${item.observacao ? `<div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><strong>Obs.:</strong> ${escapeHTML(item.observacao)}</div>` : ''}
 
             <div class="pt-1 flex items-center justify-end gap-2">
               ${jaSaiu ? `
@@ -2942,16 +2825,10 @@
     window.darBaixaSaidaCadastro = function(id) {
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
-      const ativosAtualizados = obterCadastrosAtivos().filter(item => item.id !== id);
-      salvarCadastrosAtivos(ativosAtualizados);
-
-      const historicoAtualizado = obterHistoricoCadastros().map(item => {
-        if (item.id === id) {
-          return { ...item, saiu: true, saidaEm: agoraISO, baixaPor: operador };
-        }
-        return item;
-      });
-      salvarHistoricoCadastros(historicoAtualizado);
+      salvarCadastrosAtivos(obterCadastrosAtivos().filter(item => item.id !== id));
+      salvarHistoricoCadastros(obterHistoricoCadastros().map(item =>
+        item.id === id ? { ...item, saiu: true, saidaEm: agoraISO, baixaPor: operador } : item
+      ));
       renderizarCadastros();
       mostrarAlerta(`Saída registrada por ${operador} em ${formatarDataHoraRegistro(agoraISO)}.`, 'sucesso');
     };
@@ -2964,22 +2841,18 @@
       if (!alvo) return;
 
       const retornoAtualizado = { ...alvo, saiu: false, criadoEm: agoraISO, autorizadoPor: operador };
-      const ativos = obterCadastrosAtivos();
-      const semDuplicata = ativos.filter(item => item.id !== id);
-      semDuplicata.unshift(retornoAtualizado);
-      salvarCadastrosAtivos(semDuplicata);
-
-      const novoHistorico = historico.map(item => item.id === id ? retornoAtualizado : item);
-      salvarHistoricoCadastros(novoHistorico);
+      salvarCadastrosAtivos([retornoAtualizado, ...obterCadastrosAtivos().filter(item => item.id !== id)]);
+      salvarHistoricoCadastros(historico.map(item => item.id === id ? retornoAtualizado : item));
       renderizarCadastros();
       mostrarAlerta(`Retorno de ${String(alvo.nome || '').toLocaleUpperCase('pt-BR')} registrado por ${operador} em ${formatarDataHoraRegistro(agoraISO)}!`, 'sucesso', retornoAtualizado);
     };
 
     function resetarFormCadastroPessoa() {
       formCadastroPessoa.reset();
-      tipoPessoaInput.value = 'Prestador de Serviço';
       blocoCadastroInput.value = 'Bloco A';
+      tipoAcessoSelecionado = '';
       transporteSelecionado = '';
+      atualizarVisualSeletoresTipoAcesso();
       atualizarVisualSeletoresTransporte();
       esconderAvisoAutoPreenchimento();
     }
@@ -2991,7 +2864,7 @@
 
       const agoraISO = new Date().toISOString();
       const operador = nomeOperadorAtual();
-      const tipoFinal = transporteSelecionado ? transporteSelecionado : tipoPessoaInput.value;
+      const tipoFinal = tipoAcessoSelecionado || transporteSelecionado || 'Acesso';
       const nomeMaiusculo = nomePessoaInput.value.trim().toLocaleUpperCase('pt-BR');
 
       const dadosForm = {
@@ -3042,11 +2915,7 @@
     buscaCadastroInput.addEventListener('input', renderizarCadastros);
 
     function obterMoradores() {
-      try {
-        return JSON.parse(localStorage.getItem(MORADORES_KEY)) || [];
-      } catch {
-        return [];
-      }
+      try { return JSON.parse(localStorage.getItem(MORADORES_KEY)) || []; } catch { return []; }
     }
 
     function salvarMoradores(lista) {
@@ -3069,17 +2938,13 @@
         return null;
       }
 
-      const moradores = obterMoradores();
-      const existente = moradores.find(m => {
-        const mesmoApto = normalizarCodigo(m.apartamento) === aptoLimpo;
-        if (!mesmoApto) return false;
-        return normalizarBlocoSelecionavel(m.bloco) === blocoNorm;
-      });
+      const existente = obterMoradores().find(m =>
+        normalizarCodigo(m.apartamento) === aptoLimpo && normalizarBlocoSelecionavel(m.bloco) === blocoNorm
+      );
 
       if (existente) {
         moradorSubstituirId = existente.id;
-        const unidadeExibida = formatarAptoComBloco(existente.apartamento, existente.bloco);
-        avisoAptoOcupadoTexto.textContent = `${unidadeExibida} já tem o morador "${existente.nome}" (${existente.numero}).`;
+        avisoAptoOcupadoTexto.textContent = `${formatarAptoComBloco(existente.apartamento, existente.bloco)} já tem o morador "${existente.nome}" (${existente.numero}).`;
         avisoAptoOcupado.classList.remove('hidden');
         return existente;
       }
@@ -3098,7 +2963,7 @@
         return;
       }
 
-      const nome = nomeMoradorCadInput.value.trim();
+      const nome = nomeMoradorCadInput.value.trim().toLocaleUpperCase('pt-BR');
       const numero = numeroMoradorCadInput.value.trim();
       const apartamento = aptoMoradorCadInput.value.trim();
       const bloco = normalizarBlocoSelecionavel(blocoMoradorCadInput.value);
@@ -3106,7 +2971,7 @@
       const possuiVeiculo = possuiVeiculoMoradorCheckbox.checked;
       const tipoVeiculo = possuiVeiculo ? tipoVeiculoMoradorSelect.value : '';
       const modeloVeiculo = possuiVeiculo ? modeloVeiculoMoradorInput.value.trim() : '';
-      const placaVeiculo = possuiVeiculo ? placaVeiculoMoradorInput.value.trim().toUpperCase() : '';
+      const placaVeiculo = possuiVeiculo ? placaVeiculoMoradorInput.value.trim().toLocaleUpperCase('pt-BR') : '';
       const observacao = obsMoradorCadInput.value.trim();
 
       if (!nome || !numero || !apartamento) {
@@ -3124,17 +2989,9 @@
 
       const novoMorador = {
         id: 'mor_' + Date.now(),
-        nome,
-        numero,
-        apartamento,
-        bloco,
-        rgCpf,
-        possuiVeiculo,
-        tipoVeiculo,
-        modeloVeiculo,
-        placaVeiculo,
-        observacao,
-        criadoEm: new Date().toISOString()
+        nome, numero, apartamento, bloco, rgCpf,
+        possuiVeiculo, tipoVeiculo, modeloVeiculo, placaVeiculo,
+        observacao, criadoEm: new Date().toISOString()
       };
 
       lista.unshift(novoMorador);
@@ -3147,15 +3004,11 @@
       const resumoVeic = formatarResumoVeiculoMorador(novoMorador);
       const extraVeic = resumoVeic ? ` • Veículo: ${resumoVeic}` : '';
 
-      if (moradorAntigo) {
-        criarAlertaAdmin(
-          `Troca de morador e WhatsApp — ${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
-        );
-      } else {
-        criarAlertaAdmin(
-          `Novo morador e WhatsApp — ${unidadeLabel}: ${nome} (WhatsApp: ${numero}${extraVeic}).`
-        );
-      }
+      criarAlertaAdmin(
+        moradorAntigo
+          ? `Troca de morador e WhatsApp — ${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
+          : `Novo morador e WhatsApp — ${unidadeLabel}: ${nome} (WhatsApp: ${numero}${extraVeic}).`
+      );
 
       mostrarAlerta(
         substituirAntigoId
@@ -3165,9 +3018,7 @@
       );
     }
 
-    btnSubstituirMoradorApto.addEventListener('click', () => {
-      salvarDadosMorador(moradorSubstituirId);
-    });
+    btnSubstituirMoradorApto.addEventListener('click', () => salvarDadosMorador(moradorSubstituirId));
 
     window.excluirMorador = function(id) {
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
@@ -3176,20 +3027,12 @@
       }
       const todos = obterMoradores();
       const removido = todos.find(m => m.id === id);
-      const lista = todos.filter(m => m.id !== id);
-      salvarMoradores(lista);
-      if (moradorSubstituirId === id) {
-        esconderAvisoAptoOcupado();
-      }
+      salvarMoradores(todos.filter(m => m.id !== id));
+      if (moradorSubstituirId === id) esconderAvisoAptoOcupado();
       renderizarMoradores();
-
       if (removido) {
-        const unidadeLabel = formatarAptoComBloco(removido.apartamento, removido.bloco);
-        criarAlertaAdmin(
-          `Morador removido — ${unidadeLabel}: cadastro de ${removido.nome} foi apagado.`
-        );
+        criarAlertaAdmin(`Morador removido — ${formatarAptoComBloco(removido.apartamento, removido.bloco)}: cadastro de ${removido.nome} foi apagado.`);
       }
-
       mostrarAlerta('Morador apagado.', 'sucesso');
     };
 
@@ -3298,6 +3141,7 @@
 
     buscaMoradorInput.addEventListener('input', renderizarMoradores);
 
+    atualizarVisualSeletoresTipoAcesso();
     atualizarVisualSeletoresTransporte();
     popularSelectUsuariosLogin();
     resetarCapturaDataHora();
@@ -3305,12 +3149,10 @@
     setInterval(atualizarRelogio, 30000);
 
     let sessaoSalva = '';
-    try {
-      sessaoSalva = localStorage.getItem(SESSAO_KEY) || '';
-    } catch {}
+    try { sessaoSalva = localStorage.getItem(SESSAO_KEY) || ''; } catch {}
 
     if (sessaoSalva && USUARIOS_PERMITIDOS[sessaoSalva]) {
-      ativarSessao(sessaoSalva);
+      ativarSessao(sessaoSalva, true);
     } else {
       atualizarEstadoAbasNavegacao(false);
       renderizarAutorizacoes();
