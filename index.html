@@ -426,13 +426,13 @@
       </div>
 
       <!-- ========================================================== -->
-      <!-- MÓDULO 1: ENCOMENDAS (COMPACTO E JUSTO COMO VISITANTES)   -->
+      <!-- MÓDULO 1: ENCOMENDAS (COMPACTO, COM BLOCO A/B E JUNTOS)  -->
       <!-- ========================================================== -->
       <div id="secaoEncomendas" class="hidden space-y-5">
 
         <!-- Formulário Compacto no Topo -->
         <section id="painelCadastroEncomendaPorteiro" class="bg-white rounded-2xl border-2 border-blue-200 shadow-sm p-4 sm:p-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3">
             <div class="flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-base shadow-sm shrink-0">
                 <i class="fas fa-box-open"></i>
@@ -442,7 +442,7 @@
                   Nova Encomenda (Porteiro)
                 </h2>
                 <p class="text-xs text-slate-500">
-                  Selecione o apartamento/morador e o remetente para registrar.
+                  Selecione o apartamento/morador, bloco e remetente para registrar.
                 </p>
               </div>
             </div>
@@ -453,15 +453,15 @@
           </div>
 
           <!-- Aviso de morador cadastrado selecionado -->
-          <div id="avisoMoradorEncontrado" class="hidden mb-3 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 px-3 py-2 text-xs font-medium">
+          <div id="avisoMoradorEncontrado" class="hidden mb-2.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 px-3 py-1.5 text-xs font-medium">
             <span id="avisoMoradorEncontradoTexto"></span>
           </div>
 
-          <form id="formEncomenda" class="space-y-3.5">
+          <form id="formEncomenda" class="space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
 
-              <!-- COLUNA ESQUERDA: SELEÇÃO COMPACTA + APARTAMENTO -->
-              <div class="space-y-3">
+              <!-- COLUNA ESQUERDA: SELEÇÃO COMPACTA + APARTAMENTO E BLOCO LADO A LADO -->
+              <div class="space-y-2.5">
                 <div>
                   <label for="selecaoMoradorWhats" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
                     1. Selecionar Apartamento / Morador • Destinatário *
@@ -472,19 +472,32 @@
                   </select>
                 </div>
 
-                <div>
-                  <label for="apartamento" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                    Apartamento / Unidade *
-                  </label>
-                  <input type="text" id="apartamento" required placeholder="Selecionado na lista"
-                    class="w-44 sm:w-52 px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                <div class="flex flex-wrap items-end gap-2">
+                  <div>
+                    <label for="apartamento" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                      Apartamento / Unidade *
+                    </label>
+                    <input type="text" id="apartamento" required placeholder="Ex: 101"
+                      class="w-32 sm:w-36 px-2.5 py-1.5 rounded-xl border border-slate-300 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-semibold">
+                  </div>
+
+                  <div>
+                    <label for="blocoEncomenda" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                      Bloco
+                    </label>
+                    <select id="blocoEncomenda" aria-label="Bloco da encomenda"
+                      class="w-24 sm:w-28 px-2.5 py-1.5 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-bold text-slate-800 cursor-pointer">
+                      <option value="Bloco A" selected>Bloco A</option>
+                      <option value="Bloco B">Bloco B</option>
+                    </select>
+                  </div>
                 </div>
               </div>
 
-              <!-- COLUNA DIREITA: MORADOR + REMETENTE COMPACTOS -->
-              <div class="space-y-3">
+              <!-- COLUNA DIREITA: NOME DO MORADOR E REMETENTE PRÓXIMOS ENTRE SI -->
+              <div class="space-y-2">
                 <div>
-                  <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                  <label for="morador" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-0.5">
                     Nome do Morador
                   </label>
                   <input type="text" id="morador" placeholder="Selecionado na lista"
@@ -492,7 +505,7 @@
                 </div>
 
                 <div>
-                  <label for="remetenteSelect" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                  <label for="remetenteSelect" class="block text-xs sm:text-sm font-bold text-slate-800 mb-0.5">
                     Remetente (seleção rápida) *
                   </label>
                   <select id="remetenteSelect" required
@@ -1029,6 +1042,7 @@
     const avisoMoradorEncontrado = document.getElementById('avisoMoradorEncontrado');
     const avisoMoradorEncontradoTexto = document.getElementById('avisoMoradorEncontradoTexto');
     const apartamentoInput = document.getElementById('apartamento');
+    const blocoEncomendaInput = document.getElementById('blocoEncomenda');
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
     const remetenteSelect = document.getElementById('remetenteSelect');
@@ -2034,6 +2048,7 @@
           <option value="" disabled>Nenhum morador cadastrado pela Administração ainda</option>
         `;
         apartamentoInput.value = '';
+        blocoEncomendaInput.value = 'Bloco A';
         moradorInput.value = '';
         whatsappInput.value = '';
         esconderAvisoMorador();
@@ -2059,6 +2074,7 @@
       const idEscolhido = selecaoMoradorWhats.value;
       if (!idEscolhido) {
         apartamentoInput.value = '';
+        blocoEncomendaInput.value = 'Bloco A';
         moradorInput.value = '';
         whatsappInput.value = '';
         esconderAvisoMorador();
@@ -2068,8 +2084,10 @@
       const morador = obterMoradores().find(m => m.id === idEscolhido);
       if (!morador) return;
 
-      const unidadeLabel = formatarAptoComBloco(morador.apartamento, morador.bloco);
-      apartamentoInput.value = unidadeLabel;
+      const blocoNorm = normalizarBlocoSelecionavel(morador.bloco);
+      const unidadeLabel = formatarAptoComBloco(morador.apartamento, blocoNorm);
+      apartamentoInput.value = morador.apartamento || '';
+      blocoEncomendaInput.value = blocoNorm;
       moradorInput.value = morador.nome || '';
       whatsappInput.value = morador.numero || '';
 
@@ -2117,6 +2135,7 @@
       selecaoMoradorWhats.value = '';
       remetenteSelect.value = '';
       apartamentoInput.value = '';
+      blocoEncomendaInput.value = 'Bloco A';
       moradorInput.value = '';
       whatsappInput.value = '';
       esconderAvisoMorador();
@@ -2243,12 +2262,14 @@
         return;
       }
 
-      aplicarSelecaoMorador();
       capturarDataHoraAgora();
+      const blocoEscolhido = normalizarBlocoSelecionavel(blocoEncomendaInput.value);
+      const aptoFormatado = formatarAptoComBloco(apartamentoInput.value, blocoEscolhido);
 
       const novaEncomenda = {
         id: 'enc_' + Date.now(),
-        apartamento: apartamentoInput.value.trim(),
+        apartamento: aptoFormatado,
+        bloco: blocoEscolhido,
         morador: moradorInput.value.trim(),
         whatsapp: whatsappInput.value.trim(),
         dataRecebimento: dataRecebimentoAuto,
