@@ -6,6 +6,7 @@
   <title>Portaria Digital — Encomendas e Cadastros</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     html { scroll-behavior: smooth; }
 
@@ -1043,6 +1044,20 @@
   </div>
 
   <script>
+    // CONFIGURAÇÃO DE SINCRONIZAÇÃO NA NUVEM (SUPABASE) — COLE SEU URL E CHAVE ANON AQUI
+    const SUPABASE_URL = '';
+    const SUPABASE_ANON_KEY = '';
+    const SUPABASE_TABELA = 'portaria_dados';
+
+    let clienteNuvem = null;
+    if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+      try {
+        clienteNuvem = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } catch (err) {
+        console.error('Falha ao iniciar cliente na nuvem:', err);
+      }
+    }
+
     const STORAGE_KEY = 'portaria_encomendas_v1';
     const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
     const HISTORICO_CADASTROS_KEY = 'portaria_cadastros_historico_v1';
@@ -1052,6 +1067,71 @@
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const ALERTA_ADMIN_KEY = 'portaria_alerta_ativo_admin_v1';
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
+
+    const CHAVES_SINCRONIZADAS = [
+      STORAGE_KEY,
+      CADASTROS_KEY,
+      HISTORICO_CADASTROS_KEY,
+      PORTARIA_VISUALIZADOS_ADMIN_KEY,
+      ULTIMA_ENTRADA_ALERTA_KEY,
+      MORADORES_KEY,
+      AUTORIZACOES_ADMIN_KEY,
+      ALERTA_ADMIN_KEY
+    ];
+
+    async function enviarParaNuvem(chave, valorObj) {
+      if (!clienteNuvem || !CHAVES_SINCRONIZADAS.includes(chave)) return;
+      try {
+        await clienteNuvem
+          .from(SUPABASE_TABELA)
+          .upsert({ chave, valor: valorObj ?? null }, { onConflict: 'chave' });
+      } catch (err) {
+        console.error('Erro ao enviar para nuvem:', chave, err);
+      }
+    }
+
+    async function sincronizarDadosDaNuvem() {
+      if (!clienteNuvem) return;
+      try {
+        const { data, error } = await clienteNuvem
+          .from(SUPABASE_TABELA)
+          .select('chave, valor')
+          .in('chave', CHAVES_SINCRONIZADAS);
+
+        if (error || !Array.isArray(data)) return;
+
+        let mudouAlgo = false;
+        data.forEach(linha => {
+          if (!linha || !linha.chave) return;
+          if (linha.valor === null || linha.valor === undefined) {
+            if (localStorage.getItem(linha.chave) !== null) {
+              localStorage.removeItem(linha.chave);
+              mudouAlgo = true;
+            }
+          } else {
+            const serializado = JSON.stringify(linha.valor);
+            if (localStorage.getItem(linha.chave) !== serializado) {
+              localStorage.setItem(linha.chave, serializado);
+              mudouAlgo = true;
+            }
+          }
+        });
+
+        if (mudouAlgo && usuarioAtivo) {
+          renderizarAlertaAtivo();
+          restaurarAlertaUltimaEntradaSeExistir();
+          renderizarNotificacoesSinoAutorizacao();
+          renderizarAutorizacoes();
+          renderizarMoradores();
+          atualizarListaSelecaoMoradores();
+          renderizarEncomendas();
+          renderizarCadastros();
+          verificarPessoaOuPlacaProibidaNoCadastro();
+        }
+      } catch (err) {
+        console.error('Erro ao buscar dados da nuvem:', err);
+      }
+    }
 
     const USUARIOS_PERMITIDOS = {
       antonio:     { senha: '1101', perfil: 'porteiro', nomeExibicao: 'Antônio Ferreira' },
@@ -1102,6 +1182,7 @@
     function salvarComSeguranca(chave, valorObj) {
       try {
         localStorage.setItem(chave, JSON.stringify(valorObj));
+        enviarParaNuvem(chave, valorObj);
         return true;
       } catch (err) {
         console.error('Erro ao salvar no localStorage:', chave, err);
@@ -1429,7 +1510,10 @@
       if (alertaObj) {
         salvarComSeguranca(ALERTA_ADMIN_KEY, alertaObj);
       } else {
-        try { localStorage.removeItem(ALERTA_ADMIN_KEY); } catch {}
+        try {
+          localStorage.removeItem(ALERTA_ADMIN_KEY);
+          enviarParaNuvem(ALERTA_ADMIN_KEY, null);
+        } catch {}
       }
       renderizarAlertaAtivo();
       renderizarEstadoPainelAlertaAdmin();
@@ -1517,7 +1601,6 @@
       renderizarEstadoPainelAlertaAdmin();
     }
 
-    // AJUSTE: ALERTA APARECE APENAS QUANDO BATER RG/CPF OU PLACA DO VEÍCULO
     function verificarPessoaOuPlacaProibidaNoCadastro() {
       const alerta = obterAlertaAtivoAdmin();
       if (!alerta) {
@@ -2225,6 +2308,7 @@
       renderizarEncomendas();
       renderizarCadastros();
       renderizarMoradores();
+      sincronizarDadosDaNuvem();
     }
 
     window.sairDoSistema = function() {
@@ -2262,12 +2346,12 @@
     function salvarUltimaEntradaAlerta(mensagem, cadastroObj) {
       try {
         if (cadastroObj) {
-          localStorage.setItem(ULTIMA_ENTRADA_ALERTA_KEY, JSON.stringify({
-            mensagem,
-            cadastro: cadastroObj
-          }));
+          const payload = { mensagem, cadastro: cadastroObj };
+          localStorage.setItem(ULTIMA_ENTRADA_ALERTA_KEY, JSON.stringify(payload));
+          enviarParaNuvem(ULTIMA_ENTRADA_ALERTA_KEY, payload);
         } else {
           localStorage.removeItem(ULTIMA_ENTRADA_ALERTA_KEY);
+          enviarParaNuvem(ULTIMA_ENTRADA_ALERTA_KEY, null);
         }
       } catch {}
     }
@@ -3324,6 +3408,7 @@
     resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
+    setInterval(sincronizarDadosDaNuvem, 5000);
 
     let sessaoSalva = '';
     try { sessaoSalva = localStorage.getItem(SESSAO_KEY) || ''; } catch {}
@@ -3339,6 +3424,7 @@
       renderizarEncomendas();
       renderizarCadastros();
       renderizarMoradores();
+      sincronizarDadosDaNuvem();
     }
   </script>
 
