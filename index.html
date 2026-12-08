@@ -1044,15 +1044,20 @@
   </div>
 
   <script>
-    // CONFIGURAÇÃO DE SINCRONIZAÇÃO NA NUVEM (SUPABASE) — COLE SEU URL E CHAVE ANON AQUI
+    // CONFIGURAÇÃO DE SINCRONIZAÇÃO NA NUVEM (SUPABASE)
+    // Cole abaixo a chave LEGACY "anon public" (que começa com eyJ...) do painel API Keys do Supabase
     const SUPABASE_URL = 'https://ektcotvhmfwuqtgwjzjp.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_zu6gQrUvSzB7d308Xu47CA_-ZePoio9';
+    const SUPABASE_ANON_KEY = 'COLE_SUA_CHAVE_ANON_EYJ_AQUI';
     const SUPABASE_TABELA = 'portaria_dados';
 
     let clienteNuvem = null;
-    if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
+    if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'COLE_SUA_CHAVE_ANON_EYJ_AQUI') {
       try {
-        clienteNuvem = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const opcoesCliente = SUPABASE_ANON_KEY.startsWith('sb_publishable_')
+          ? { global: { headers: { apikey: SUPABASE_ANON_KEY } }, auth: { persistSession: false, autoRefreshToken: false } }
+          : { auth: { persistSession: false, autoRefreshToken: false } };
+
+        clienteNuvem = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, opcoesCliente);
       } catch (err) {
         console.error('Falha ao iniciar cliente na nuvem:', err);
       }
@@ -1079,19 +1084,39 @@
       ALERTA_ADMIN_KEY
     ];
 
+    let sincronizandoAgora = false;
+
     async function enviarParaNuvem(chave, valorObj) {
       if (!clienteNuvem || !CHAVES_SINCRONIZADAS.includes(chave)) return;
       try {
-        await clienteNuvem
+        const { error } = await clienteNuvem
           .from(SUPABASE_TABELA)
           .upsert({ chave, valor: valorObj ?? null }, { onConflict: 'chave' });
+
+        if (error) {
+          console.error('Erro Supabase ao salvar:', chave, error.message || error);
+        }
       } catch (err) {
         console.error('Erro ao enviar para nuvem:', chave, err);
       }
     }
 
+    function atualizarInterfaceCompleta() {
+      if (!usuarioAtivo) return;
+      renderizarAlertaAtivo();
+      restaurarAlertaUltimaEntradaSeExistir();
+      renderizarNotificacoesSinoAutorizacao();
+      renderizarAutorizacoes();
+      renderizarMoradores();
+      atualizarListaSelecaoMoradores();
+      renderizarEncomendas();
+      renderizarCadastros();
+      verificarPessoaOuPlacaProibidaNoCadastro();
+    }
+
     async function sincronizarDadosDaNuvem() {
-      if (!clienteNuvem) return;
+      if (!clienteNuvem || sincronizandoAgora) return;
+      sincronizandoAgora = true;
       try {
         const { data, error } = await clienteNuvem
           .from(SUPABASE_TABELA)
@@ -1099,34 +1124,62 @@
           .in('chave', CHAVES_SINCRONIZADAS);
 
         if (error) {
-          console.error('Erro Supabase ao ler dados:', error);
+          console.error('Erro Supabase ao ler dados:', error.message || error);
           return;
         }
 
         if (!Array.isArray(data)) return;
 
+        const mapaNuvem = new Map();
         data.forEach(linha => {
-          if (!linha || !linha.chave) return;
-          if (linha.valor === null || linha.valor === undefined) {
-            localStorage.removeItem(linha.chave);
-          } else {
-            localStorage.setItem(linha.chave, JSON.stringify(linha.valor));
+          if (linha && linha.chave) {
+            mapaNuvem.set(linha.chave, linha.valor);
           }
         });
 
-        if (usuarioAtivo) {
-          renderizarAlertaAtivo();
-          restaurarAlertaUltimaEntradaSeExistir();
-          renderizarNotificacoesSinoAutorizacao();
-          renderizarAutorizacoes();
-          renderizarMoradores();
-          atualizarListaSelecaoMoradores();
-          renderizarEncomendas();
-          renderizarCadastros();
-          verificarPessoaOuPlacaProibidaNoCadastro();
+        let houveMudanca = false;
+
+        CHAVES_SINCRONIZADAS.forEach(chave => {
+          if (!mapaNuvem.has(chave)) return;
+          const valorNuvem = mapaNuvem.get(chave);
+          const atualLocal = localStorage.getItem(chave);
+
+          if (valorNuvem === null || valorNuvem === undefined) {
+            if (atualLocal !== null) {
+              localStorage.removeItem(chave);
+              houveMudanca = true;
+            }
+          } else {
+            const serializado = JSON.stringify(valorNuvem);
+            if (atualLocal !== serializado) {
+              localStorage.setItem(chave, serializado);
+              houveMudanca = true;
+            }
+          }
+        });
+
+        if (houveMudanca) {
+          atualizarInterfaceCompleta();
         }
       } catch (err) {
         console.error('Erro ao buscar dados da nuvem:', err);
+      } finally {
+        sincronizandoAgora = false;
+      }
+    }
+
+    if (clienteNuvem) {
+      try {
+        clienteNuvem
+          .channel('portaria-tempo-real')
+          .on(
+            'postgres_changes',
+            { event: '*', schema: 'public', table: SUPABASE_TABELA },
+            () => { sincronizarDadosDaNuvem(); }
+          )
+          .subscribe();
+      } catch (err) {
+        console.warn('Realtime indisponível, usando sincronização automática a cada 3s:', err);
       }
     }
 
@@ -2184,16 +2237,8 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_VISUALIZADOS_ADMIN_KEY || e.key === ULTIMA_ENTRADA_ALERTA_KEY) {
-        renderizarAlertaAtivo();
-        restaurarAlertaUltimaEntradaSeExistir();
-        renderizarNotificacoesSinoAutorizacao();
-        renderizarAutorizacoes();
-        renderizarMoradores();
-        atualizarListaSelecaoMoradores();
-        renderizarEncomendas();
-        renderizarCadastros();
-        verificarPessoaOuPlacaProibidaNoCadastro();
+      if (CHAVES_SINCRONIZADAS.includes(e.key)) {
+        atualizarInterfaceCompleta();
       }
     });
 
@@ -2297,14 +2342,7 @@
       } else if (forcarTelaPrincipal) {
         trocarAba('portaria_acessos');
       }
-      renderizarAutorizacoes();
-      renderizarAlertaAtivo();
-      restaurarAlertaUltimaEntradaSeExistir();
-      renderizarNotificacoesSinoAutorizacao();
-      atualizarListaSelecaoMoradores();
-      renderizarEncomendas();
-      renderizarCadastros();
-      renderizarMoradores();
+      atualizarInterfaceCompleta();
       sincronizarDadosDaNuvem();
     }
 
@@ -2358,6 +2396,10 @@
         const salvo = JSON.parse(localStorage.getItem(ULTIMA_ENTRADA_ALERTA_KEY));
         if (salvo && salvo.mensagem && salvo.cadastro) {
           mostrarAlerta(salvo.mensagem, 'sucesso', salvo.cadastro, false);
+        } else if (!salvo && cadastroAlertaAtual) {
+          alertaSistema.classList.add('hidden');
+          btnVisualizarCadastroAlerta.classList.add('hidden');
+          cadastroAlertaAtual = null;
         }
       } catch {}
     }
@@ -2823,7 +2865,13 @@
 
     function sincronizarBaseCompleta() {
       const listaCompleta = lerCadastrosDiretosDoStorage();
-      salvarComSeguranca(HISTORICO_CADASTROS_KEY, listaCompleta);
+      try {
+        const atual = localStorage.getItem(HISTORICO_CADASTROS_KEY);
+        const novo = JSON.stringify(listaCompleta);
+        if (atual !== novo) {
+          salvarComSeguranca(HISTORICO_CADASTROS_KEY, listaCompleta);
+        }
+      } catch {}
       return listaCompleta;
     }
 
@@ -3405,7 +3453,7 @@
     resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
-    setInterval(sincronizarDadosDaNuvem, 5000);
+    setInterval(sincronizarDadosDaNuvem, 3000);
 
     let sessaoSalva = '';
     try { sessaoSalva = localStorage.getItem(SESSAO_KEY) || ''; } catch {}
@@ -3427,4 +3475,3 @@
 
 </body>
 </html>
-mllqbiel32.github.io 
