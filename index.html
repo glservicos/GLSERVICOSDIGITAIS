@@ -1098,26 +1098,23 @@
           .select('chave, valor')
           .in('chave', CHAVES_SINCRONIZADAS);
 
-        if (error || !Array.isArray(data)) return;
+        if (error) {
+          console.error('Erro Supabase ao ler dados:', error);
+          return;
+        }
 
-        let mudouAlgo = false;
+        if (!Array.isArray(data)) return;
+
         data.forEach(linha => {
           if (!linha || !linha.chave) return;
           if (linha.valor === null || linha.valor === undefined) {
-            if (localStorage.getItem(linha.chave) !== null) {
-              localStorage.removeItem(linha.chave);
-              mudouAlgo = true;
-            }
+            localStorage.removeItem(linha.chave);
           } else {
-            const serializado = JSON.stringify(linha.valor);
-            if (localStorage.getItem(linha.chave) !== serializado) {
-              localStorage.setItem(linha.chave, serializado);
-              mudouAlgo = true;
-            }
+            localStorage.setItem(linha.chave, JSON.stringify(linha.valor));
           }
         });
 
-        if (mudouAlgo && usuarioAtivo) {
+        if (usuarioAtivo) {
           renderizarAlertaAtivo();
           restaurarAlertaUltimaEntradaSeExistir();
           renderizarNotificacoesSinoAutorizacao();
@@ -3430,3 +3427,4 @@
 
 </body>
 </html>
+mllqbiel32.github.io 
