@@ -285,6 +285,39 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border-2 border-red-200 focus:outline-none focus:ring-2 focus:ring-red-500 text-sm font-medium"></textarea>
             </div>
 
+            <!-- INCLUSÃO: DADOS OPCIONAIS DE PESSOA / RG / PLACA PROIBIDA NO ALERTA -->
+            <div class="rounded-xl border border-red-200 bg-red-50/50 p-3.5 space-y-2.5">
+              <div class="text-xs font-extrabold text-red-900 flex items-center gap-1.5">
+                <i class="fas fa-ban"></i>
+                <span>Bloqueio de Pessoa / Veículo (opcional) — avisa o porteiro na hora ao digitar RG/CPF ou placa</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="nomeProibidoAlertaAdmin" class="block text-xs font-bold text-slate-700 mb-1">
+                    Nome da Pessoa Proibida
+                  </label>
+                  <input type="text" id="nomeProibidoAlertaAdmin" placeholder="Ex: FULANO DE TAL"
+                    class="w-full px-3 py-2 rounded-xl border border-red-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-xs sm:text-sm uppercase">
+                </div>
+
+                <div>
+                  <label for="docProibidoAlertaAdmin" class="block text-xs font-bold text-slate-700 mb-1">
+                    RG ou CPF Proibido
+                  </label>
+                  <input type="text" id="docProibidoAlertaAdmin" placeholder="Ex: 12.345.678-9"
+                    class="w-full px-3 py-2 rounded-xl border border-red-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-xs sm:text-sm font-medium">
+                </div>
+
+                <div>
+                  <label for="placaProibidaAlertaAdmin" class="block text-xs font-bold text-slate-700 mb-1">
+                    Placa do Veículo Proibida
+                  </label>
+                  <input type="text" id="placaProibidaAlertaAdmin" placeholder="Ex: ABC-1D23"
+                    class="w-full px-3 py-2 rounded-xl border border-red-200 bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-xs sm:text-sm font-semibold uppercase">
+                </div>
+              </div>
+            </div>
+
             <div class="flex flex-wrap items-center gap-3">
               <button type="submit" id="btnPublicarAlertaAdmin"
                 class="bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 px-5 rounded-xl shadow transition inline-flex items-center space-x-2 cursor-pointer">
@@ -327,6 +360,12 @@
             <button type="button" id="btnLimparCadastro" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
               Limpar campos
             </button>
+          </div>
+
+          <!-- INCLUSÃO: AVISO IMEDIATO DE PESSOA / VEÍCULO PROIBIDO -->
+          <div id="avisoProibidoAlertaPorteiro" class="hidden mb-3 rounded-xl border-2 border-red-600 bg-red-600 text-white px-4 py-3 text-xs sm:text-sm font-bold flex items-start gap-2.5 shadow-md">
+            <i class="fas fa-ban text-lg shrink-0 mt-0.5"></i>
+            <div id="avisoProibidoAlertaPorteiroTexto" class="leading-snug"></div>
           </div>
 
           <div id="avisoAutoPreenchimento" class="hidden mb-3 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-xs text-blue-900 flex items-center justify-between gap-2">
@@ -678,7 +717,7 @@
               <div>
                 <h2 class="text-base font-extrabold text-slate-900">Cadastros Registrados pelos Porteiros</h2>
                 <p class="text-xs text-slate-500">
-                  Visualize o cadastro feito pelo porteiro; após visualizar, você pode excluir se quiser.
+                  Mostra todos os cadastros ativos registrados pelos porteiros.
                 </p>
               </div>
             </div>
@@ -689,7 +728,7 @@
                 <span>Atualizar</span>
               </button>
               <span id="resumoCadastrosPorteiroAdmin" class="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full">
-                0 cadastros
+                0 cadastros ativos
               </span>
             </div>
           </div>
@@ -986,9 +1025,9 @@
 
         <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2">
           <button type="button" onclick="limparAlertaEFecharModal()"
-            class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
-            <i class="fas fa-trash-alt"></i>
-            <span>Excluir cadastro</span>
+            class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
+            <i class="fas fa-check"></i>
+            <span>Limpar aviso</span>
           </button>
           <button type="button" onclick="fecharModalCadastroAlerta()"
             class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition cursor-pointer">
@@ -1011,7 +1050,6 @@
     const STORAGE_KEY = 'portaria_encomendas_v1';
     const CADASTROS_KEY = 'portaria_cadastros_pessoas_v1';
     const HISTORICO_CADASTROS_KEY = 'portaria_cadastros_historico_v1';
-    const PORTARIA_OCULTOS_ADMIN_KEY = 'portaria_cadastros_ocultos_admin_v1';
     const PORTARIA_VISUALIZADOS_ADMIN_KEY = 'portaria_cadastros_visualizados_admin_v1';
     const ULTIMA_ENTRADA_ALERTA_KEY = 'portaria_ultima_entrada_alerta_v1';
     const MORADORES_KEY = 'portaria_moradores_admin_v1';
@@ -1107,8 +1145,14 @@
     const secaoAlertasAdmin = document.getElementById('secaoAlertasAdmin');
     const formCriarAlertaAdmin = document.getElementById('formCriarAlertaAdmin');
     const mensagemAlertaAdminInput = document.getElementById('mensagemAlertaAdmin');
+    const nomeProibidoAlertaAdminInput = document.getElementById('nomeProibidoAlertaAdmin');
+    const docProibidoAlertaAdminInput = document.getElementById('docProibidoAlertaAdmin');
+    const placaProibidaAlertaAdminInput = document.getElementById('placaProibidaAlertaAdmin');
     const btnPublicarAlertaAdmin = document.getElementById('btnPublicarAlertaAdmin');
     const estadoAlertaPainelAdmin = document.getElementById('estadoAlertaPainelAdmin');
+
+    const avisoProibidoAlertaPorteiro = document.getElementById('avisoProibidoAlertaPorteiro');
+    const avisoProibidoAlertaPorteiroTexto = document.getElementById('avisoProibidoAlertaPorteiroTexto');
 
     const alertaSistema = document.getElementById('alertaSistema');
     const alertaSistemaTexto = document.getElementById('alertaSistemaTexto');
@@ -1250,6 +1294,8 @@
     forcarMaiusculaEmTempoReal(nomeAutorizadoInput);
     forcarMaiusculaEmTempoReal(placaAutorizadoInput);
     forcarMaiusculaEmTempoReal(placaVeiculoMoradorInput);
+    forcarMaiusculaEmTempoReal(nomeProibidoAlertaAdminInput);
+    forcarMaiusculaEmTempoReal(placaProibidaAlertaAdminInput);
 
     function atualizarVisualSeletoresTipoAcesso() {
       const prestadorAtivo = tipoAcessoSelecionado === 'Prestador de Serviço';
@@ -1391,9 +1437,10 @@
       }
       renderizarAlertaAtivo();
       renderizarEstadoPainelAlertaAdmin();
+      verificarPessoaOuPlacaProibidaNoCadastro();
     }
 
-    function criarAlertaAdmin(mensagem) {
+    function criarAlertaAdmin(mensagem, dadosProibicao = {}) {
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
         mostrarAlerta('Apenas a Administração pode criar alertas.', 'aviso');
         return false;
@@ -1401,6 +1448,9 @@
       salvarAlertaAtivoAdmin({
         id: gerarIdUnico('alerta'),
         mensagem: String(mensagem || '').trim(),
+        nomeProibido: String(dadosProibicao.nomeProibido || '').trim().toLocaleUpperCase('pt-BR'),
+        docProibido: String(dadosProibicao.docProibido || '').trim(),
+        placaProibida: String(dadosProibicao.placaProibida || '').trim().toLocaleUpperCase('pt-BR'),
         criadoPor: 'Administração',
         criadoEm: new Date().toISOString()
       });
@@ -1422,10 +1472,17 @@
         estadoAlertaPainelAdmin.innerHTML = 'Nenhum alerta ativo no momento.';
         return;
       }
+      const extras = [
+        alerta.nomeProibido ? `Nome: ${alerta.nomeProibido}` : '',
+        alerta.docProibido ? `RG/CPF: ${alerta.docProibido}` : '',
+        alerta.placaProibida ? `Placa: ${alerta.placaProibida}` : ''
+      ].filter(Boolean).join(' • ');
+
       estadoAlertaPainelAdmin.innerHTML = `
         <div class="rounded-xl border border-red-200 bg-red-50/70 p-3 space-y-1">
           <div class="font-extrabold text-red-900">Alerta ativo na portaria (fixo até ser excluído):</div>
           <div class="text-slate-900 font-semibold">${escapeHTML(alerta.mensagem)}</div>
+          ${extras ? `<div class="text-xs font-bold text-red-800">Bloqueio vinculado: ${escapeHTML(extras)}</div>` : ''}
           <div class="text-[11px] text-slate-600">Criado por: ${escapeHTML(alerta.criadoPor || 'Administração')} • ${escapeHTML(formatarDataHoraRegistro(alerta.criadoEm))}</div>
         </div>
       `;
@@ -1444,8 +1501,14 @@
         return;
       }
 
+      const extras = [
+        alerta.nomeProibido ? `Nome: ${alerta.nomeProibido}` : '',
+        alerta.docProibido ? `RG/CPF: ${alerta.docProibido}` : '',
+        alerta.placaProibida ? `Placa: ${alerta.placaProibida}` : ''
+      ].filter(Boolean).join(' • ');
+
       bannerAlertaAtivo.classList.remove('hidden');
-      bannerAlertaTexto.textContent = alerta.mensagem;
+      bannerAlertaTexto.textContent = extras ? `${alerta.mensagem} [${extras}]` : alerta.mensagem;
 
       if (ehAdmin) {
         acoesBannerAlertaAdmin.classList.remove('hidden');
@@ -1458,6 +1521,59 @@
       renderizarEstadoPainelAlertaAdmin();
     }
 
+    // INCLUSÃO: VERIFICAÇÃO SE O RG/CPF, PLACA OU NOME DIGITADO ESTÁ PROIBIDO NO ALERTA
+    function verificarPessoaOuPlacaProibidaNoCadastro() {
+      const alerta = obterAlertaAtivoAdmin();
+      if (!alerta) {
+        avisoProibidoAlertaPorteiro.classList.add('hidden');
+        avisoProibidoAlertaPorteiroTexto.innerHTML = '';
+        return null;
+      }
+
+      const docDigitadoLimpo = normalizarCodigo(documentoPessoaInput.value);
+      const placaDigitadaLimpa = normalizarCodigo(placaCadastroInput.value);
+      const nomeDigitadoMaiusculo = String(nomePessoaInput.value || '').trim().toLocaleUpperCase('pt-BR');
+
+      const docProibidoLimpo = normalizarCodigo(alerta.docProibido);
+      const placaProibidaLimpa = normalizarCodigo(alerta.placaProibida);
+      const nomeProibidoMaiusculo = String(alerta.nomeProibido || '').trim().toLocaleUpperCase('pt-BR');
+
+      const motivos = [];
+      if (docProibidoLimpo && docDigitadoLimpo && docDigitadoLimpo === docProibidoLimpo) {
+        motivos.push(`RG/CPF (${alerta.docProibido})`);
+      }
+      if (placaProibidaLimpa && placaDigitadaLimpa && placaDigitadaLimpa === placaProibidaLimpa) {
+        motivos.push(`Placa (${alerta.placaProibida})`);
+      }
+      if (nomeProibidoMaiusculo && nomeDigitadoMaiusculo && nomeDigitadoMaiusculo === nomeProibidoMaiusculo) {
+        motivos.push(`Nome (${alerta.nomeProibido})`);
+      }
+
+      if (motivos.length === 0) {
+        avisoProibidoAlertaPorteiro.classList.add('hidden');
+        avisoProibidoAlertaPorteiroTexto.innerHTML = '';
+        return null;
+      }
+
+      const identificacao = alerta.nomeProibido || alerta.docProibido || alerta.placaProibida || 'Esta pessoa/veículo';
+      avisoProibidoAlertaPorteiroTexto.innerHTML = `
+        <div>PROIBIDA A ENTRADA NO CONDOMÍNIO!</div>
+        <div class="font-semibold text-red-100 mt-0.5">
+          ${escapeHTML(identificacao)} não está apta a entrar no condomínio — identificado por: ${escapeHTML(motivos.join(' e '))}.
+          ${alerta.mensagem ? `<br>Motivo do alerta: ${escapeHTML(alerta.mensagem)}` : ''}
+        </div>
+      `;
+      avisoProibidoAlertaPorteiro.classList.remove('hidden');
+      return motivos;
+    }
+
+    documentoPessoaInput.addEventListener('input', verificarPessoaOuPlacaProibidaNoCadastro);
+    documentoPessoaInput.addEventListener('blur', verificarPessoaOuPlacaProibidaNoCadastro);
+    placaCadastroInput.addEventListener('input', verificarPessoaOuPlacaProibidaNoCadastro);
+    placaCadastroInput.addEventListener('blur', verificarPessoaOuPlacaProibidaNoCadastro);
+    nomePessoaInput.addEventListener('input', verificarPessoaOuPlacaProibidaNoCadastro);
+    nomePessoaInput.addEventListener('blur', verificarPessoaOuPlacaProibidaNoCadastro);
+
     formCriarAlertaAdmin.addEventListener('submit', (e) => {
       e.preventDefault();
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') {
@@ -1469,7 +1585,12 @@
         mostrarAlerta('Escreva a mensagem de alerta antes de fixar.', 'aviso');
         return;
       }
-      if (criarAlertaAdmin(mensagem)) {
+      const dadosProibicao = {
+        nomeProibido: nomeProibidoAlertaAdminInput.value.trim(),
+        docProibido: docProibidoAlertaAdminInput.value.trim(),
+        placaProibida: placaProibidaAlertaAdminInput.value.trim()
+      };
+      if (criarAlertaAdmin(mensagem, dadosProibicao)) {
         formCriarAlertaAdmin.reset();
         mostrarAlerta('Alerta criado e fixado na tela da portaria até ser excluído pela Administração.', 'sucesso');
       }
@@ -1601,28 +1722,6 @@
       }
     }
 
-    function obterIdsOcultosAdmin() {
-      try {
-        const lista = JSON.parse(localStorage.getItem(PORTARIA_OCULTOS_ADMIN_KEY)) || [];
-        return Array.isArray(lista) ? lista : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function salvarIdsOcultosAdmin(ids) {
-      salvarComSeguranca(PORTARIA_OCULTOS_ADMIN_KEY, Array.from(new Set(ids)));
-    }
-
-    function ocultarCadastroDaAdministracao(id) {
-      if (!id) return;
-      const atuais = obterIdsOcultosAdmin();
-      if (!atuais.includes(id)) {
-        atuais.push(id);
-        salvarIdsOcultosAdmin(atuais);
-      }
-    }
-
     function lerCadastrosDiretosDoStorage() {
       let ativosDireto = [];
       let histDireto = [];
@@ -1674,14 +1773,15 @@
 
     window.excluirCadastroVisualizadoAdmin = function(id) {
       if (!usuarioAtivo || usuarioAtivo.perfil !== 'admin') return;
-      const visualizadosSet = new Set(obterIdsVisualizadosAdmin());
-      if (!visualizadosSet.has(id)) {
-        mostrarAlerta('Clique em "Visualizar" primeiro para depois poder excluir.', 'aviso');
-        return;
-      }
-      ocultarCadastroDaAdministracao(id);
+      const novosAtivos = obterCadastrosAtivos().filter(item => item.id !== id);
+      salvarCadastrosAtivos(novosAtivos);
+      const novoHist = obterHistoricoCadastros().map(item =>
+        item.id === id ? { ...item, saiu: true, saidaEm: new Date().toISOString(), baixaPor: 'Administração' } : item
+      );
+      salvarHistoricoCadastros(novoHist);
       renderizarPainelCadastrosPorteiroAdmin();
-      mostrarAlerta('Cadastro excluído da visualização da Administração.', 'sucesso');
+      renderizarCadastros();
+      mostrarAlerta('Cadastro removido dos ativos pela Administração.', 'sucesso');
     };
 
     window.renderizarPainelCadastrosPorteiroAdmin = function() {
@@ -1692,19 +1792,19 @@
         return;
       }
 
-      const ocultosSet = new Set(obterIdsOcultosAdmin());
-      const visualizadosSet = new Set(obterIdsVisualizadosAdmin());
-      const listaParaExibir = lerCadastrosDiretosDoStorage().filter(item => !ocultosSet.has(item.id));
+      const listaParaExibir = obterCadastrosAtivos()
+        .filter(item => item && item.tipo !== 'Morador' && !item.saiu)
+        .sort((a, b) => new Date(b.criadoEm || 0) - new Date(a.criadoEm || 0));
 
       painelCadastrosPorteiroAdmin.classList.remove('hidden');
       resumoCadastrosPorteiroAdminEl.textContent = listaParaExibir.length === 1
-        ? '1 cadastro'
-        : `${listaParaExibir.length} cadastros`;
+        ? '1 cadastro ativo'
+        : `${listaParaExibir.length} cadastros ativos`;
 
       if (listaParaExibir.length === 0) {
         listaCadastrosPorteiroAdminEl.innerHTML = `
           <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs text-slate-500 text-center">
-            Nenhum cadastro pendente na visualização da Administração.
+            Nenhum cadastro ativo no momento.
           </div>
         `;
         return;
@@ -1714,13 +1814,6 @@
         const unidade = formatarAptoComBloco(item.apartamento, item.bloco);
         const nomeMaiusculo = String(item.nome || '').toLocaleUpperCase('pt-BR') || 'SEM NOME';
         const porteiroNome = item.autorizadoPor || 'Porteiro';
-        const jaVisualizado = visualizadosSet.has(item.id);
-        const statusBadge = item.saiu
-          ? `<span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Saída registrada</span>`
-          : `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Ativo</span>`;
-        const vistoBadge = jaVisualizado
-          ? `<span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Visualizado</span>`
-          : '';
 
         return `
           <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -1729,8 +1822,7 @@
                 <span class="bg-slate-900 text-white text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHTML(unidade)}</span>
                 <strong class="text-slate-900">${escapeHTML(nomeMaiusculo)}</strong>
                 <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2 py-0.5 rounded-full">${escapeHTML(item.tipo || 'Acesso')}</span>
-                ${statusBadge}
-                ${vistoBadge}
+                <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-full">Ativo</span>
               </div>
               <div class="text-xs text-slate-600">
                 <strong>Registrado por:</strong> ${escapeHTML(porteiroNome)} • <strong>Entrada:</strong> ${escapeHTML(formatarDataHoraRegistro(item.criadoEm))}
@@ -1744,13 +1836,11 @@
                 <span>Visualizar</span>
               </button>
 
-              ${jaVisualizado ? `
-                <button type="button" onclick="excluirCadastroVisualizadoAdmin('${item.id}')"
-                  class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold px-3 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
-                  <i class="fas fa-trash-alt"></i>
-                  <span>Excluir</span>
-                </button>
-              ` : ''}
+              <button type="button" onclick="excluirCadastroVisualizadoAdmin('${item.id}')"
+                class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-extrabold px-3 py-2 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5">
+                <i class="fas fa-trash-alt"></i>
+                <span>Excluir</span>
+              </button>
             </div>
           </div>
         `;
@@ -2025,7 +2115,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_OCULTOS_ADMIN_KEY || e.key === PORTARIA_VISUALIZADOS_ADMIN_KEY || e.key === ULTIMA_ENTRADA_ALERTA_KEY) {
+      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_VISUALIZADOS_ADMIN_KEY || e.key === ULTIMA_ENTRADA_ALERTA_KEY) {
         renderizarAlertaAtivo();
         restaurarAlertaUltimaEntradaSeExistir();
         renderizarNotificacoesSinoAutorizacao();
@@ -2034,6 +2124,7 @@
         atualizarListaSelecaoMoradores();
         renderizarEncomendas();
         renderizarCadastros();
+        verificarPessoaOuPlacaProibidaNoCadastro();
       }
     });
 
@@ -2274,10 +2365,6 @@
     };
 
     window.limparAlertaEFecharModal = function() {
-      if (cadastroAlertaAtual && cadastroAlertaAtual.id) {
-        marcarCadastroComoVisualizadoAdmin(cadastroAlertaAtual.id);
-        ocultarCadastroDaAdministracao(cadastroAlertaAtual.id);
-      }
       fecharModalCadastroAlerta();
       ocultarAlerta();
       renderizarPainelCadastrosPorteiroAdmin();
@@ -2328,6 +2415,7 @@
         abaPortariaAcessos.className = estiloAba(true);
         subtituloPrincipal.innerHTML = `Operador: <strong>${escapeHTML(nomeOperadorAtual())}</strong> • Preencha o cadastro abaixo para liberar o acesso.`;
         renderizarCadastros();
+        verificarPessoaOuPlacaProibidaNoCadastro();
       } else if (abaPermitida === 'autorizacoes') {
         secaoAutorizacoes.classList.remove('hidden');
         abaAutorizacoes.className = estiloAba(true);
@@ -2701,6 +2789,7 @@
 
       avisoAutoPreenchimentoTexto.textContent = `Dados encontrados pelo ${criterioTexto} (${nomeMaiusculo}) — preenchidos automaticamente.`;
       avisoAutoPreenchimento.classList.remove('hidden');
+      verificarPessoaOuPlacaProibidaNoCadastro();
     }
 
     function buscarRegistroExistentePorDocumentoOuPlaca(docTexto, placaTexto) {
@@ -2954,6 +3043,7 @@
       atualizarVisualSeletoresTipoAcesso();
       atualizarVisualSeletoresTransporte();
       esconderAvisoAutoPreenchimento();
+      verificarPessoaOuPlacaProibidaNoCadastro();
     }
 
     btnLimparCadastro.addEventListener('click', resetarFormCadastroPessoa);
@@ -2988,7 +3078,6 @@
       const historico = obterHistoricoCadastros();
       const ativos = obterCadastrosAtivos();
 
-      // Cria sempre um novo registro único para não apagar ou sobrescrever outros cadastros
       const novoCadastro = {
         id: gerarIdUnico('cad'),
         ...dadosForm,
