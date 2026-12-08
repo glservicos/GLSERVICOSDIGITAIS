@@ -1003,6 +1003,23 @@
 
     </main>
 
+    <!-- BOLHA FLUTUANTE DE AUTORIZAÇÃO NA TELA -->
+    <div id="bolhaAutorizacaoFlutuante"
+      class="hidden fixed bottom-5 right-5 z-50 w-80 sm:w-96 bg-white text-slate-800 rounded-2xl shadow-2xl border-2 border-blue-500 overflow-hidden">
+      <div class="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-extrabold flex items-center justify-center">
+            <i class="fas fa-key"></i>
+          </span>
+          <span class="text-xs sm:text-sm font-extrabold">Nova Autorização</span>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-600 text-white px-2 py-0.5 rounded-full">
+          Autorização
+        </span>
+      </div>
+      <div id="conteudoBolhaAutorizacaoFlutuante" class="p-3.5 space-y-2"></div>
+    </div>
+
     <!-- MODAL DE DETALHES DO CADASTRO -->
     <div id="modalDetalhesCadastroAdmin"
       class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1118,6 +1135,7 @@
           renderizarAlertaAtivo();
           restaurarAlertaUltimaEntradaSeExistir();
           renderizarNotificacoesSinoAutorizacao();
+          renderizarBolhaAutorizacaoFlutuante();
           renderizarAutorizacoes();
           renderizarMoradores();
           atualizarListaSelecaoMoradores();
@@ -1211,6 +1229,9 @@
     const badgeNotificacaoSino = document.getElementById('badgeNotificacaoSino');
     const painelNotificacoes = document.getElementById('painelNotificacoes');
     const listaNotificacoesPainel = document.getElementById('listaNotificacoesPainel');
+
+    const bolhaAutorizacaoFlutuante = document.getElementById('bolhaAutorizacaoFlutuante');
+    const conteudoBolhaAutorizacaoFlutuante = document.getElementById('conteudoBolhaAutorizacaoFlutuante');
 
     const bannerAlertaAtivo = document.getElementById('bannerAlertaAtivo');
     const bannerAlertaTexto = document.getElementById('bannerAlertaTexto');
@@ -1706,6 +1727,7 @@
       salvarComSeguranca(AUTORIZACOES_ADMIN_KEY, lista);
       renderizarAutorizacoes();
       renderizarNotificacoesSinoAutorizacao();
+      renderizarBolhaAutorizacaoFlutuante();
     }
 
     function autorizacaoNaoVistaPeloPorteiroAtual(aut) {
@@ -1770,8 +1792,63 @@
         registrarCliqueVisualizacaoPorteiro(id, true);
       }
       painelNotificacoes.classList.add('hidden');
+      renderizarBolhaAutorizacaoFlutuante();
       trocarAba('autorizacoes');
     };
+
+    window.visualizarBolhaAutorizacao = function(id) {
+      if (usuarioAtivo && usuarioAtivo.perfil === 'porteiro') {
+        registrarCliqueVisualizacaoPorteiro(id, true);
+      }
+      painelNotificacoes.classList.add('hidden');
+      renderizarBolhaAutorizacaoFlutuante();
+      trocarAba('autorizacoes');
+    };
+
+    function renderizarBolhaAutorizacaoFlutuante() {
+      if (!usuarioAtivo || usuarioAtivo.perfil !== 'porteiro') {
+        bolhaAutorizacaoFlutuante.classList.add('hidden');
+        conteudoBolhaAutorizacaoFlutuante.innerHTML = '';
+        return;
+      }
+
+      const pendentesNaoVistas = obterAutorizacoesAdmin().filter(
+        a => a.status === 'pendente' && autorizacaoNaoVistaPeloPorteiroAtual(a)
+      );
+
+      if (pendentesNaoVistas.length === 0) {
+        bolhaAutorizacaoFlutuante.classList.add('hidden');
+        conteudoBolhaAutorizacaoFlutuante.innerHTML = '';
+        return;
+      }
+
+      const aut = pendentesNaoVistas[0];
+      const unidade = formatarAptoComBloco(aut.apartamento, aut.bloco);
+      const autorizadaPor = aut.autorizadoPor || RESPONSAVEL_AUTORIZACAO_ADMIN;
+
+      conteudoBolhaAutorizacaoFlutuante.innerHTML = `
+        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span class="font-bold text-blue-700">${escapeHTML(unidade)}</span>
+          <span>${escapeHTML(formatarDataHoraRegistro(aut.criadoEm))}</span>
+        </div>
+        <div class="text-xs sm:text-sm font-extrabold text-slate-900">
+          ${escapeHTML(aut.nome)} <span class="font-semibold text-slate-600">(${escapeHTML(aut.funcao)})</span>
+        </div>
+        <div class="text-[11px] text-slate-600">
+          Autorizado por: <strong>${escapeHTML(autorizadaPor)}</strong>
+          ${pendentesNaoVistas.length > 1 ? ` • <span class="font-bold text-blue-700">+${pendentesNaoVistas.length - 1} pendente(s)</span>` : ''}
+        </div>
+        <div class="pt-1 flex justify-end">
+          <button type="button" onclick="visualizarBolhaAutorizacao('${aut.id}')"
+            class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
+            <i class="fas fa-eye"></i>
+            <span>Visualizar autorização</span>
+          </button>
+        </div>
+      `;
+
+      bolhaAutorizacaoFlutuante.classList.remove('hidden');
+    }
 
     function obterIdsVisualizadosAdmin() {
       try {
@@ -1982,6 +2059,7 @@
       if (!usuarioAtivo) {
         wrapperSinoNotificacao.classList.add('hidden');
         painelNotificacoes.classList.add('hidden');
+        renderizarBolhaAutorizacaoFlutuante();
         return;
       }
 
@@ -2013,6 +2091,7 @@
             Nenhuma autorização nova no momento.
           </div>
         `;
+        renderizarBolhaAutorizacaoFlutuante();
         return;
       }
 
@@ -2040,6 +2119,8 @@
           </div>
         `;
       }).join('');
+
+      renderizarBolhaAutorizacaoFlutuante();
     }
 
     function renderizarAutorizacoes() {
@@ -2188,6 +2269,7 @@
         renderizarAlertaAtivo();
         restaurarAlertaUltimaEntradaSeExistir();
         renderizarNotificacoesSinoAutorizacao();
+        renderizarBolhaAutorizacaoFlutuante();
         renderizarAutorizacoes();
         renderizarMoradores();
         atualizarListaSelecaoMoradores();
@@ -2280,6 +2362,7 @@
       renderizarAlertaAtivo();
       restaurarAlertaUltimaEntradaSeExistir();
       renderizarNotificacoesSinoAutorizacao();
+      renderizarBolhaAutorizacaoFlutuante();
     }
 
     function ativarSessao(chaveUsuario, forcarTelaPrincipal = true) {
@@ -2301,6 +2384,7 @@
       renderizarAlertaAtivo();
       restaurarAlertaUltimaEntradaSeExistir();
       renderizarNotificacoesSinoAutorizacao();
+      renderizarBolhaAutorizacaoFlutuante();
       atualizarListaSelecaoMoradores();
       renderizarEncomendas();
       renderizarCadastros();
@@ -2313,6 +2397,7 @@
       abaAtual = 'portaria_acessos';
       cadastroAlertaAtual = null;
       fecharModalCadastroAlerta();
+      renderizarBolhaAutorizacaoFlutuante();
       try { localStorage.removeItem(SESSAO_KEY); } catch {}
       painelNotificacoes.classList.add('hidden');
       atualizarEstadoAbasNavegacao(false);
@@ -2455,7 +2540,7 @@
     window.trocarAba = function(aba) {
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
       const abasAdmin = ['autorizacoes', 'alertas', 'encomendas', 'moradores'];
-      const abasPorteiro = ['portaria_acessos', 'encomendas'];
+      const abasPorteiro = ['portaria_acessos', 'encomendas', 'autorizacoes'];
       const abaSolicitada = String(aba || '').trim();
       const abaPermitida = ehAdmin
         ? (abasAdmin.includes(abaSolicitada) ? abaSolicitada : 'autorizacoes')
@@ -3417,6 +3502,7 @@
       renderizarAutorizacoes();
       renderizarAlertaAtivo();
       renderizarNotificacoesSinoAutorizacao();
+      renderizarBolhaAutorizacaoFlutuante();
       atualizarListaSelecaoMoradores();
       renderizarEncomendas();
       renderizarCadastros();
