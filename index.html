@@ -165,13 +165,13 @@
           </div>
 
           <span id="contadorPendentes" class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold px-2.5 py-1 rounded-full">
-            0 pendentes
+            0 encomendas
           </span>
           <span id="contadorMoradoresTopo" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-2.5 py-1 rounded-full">
             0 moradores
           </span>
           <span id="contadorCadastros" class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-semibold px-2.5 py-1 rounded-full">
-            0 ativos
+            0 cadastrados
           </span>
           <span id="badgePerfilAtivo" class="bg-slate-700 text-slate-100 border border-slate-600 text-xs font-bold px-2.5 py-1 rounded-full">
             Operador
@@ -2812,7 +2812,7 @@
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
 
       const pendentes = todas.filter(item => item.status !== 'entregue').length;
-      contadorPendentesEl.textContent = `${pendentes} ${pendentes === 1 ? 'pendente' : 'pendentes'}`;
+      contadorPendentesEl.textContent = `${pendentes} encomendas`;
 
       const filtradas = todas.filter(item => {
         if (!termo) return true;
@@ -3076,7 +3076,7 @@
       const ativos = obterCadastrosAtivos().filter(item => item.tipo !== 'Morador');
       const moradoresCadastrados = obterMoradores();
 
-      contadorCadastrosEl.textContent = `${ativos.length} ${ativos.length === 1 ? 'ativo' : 'ativos'}`;
+      contadorCadastrosEl.textContent = `${ativos.length} cadastrados`;
       renderizarPainelCadastrosPorteiroAdmin();
 
       const statusFiltro = filtroStatusCadastroInput.value;
