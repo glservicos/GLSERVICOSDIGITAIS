@@ -663,34 +663,19 @@
             <input type="hidden" id="whatsapp" value="">
             <input type="hidden" id="emailMoradorEncomenda" value="">
 
-            <!-- 2 BOTÕES SELECIONÁVEIS: ENVIAR E-MAIL E ENVIAR WHATSAPP -->
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button type="button" id="btnSelecionarEnviarEmail" onclick="alternarOpcaoEnvioEncomenda('email')" aria-pressed="false"
                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition">
                 <i class="fas fa-envelope text-sm"></i>
                 <span>Enviar e-mail</span>
               </button>
-
-              <button type="button" id="btnSelecionarEnviarWhatsApp" onclick="alternarOpcaoEnvioEncomenda('whatsapp')" aria-pressed="true"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition">
-                <i class="fab fa-whatsapp text-base"></i>
-                <span>Enviar WhatsApp</span>
-              </button>
-            </div>
-
-            <div class="flex items-center space-x-2 pt-0.5">
-              <input type="checkbox" id="abrirWhatsAuto" checked
-                class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500 cursor-pointer">
-              <label for="abrirWhatsAuto" class="text-xs text-slate-700 select-none cursor-pointer">
-                Abrir WhatsApp do morador assim que registrar
-              </label>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-0.5">
               <button type="submit" id="btnRegistrarEncomenda"
                 class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-5 rounded-xl shadow-sm transition duration-200 inline-flex items-center space-x-2 text-sm cursor-pointer">
                 <i class="fas fa-paper-plane text-sm"></i>
-                <span id="textoBotaoRegistrarEncomenda">Registrar e Enviar WhatsApp</span>
+                <span id="textoBotaoRegistrarEncomenda">Registrar Encomenda</span>
               </button>
             </div>
           </form>
@@ -1212,7 +1197,7 @@
     let moradorSubstituirId = null;
     let tipoAcessoSelecionado = '';
     let transporteSelecionado = '';
-    let enviarWhatsAppSelecionado = true;
+    let enviarWhatsAppSelecionado = false;
     let enviarEmailSelecionado = false;
     let cadastroAlertaAtual = null;
 
@@ -1309,11 +1294,9 @@
     const whatsappInput = document.getElementById('whatsapp');
     const emailMoradorEncomendaInput = document.getElementById('emailMoradorEncomenda');
     const btnSelecionarEnviarEmail = document.getElementById('btnSelecionarEnviarEmail');
-    const btnSelecionarEnviarWhatsApp = document.getElementById('btnSelecionarEnviarWhatsApp');
     const textoBotaoRegistrarEncomenda = document.getElementById('textoBotaoRegistrarEncomenda');
     const remetenteSelect = document.getElementById('remetenteSelect');
     const remetenteOpcionalInput = document.getElementById('remetenteOpcional');
-    const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
 
     const btnLimparForm = document.getElementById('btnLimparForm');
     const listaEncomendasEl = document.getElementById('listaEncomendas');
@@ -1386,22 +1369,13 @@
 
     function atualizarVisualOpcoesEnvioEncomenda() {
       btnSelecionarEnviarEmail.setAttribute('aria-pressed', String(enviarEmailSelecionado));
-      btnSelecionarEnviarWhatsApp.setAttribute('aria-pressed', String(enviarWhatsAppSelecionado));
 
       btnSelecionarEnviarEmail.className = enviarEmailSelecionado
         ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition'
         : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition';
 
-      btnSelecionarEnviarWhatsApp.className = enviarWhatsAppSelecionado
-        ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition'
-        : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition';
-
-      if (enviarEmailSelecionado && enviarWhatsAppSelecionado) {
-        textoBotaoRegistrarEncomenda.textContent = 'Registrar e Enviar WhatsApp e E-mail';
-      } else if (enviarEmailSelecionado) {
+      if (enviarEmailSelecionado) {
         textoBotaoRegistrarEncomenda.textContent = 'Registrar e Enviar E-mail';
-      } else if (enviarWhatsAppSelecionado) {
-        textoBotaoRegistrarEncomenda.textContent = 'Registrar e Enviar WhatsApp';
       } else {
         textoBotaoRegistrarEncomenda.textContent = 'Registrar Encomenda';
       }
@@ -1410,8 +1384,6 @@
     window.alternarOpcaoEnvioEncomenda = function(opcao) {
       if (opcao === 'email') {
         enviarEmailSelecionado = !enviarEmailSelecionado;
-      } else if (opcao === 'whatsapp') {
-        enviarWhatsAppSelecionado = !enviarWhatsAppSelecionado;
       }
       atualizarVisualOpcoesEnvioEncomenda();
     };
@@ -2778,9 +2750,7 @@
     }
 
     function limparFormularioEncomenda() {
-      const manterMarcado = abrirWhatsAutoInput.checked;
       formEncomenda.reset();
-      abrirWhatsAutoInput.checked = manterMarcado;
       selecaoMoradorWhats.value = '';
       remetenteSelect.value = '';
       remetenteOpcionalInput.value = '';
@@ -2789,7 +2759,7 @@
       moradorInput.value = '';
       whatsappInput.value = '';
       emailMoradorEncomendaInput.value = '';
-      enviarWhatsAppSelecionado = true;
+      enviarWhatsAppSelecionado = false;
       enviarEmailSelecionado = false;
       atualizarVisualOpcoesEnvioEncomenda();
       esconderAvisoMorador();
@@ -2927,7 +2897,7 @@
         morador: moradorInput.value.trim().toLocaleUpperCase('pt-BR'),
         whatsapp: whatsappInput.value.trim(),
         email: emailMoradorEncomendaInput.value.trim(),
-        enviarWhatsApp: enviarWhatsAppSelecionado,
+        enviarWhatsApp: false,
         enviarEmail: enviarEmailSelecionado,
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
@@ -2939,22 +2909,8 @@
 
       salvarEncomendas([novaEncomenda, ...obterEncomendas()]);
       renderizarEncomendas();
-
-      const deveAbrirWhats = enviarWhatsAppSelecionado && abrirWhatsAutoInput.checked;
-      const linkWhats = gerarLinkWhatsApp(novaEncomenda);
-      const temTelefoneValido = Boolean(normalizarTelefoneWhatsApp(novaEncomenda.whatsapp));
-
       limparFormularioEncomenda();
-
-      if (deveAbrirWhats) {
-        if (!temTelefoneValido) {
-          mostrarAlerta('Encomenda registrada! Cadastre ou selecione um morador com WhatsApp válido para abrir o chat.', 'aviso');
-          return;
-        }
-        window.open(linkWhats, 'whatsapp_web_portaria', 'noopener,noreferrer');
-      } else {
-        mostrarAlerta('Encomenda registrada com sucesso!', 'sucesso');
-      }
+      mostrarAlerta('Encomenda registrada com sucesso!', 'sucesso');
     });
 
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
