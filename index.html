@@ -661,6 +661,22 @@
             </div>
 
             <input type="hidden" id="whatsapp" value="">
+            <input type="hidden" id="emailMoradorEncomenda" value="">
+
+            <!-- 2 BOTÕES SELECIONÁVEIS: ENVIAR E-MAIL E ENVIAR WHATSAPP -->
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button type="button" id="btnSelecionarEnviarEmail" onclick="alternarOpcaoEnvioEncomenda('email')" aria-pressed="false"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition">
+                <i class="fas fa-envelope text-sm"></i>
+                <span>Enviar e-mail</span>
+              </button>
+
+              <button type="button" id="btnSelecionarEnviarWhatsApp" onclick="alternarOpcaoEnvioEncomenda('whatsapp')" aria-pressed="true"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition">
+                <i class="fab fa-whatsapp text-base"></i>
+                <span>Enviar WhatsApp</span>
+              </button>
+            </div>
 
             <div class="flex items-center space-x-2 pt-0.5">
               <input type="checkbox" id="abrirWhatsAuto" checked
@@ -673,8 +689,8 @@
             <div class="flex flex-wrap items-center gap-3 pt-0.5">
               <button type="submit" id="btnRegistrarEncomenda"
                 class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 px-5 rounded-xl shadow-sm transition duration-200 inline-flex items-center space-x-2 text-sm cursor-pointer">
-                <i class="fab fa-whatsapp text-base"></i>
-                <span>Registrar e Enviar WhatsApp</span>
+                <i class="fas fa-paper-plane text-sm"></i>
+                <span id="textoBotaoRegistrarEncomenda">Registrar e Enviar WhatsApp</span>
               </button>
             </div>
           </form>
@@ -915,51 +931,30 @@
               </div>
             </div>
 
-            <!-- BOTÕES SELECIONÁVEIS DE WHATSAPP E E-MAIL -->
-            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-3">
-              <span class="block text-xs sm:text-sm font-bold text-slate-800">
-                Canais de Contato / Notificação do Morador
-              </span>
-
-              <div class="flex flex-wrap items-center gap-2.5">
-                <button type="button" id="btnCanalWhatsapp" onclick="alternarCanalContatoMorador('whatsapp')" aria-pressed="true"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition">
-                  <i class="fab fa-whatsapp text-base"></i>
-                  <span>WhatsApp</span>
-                </button>
-
-                <button type="button" id="btnCanalEmail" onclick="alternarCanalContatoMorador('email')" aria-pressed="false"
-                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition">
-                  <i class="fas fa-envelope text-sm"></i>
-                  <span>E-mail</span>
-                </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="numeroMoradorCad" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                  WhatsApp do Morador (com DDD) *
+                </label>
+                <input type="tel" id="numeroMoradorCad" inputmode="numeric" required placeholder="Ex: (11) 90000-0000"
+                  class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div id="campoWhatsappMoradorBox">
-                  <label for="numeroMoradorCad" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                    WhatsApp do Morador (com DDD)
-                  </label>
-                  <input type="tel" id="numeroMoradorCad" inputmode="numeric" placeholder="Ex: (11) 90000-0000"
-                    class="w-full px-3 py-2 rounded-xl border-2 border-emerald-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
-                </div>
-
-                <div id="campoEmailMoradorBox" class="hidden">
-                  <label for="emailMoradorCad" class="block text-xs sm:text-sm font-bold text-slate-800 mb-1">
-                    E-mail do Morador
-                  </label>
-                  <input type="email" id="emailMoradorCad" placeholder="Ex: morador@email.com"
-                    class="w-full px-3 py-2 rounded-xl border-2 border-blue-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm font-medium">
-                </div>
-
-                <div>
-                  <label for="rgCpfMoradorCad" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
-                    RG ou CPF
-                  </label>
-                  <input type="text" id="rgCpfMoradorCad" placeholder="Opcional"
-                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                </div>
+              <div>
+                <label for="rgCpfMoradorCad" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                  RG ou CPF
+                </label>
+                <input type="text" id="rgCpfMoradorCad" placeholder="Opcional"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
               </div>
+            </div>
+
+            <div>
+              <label for="emailMoradorCad" class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">
+                E-mail do Morador (opcional)
+              </label>
+              <input type="email" id="emailMoradorCad" placeholder="Ex: morador@email.com"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
             </div>
 
             <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
@@ -1217,8 +1212,8 @@
     let moradorSubstituirId = null;
     let tipoAcessoSelecionado = '';
     let transporteSelecionado = '';
-    let canalWhatsappSelecionado = true;
-    let canalEmailSelecionado = false;
+    let enviarWhatsAppSelecionado = true;
+    let enviarEmailSelecionado = false;
     let cadastroAlertaAtual = null;
 
     function gerarIdUnico(prefixo) {
@@ -1312,6 +1307,10 @@
     const blocoEncomendaInput = document.getElementById('blocoEncomenda');
     const moradorInput = document.getElementById('morador');
     const whatsappInput = document.getElementById('whatsapp');
+    const emailMoradorEncomendaInput = document.getElementById('emailMoradorEncomenda');
+    const btnSelecionarEnviarEmail = document.getElementById('btnSelecionarEnviarEmail');
+    const btnSelecionarEnviarWhatsApp = document.getElementById('btnSelecionarEnviarWhatsApp');
+    const textoBotaoRegistrarEncomenda = document.getElementById('textoBotaoRegistrarEncomenda');
     const remetenteSelect = document.getElementById('remetenteSelect');
     const remetenteOpcionalInput = document.getElementById('remetenteOpcional');
     const abrirWhatsAutoInput = document.getElementById('abrirWhatsAuto');
@@ -1369,10 +1368,6 @@
     const avisoAptoOcupadoTexto = document.getElementById('avisoAptoOcupadoTexto');
     const btnSubstituirMoradorApto = document.getElementById('btnSubstituirMoradorApto');
     const nomeMoradorCadInput = document.getElementById('nomeMoradorCad');
-    const btnCanalWhatsapp = document.getElementById('btnCanalWhatsapp');
-    const btnCanalEmail = document.getElementById('btnCanalEmail');
-    const campoWhatsappMoradorBox = document.getElementById('campoWhatsappMoradorBox');
-    const campoEmailMoradorBox = document.getElementById('campoEmailMoradorBox');
     const numeroMoradorCadInput = document.getElementById('numeroMoradorCad');
     const emailMoradorCadInput = document.getElementById('emailMoradorCad');
     const aptoMoradorCadInput = document.getElementById('aptoMoradorCad');
@@ -1389,40 +1384,36 @@
     const buscaMoradorInput = document.getElementById('buscaMorador');
     const listaMoradoresEl = document.getElementById('listaMoradores');
 
-    function atualizarCanaisContatoMorador() {
-      btnCanalWhatsapp.setAttribute('aria-pressed', String(canalWhatsappSelecionado));
-      btnCanalEmail.setAttribute('aria-pressed', String(canalEmailSelecionado));
+    function atualizarVisualOpcoesEnvioEncomenda() {
+      btnSelecionarEnviarEmail.setAttribute('aria-pressed', String(enviarEmailSelecionado));
+      btnSelecionarEnviarWhatsApp.setAttribute('aria-pressed', String(enviarWhatsAppSelecionado));
 
-      btnCanalWhatsapp.className = canalWhatsappSelecionado
-        ? 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition'
-        : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition';
+      btnSelecionarEnviarEmail.className = enviarEmailSelecionado
+        ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition'
+        : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition';
 
-      btnCanalEmail.className = canalEmailSelecionado
-        ? 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border-2 border-blue-600 bg-blue-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition'
-        : 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition';
+      btnSelecionarEnviarWhatsApp.className = enviarWhatsAppSelecionado
+        ? 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer select-none transition'
+        : 'inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer select-none transition';
 
-      if (canalWhatsappSelecionado) {
-        campoWhatsappMoradorBox.classList.remove('hidden');
+      if (enviarEmailSelecionado && enviarWhatsAppSelecionado) {
+        textoBotaoRegistrarEncomenda.textContent = 'Registrar e Enviar WhatsApp e E-mail';
+      } else if (enviarEmailSelecionado) {
+        textoBotaoRegistrarEncomenda.textContent = 'Registrar e Enviar E-mail';
+      } else if (enviarWhatsAppSelecionado) {
+        textoBotaoRegistrarEncomenda.textContent = 'Registrar e Enviar WhatsApp';
       } else {
-        campoWhatsappMoradorBox.classList.add('hidden');
-        numeroMoradorCadInput.value = '';
-      }
-
-      if (canalEmailSelecionado) {
-        campoEmailMoradorBox.classList.remove('hidden');
-      } else {
-        campoEmailMoradorBox.classList.add('hidden');
-        emailMoradorCadInput.value = '';
+        textoBotaoRegistrarEncomenda.textContent = 'Registrar Encomenda';
       }
     }
 
-    window.alternarCanalContatoMorador = function(canal) {
-      if (canal === 'whatsapp') {
-        canalWhatsappSelecionado = !canalWhatsappSelecionado;
-      } else if (canal === 'email') {
-        canalEmailSelecionado = !canalEmailSelecionado;
+    window.alternarOpcaoEnvioEncomenda = function(opcao) {
+      if (opcao === 'email') {
+        enviarEmailSelecionado = !enviarEmailSelecionado;
+      } else if (opcao === 'whatsapp') {
+        enviarWhatsAppSelecionado = !enviarWhatsAppSelecionado;
       }
-      atualizarCanaisContatoMorador();
+      atualizarVisualOpcoesEnvioEncomenda();
     };
 
     function escapeHTML(str) {
@@ -1543,9 +1534,6 @@
     function resetarFormMorador() {
       formMorador.reset();
       blocoMoradorCadInput.value = 'Bloco A';
-      canalWhatsappSelecionado = true;
-      canalEmailSelecionado = false;
-      atualizarCanaisContatoMorador();
       possuiVeiculoMoradorCheckbox.checked = false;
       alternarCamposVeiculoMorador(false);
     }
@@ -2713,6 +2701,7 @@
         blocoEncomendaInput.value = 'Bloco A';
         moradorInput.value = '';
         whatsappInput.value = '';
+        emailMoradorEncomendaInput.value = '';
         esconderAvisoMorador();
         return;
       }
@@ -2739,6 +2728,7 @@
         blocoEncomendaInput.value = 'Bloco A';
         moradorInput.value = '';
         whatsappInput.value = '';
+        emailMoradorEncomendaInput.value = '';
         esconderAvisoMorador();
         return;
       }
@@ -2753,6 +2743,7 @@
       blocoEncomendaInput.value = blocoNorm;
       moradorInput.value = nomeMaiusculo;
       whatsappInput.value = morador.numero || '';
+      emailMoradorEncomendaInput.value = morador.email || '';
 
       avisoMoradorEncontradoTexto.textContent = `Destinatário selecionado: ${unidadeLabel} — ${nomeMaiusculo}.`;
       avisoMoradorEncontrado.classList.remove('hidden');
@@ -2797,6 +2788,10 @@
       blocoEncomendaInput.value = 'Bloco A';
       moradorInput.value = '';
       whatsappInput.value = '';
+      emailMoradorEncomendaInput.value = '';
+      enviarWhatsAppSelecionado = true;
+      enviarEmailSelecionado = false;
+      atualizarVisualOpcoesEnvioEncomenda();
       esconderAvisoMorador();
       resetarCapturaDataHora();
     }
@@ -2931,6 +2926,9 @@
         bloco: blocoEscolhido,
         morador: moradorInput.value.trim().toLocaleUpperCase('pt-BR'),
         whatsapp: whatsappInput.value.trim(),
+        email: emailMoradorEncomendaInput.value.trim(),
+        enviarWhatsApp: enviarWhatsAppSelecionado,
+        enviarEmail: enviarEmailSelecionado,
         dataRecebimento: dataRecebimentoAuto,
         horaRecebimento: horaRecebimentoAuto,
         descricao: remetenteFinal,
@@ -2942,7 +2940,7 @@
       salvarEncomendas([novaEncomenda, ...obterEncomendas()]);
       renderizarEncomendas();
 
-      const deveAbrirWhats = abrirWhatsAutoInput.checked;
+      const deveAbrirWhats = enviarWhatsAppSelecionado && abrirWhatsAutoInput.checked;
       const linkWhats = gerarLinkWhatsApp(novaEncomenda);
       const temTelefoneValido = Boolean(normalizarTelefoneWhatsApp(novaEncomenda.whatsapp));
 
@@ -3383,8 +3381,8 @@
       }
 
       const nome = nomeMoradorCadInput.value.trim().toLocaleUpperCase('pt-BR');
-      const numero = canalWhatsappSelecionado ? numeroMoradorCadInput.value.trim() : '';
-      const email = canalEmailSelecionado ? emailMoradorCadInput.value.trim() : '';
+      const numero = numeroMoradorCadInput.value.trim();
+      const email = emailMoradorCadInput.value.trim();
       const apartamento = aptoMoradorCadInput.value.trim();
       const bloco = normalizarBlocoSelecionavel(blocoMoradorCadInput.value);
       const rgCpf = rgCpfMoradorCadInput.value.trim();
@@ -3394,18 +3392,8 @@
       const placaVeiculo = possuiVeiculo ? placaVeiculoMoradorInput.value.trim().toLocaleUpperCase('pt-BR') : '';
       const observacao = obsMoradorCadInput.value.trim();
 
-      if (!nome || !apartamento) {
-        mostrarAlerta('Preencha o Apartamento e o Nome do Morador.', 'aviso');
-        return;
-      }
-
-      if (canalWhatsappSelecionado && !numero) {
-        mostrarAlerta('Preencha o WhatsApp (com DDD) ou desmarque o botão WhatsApp.', 'aviso');
-        return;
-      }
-
-      if (canalEmailSelecionado && !email) {
-        mostrarAlerta('Preencha o E-mail do morador ou desmarque o botão E-mail.', 'aviso');
+      if (!nome || !numero || !apartamento) {
+        mostrarAlerta('Preencha o Apartamento, Nome do Morador e WhatsApp (com DDD).', 'aviso');
         return;
       }
 
@@ -3433,18 +3421,17 @@
       const unidadeLabel = formatarAptoComBloco(apartamento, bloco);
       const resumoVeic = formatarResumoVeiculoMorador(novoMorador);
       const extraVeic = resumoVeic ? ` • Veículo: ${resumoVeic}` : '';
-      const contatosResumo = [numero ? `WhatsApp: ${numero}` : '', email ? `E-mail: ${email}` : ''].filter(Boolean).join(' • ') || 'Sem canal marcado';
 
       criarAlertaAdmin(
         moradorAntigo
-          ? `Troca de morador — ${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (${contatosResumo}${extraVeic}).`
-          : `Novo morador — ${unidadeLabel}: ${nome} (${contatosResumo}${extraVeic}).`
+          ? `Troca de morador e WhatsApp — ${unidadeLabel}: saiu ${moradorAntigo.nome} e entrou ${nome} (WhatsApp: ${numero}${extraVeic}).`
+          : `Novo morador e WhatsApp — ${unidadeLabel}: ${nome} (WhatsApp: ${numero}${extraVeic}).`
       );
 
       mostrarAlerta(
         substituirAntigoId
-          ? `Morador anterior removido e ${nome} cadastrado em ${unidadeLabel}!`
-          : `Morador ${nome} cadastrado em ${unidadeLabel}!`,
+          ? `Morador anterior removido e ${nome} (${numero}) cadastrado em ${unidadeLabel}!`
+          : `Morador ${nome} (${numero}) cadastrado em ${unidadeLabel}!`,
         'sucesso'
       );
     }
@@ -3488,7 +3475,7 @@
       moradorSubstituirId = alvo.id;
 
       const unidadeLabel = formatarAptoComBloco(alvo.apartamento, alvo.bloco);
-      avisoAptoOcupadoTexto.textContent = `Trocando morador de ${unidadeLabel} (atual: "${alvo.nome}"${alvo.numero ? ` • ${alvo.numero}` : ''}${alvo.email ? ` • ${alvo.email}` : ''}). Preencha o novo e clique em salvar.`;
+      avisoAptoOcupadoTexto.textContent = `Trocando morador e WhatsApp de ${unidadeLabel} (atual: "${alvo.nome}" • ${alvo.numero}). Preencha o novo e clique em salvar.`;
       avisoAptoOcupado.classList.remove('hidden');
       nomeMoradorCadInput.focus();
     };
@@ -3539,8 +3526,8 @@
                 ${resumoVeic ? `<span class="bg-blue-50 text-blue-800 border border-blue-200 text-xs font-semibold px-2.5 py-0.5 rounded-full"><i class="fas fa-car mr-1"></i>${escapeHTML(resumoVeic)}</span>` : ''}
               </div>
               <div class="text-xs text-slate-600">
-                ${m.numero ? `<strong>WhatsApp:</strong> <span class="font-semibold text-emerald-700">${escapeHTML(m.numero)}</span>` : ''}
-                ${m.email ? `${m.numero ? ' • ' : ''}<strong>E-mail:</strong> <span class="font-semibold text-blue-700">${escapeHTML(m.email)}</span>` : ''}
+                <strong>WhatsApp:</strong> <span class="font-semibold text-emerald-700">${escapeHTML(m.numero)}</span>
+                ${m.email ? ` • <strong>E-mail:</strong> <span class="font-semibold text-blue-700">${escapeHTML(m.email)}</span>` : ''}
                 ${m.rgCpf ? ` • <strong>RG/CPF:</strong> ${escapeHTML(m.rgCpf)}` : ''}
                 ${m.observacao ? ` • <strong>Obs.:</strong> ${escapeHTML(m.observacao)}` : ''}
               </div>
@@ -3575,7 +3562,7 @@
 
     buscaMoradorInput.addEventListener('input', renderizarMoradores);
 
-    atualizarCanaisContatoMorador();
+    atualizarVisualOpcoesEnvioEncomenda();
     atualizarVisualSeletoresTipoAcesso();
     atualizarVisualSeletoresTransporte();
     popularSelectUsuariosLogin();
