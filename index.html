@@ -2458,7 +2458,6 @@
     }
 
     formLogin.addEventListener('submit', processarTentativaLogin);
-    btnEntrarSistema.addEventListener('click', processarTentativaLogin);
 
     function salvarUltimaEntradaAlerta(mensagem, cadastroObj) {
       try {
@@ -2759,7 +2758,6 @@
       moradorInput.value = '';
       whatsappInput.value = '';
       emailMoradorEncomendaInput.value = '';
-      enviarWhatsAppSelecionado = false;
       enviarEmailSelecionado = false;
       atualizarVisualOpcoesEnvioEncomenda();
       esconderAvisoMorador();
@@ -2869,7 +2867,57 @@
       renderizarEncomendas();
     };
 
-    formEncomenda.addEventListener('submit', (e) => {
+    // CHAVE DE ENVIO DIRETO DE E-MAIL (WEB3FORMS) — COLE SUA ACCESS KEY AQUI
+    const WEB3FORMS_ACCESS_KEY = 'SUA_ACCESS_KEY_AQUI';
+
+    async function enviarEmailEncomendaDireto(encomenda) {
+      const destinatarioEmail = (encomenda.email || '').trim();
+      if (!destinatarioEmail) {
+        return { ok: false, motivo: 'Morador sem e-mail cadastrado.' };
+      }
+
+      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'SUA_ACCESS_KEY_AQUI') {
+        return { ok: false, motivo: 'Configure sua chave WEB3FORMS_ACCESS_KEY no código.' };
+      }
+
+      const dataFormatada = formatarDataBR(encomenda.dataRecebimento);
+      const mensagemTexto = [
+        `Olá, ${encomenda.morador || 'Morador'}!`,
+        `Chegou uma encomenda para o ${encomenda.apartamento} na portaria.`,
+        `Data/Hora: ${dataFormatada} às ${encomenda.horaRecebimento}`,
+        `Remetente: ${encomenda.descricao}`,
+        `Registrado por: ${encomenda.registradoPor}`
+      ].join('\n');
+
+      try {
+        const resp = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Nova encomenda na portaria — ${encomenda.apartamento}`,
+            from_name: 'Portaria Digital',
+            to_email: destinatarioEmail,
+            morador: encomenda.morador || '',
+            apartamento: encomenda.apartamento,
+            remetente: encomenda.descricao,
+            porteiro: encomenda.registradoPor,
+            message: mensagemTexto
+          })
+        });
+
+        const dados = await resp.json();
+        return { ok: Boolean(resp.ok && dados.success), motivo: dados.message || '' };
+      } catch (erro) {
+        console.error('Erro ao enviar e-mail:', erro);
+        return { ok: false, motivo: 'Falha de rede ao enviar e-mail.' };
+      }
+    }
+
+    formEncomenda.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (usuarioAtivo && usuarioAtivo.perfil === 'admin') {
         mostrarAlerta('O cadastro de encomendas é feito pelo porteiro.', 'aviso');
@@ -2907,10 +2955,23 @@
         criadoEm: new Date().toISOString()
       };
 
+      const deveEnviarEmail = enviarEmailSelecionado || Boolean(emailMoradorEncomendaInput.value.trim());
+
       salvarEncomendas([novaEncomenda, ...obterEncomendas()]);
       renderizarEncomendas();
       limparFormularioEncomenda();
-      mostrarAlerta('Encomenda registrada com sucesso!', 'sucesso');
+
+      if (deveEnviarEmail) {
+        mostrarAlerta('Encomenda registrada! Enviando e-mail para o morador...', 'sucesso');
+        const resultadoEmail = await enviarEmailEncomendaDireto(novaEncomenda);
+        if (resultadoEmail.ok) {
+          mostrarAlerta('Encomenda registrada e e-mail enviado direto para o morador!', 'sucesso');
+        } else {
+          mostrarAlerta(`Encomenda registrada, mas o e-mail não foi enviado (${resultadoEmail.motivo}).`, 'aviso');
+        }
+      } else {
+        mostrarAlerta('Encomenda registrada com sucesso!', 'sucesso');
+      }
     });
 
     buscaEncomendaInput.addEventListener('input', renderizarEncomendas);
