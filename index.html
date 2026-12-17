@@ -1074,6 +1074,7 @@
     const SUPABASE_URL = 'https://ektcotvhmfwuqtgwjzjp.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrdGNvdHZobWZ3dXF0Z3dqempwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NjcxMDg3NywiZXhwIjoyMTEyMjg2ODc3fQ.Ml6VFRz6pEH_-5zF57tuZjY1zVqfG0dRQuB2kZQRRv8';
     const SUPABASE_TABELA = 'portaria_dados';
+    const SUPER_HANDLER_URL = `${SUPABASE_URL}/functions/v1/super-handler`;
 
     let clienteNuvem = null;
     if (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY) {
@@ -2722,32 +2723,6 @@
 
     selecaoMoradorWhats.addEventListener('change', aplicarSelecaoMorador);
 
-    function normalizarTelefoneWhatsApp(telefone) {
-      const digitos = (telefone || '').replace(/\D/g, '');
-      if (!digitos) return '';
-      if (digitos.startsWith('55') && (digitos.length === 12 || digitos.length === 13)) return digitos;
-      if (digitos.length === 10 || digitos.length === 11) return '55' + digitos;
-      return '';
-    }
-
-    function gerarLinkWhatsApp(item) {
-      const fone = normalizarTelefoneWhatsApp(item.whatsapp);
-      const saudacaoNome = item.morador ? `Olá, *${String(item.morador).toLocaleUpperCase('pt-BR')}*!` : 'Olá!';
-      const dataFormatada = formatarDataBR(item.dataRecebimento);
-      const linhas = [
-        `${saudacaoNome} 📦`,
-        `Chegou uma encomenda para o *${item.apartamento}* na portaria!`,
-        `📅 *Data:* ${dataFormatada} às ${item.horaRecebimento}`,
-        item.descricao ? `🚚 *Remetente:* ${item.descricao}` : null,
-        `Por favor, passe na portaria para retirar.`
-      ].filter(Boolean);
-
-      const textoEncoded = encodeURIComponent(linhas.join('\n'));
-      return fone
-        ? `https://web.whatsapp.com/send?phone=${fone}&text=${textoEncoded}`
-        : `https://web.whatsapp.com/send?text=${textoEncoded}`;
-    }
-
     function limparFormularioEncomenda() {
       formEncomenda.reset();
       selecaoMoradorWhats.value = '';
@@ -2773,6 +2748,82 @@
     function salvarEncomendas(lista) {
       salvarComSeguranca(STORAGE_KEY, lista);
     }
+
+    async function enviarEmailEncomendaDireto(encomenda) {
+      const destinatarioEmail = (encomenda.email || '').trim();
+      if (!destinatarioEmail) {
+        return { ok: false, motivo: 'Morador sem e-mail cadastrado.' };
+      }
+
+      const dataFormatada = formatarDataBR(encomenda.dataRecebimento);
+      const mensagemTexto = [
+        `Olá, ${encomenda.morador || 'Morador'}!`,
+        `Chegou uma encomenda para o ${encomenda.apartamento} na portaria.`,
+        `Data/Hora: ${dataFormatada} às ${encomenda.horaRecebimento}`,
+        `Remetente: ${encomenda.descricao}`,
+        `Registrado por: ${encomenda.registradoPor}`
+      ].join('\n');
+
+      try {
+        const resp = await fetch(SUPER_HANDLER_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+            'apikey': SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({
+            to: destinatarioEmail,
+            email: destinatarioEmail,
+            subject: `Nova encomenda na portaria — ${encomenda.apartamento}`,
+            morador: encomenda.morador || '',
+            apartamento: encomenda.apartamento,
+            remetente: encomenda.descricao,
+            dataRecebimento: encomenda.dataRecebimento,
+            horaRecebimento: encomenda.horaRecebimento,
+            registradoPor: encomenda.registradoPor,
+            message: mensagemTexto
+          })
+        });
+
+        let dados = {};
+        try { dados = await resp.json(); } catch {}
+        return {
+          ok: Boolean(resp.ok && (dados.ok !== false) && (dados.success !== false)),
+          motivo: dados.error || dados.message || `Status ${resp.status}`
+        };
+      } catch (erro) {
+        console.error('Erro ao enviar e-mail:', erro);
+        return { ok: false, motivo: 'Falha de rede ao enviar e-mail.' };
+      }
+    }
+
+    window.enviarEmailEncomendaPorId = async function(id) {
+      const item = obterEncomendas().find(enc => enc.id === id);
+      if (!item) {
+        mostrarAlerta('Encomenda não encontrada.', 'aviso');
+        return;
+      }
+
+      let emailDestino = (item.email || '').trim();
+      if (!emailDestino) {
+        const moradorMatch = obterMoradores().find(m =>
+          String(m.nome || '').trim().toLowerCase() === String(item.morador || '').trim().toLowerCase() ||
+          formatarAptoComBloco(m.apartamento, m.bloco).toLowerCase() === String(item.apartamento || '').trim().toLowerCase()
+        );
+        if (moradorMatch && moradorMatch.email) {
+          emailDestino = String(moradorMatch.email).trim();
+        }
+      }
+
+      mostrarAlerta(`Enviando e-mail direto para ${emailDestino || item.morador || item.apartamento}...`, 'sucesso');
+      const resultado = await enviarEmailEncomendaDireto({ ...item, email: emailDestino });
+      if (resultado.ok) {
+        mostrarAlerta(`E-mail enviado direto para ${emailDestino}!`, 'sucesso');
+      } else {
+        mostrarAlerta(`Não foi possível enviar o e-mail (${resultado.motivo}).`, 'aviso');
+      }
+    };
 
     function renderizarEncomendas() {
       const todas = obterEncomendas();
@@ -2805,7 +2856,6 @@
 
       listaEncomendasEl.innerHTML = filtradas.map(item => {
         const entregue = item.status === 'entregue';
-        const linkWhats = gerarLinkWhatsApp(item);
         const dataBR = formatarDataBR(item.dataRecebimento);
         const destinatarioMaiusculo = item.morador ? String(item.morador).toLocaleUpperCase('pt-BR') : '';
 
@@ -2832,11 +2882,11 @@
 
             <div class="pt-2 flex flex-wrap items-center gap-2">
               ${!ehAdmin ? `
-                <a href="${linkWhats}" target="whatsapp_web_portaria" rel="noopener noreferrer"
-                  class="inline-flex items-center space-x-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
-                  <i class="fab fa-whatsapp text-base"></i>
-                  <span>WhatsApp</span>
-                </a>
+                <button type="button" onclick="enviarEmailEncomendaPorId('${item.id}')"
+                  class="inline-flex items-center space-x-1.5 bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+                  <i class="fas fa-envelope text-sm"></i>
+                  <span>E-mail</span>
+                </button>
 
                 <button type="button" onclick="alternarStatus('${item.id}')"
                   class="inline-flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
@@ -2866,56 +2916,6 @@
       salvarEncomendas(obterEncomendas().filter(item => item.id !== id));
       renderizarEncomendas();
     };
-
-    // CHAVE DE ENVIO DIRETO DE E-MAIL (WEB3FORMS) — COLE SUA ACCESS KEY AQUI
-    const WEB3FORMS_ACCESS_KEY = 'SUA_ACCESS_KEY_AQUI';
-
-    async function enviarEmailEncomendaDireto(encomenda) {
-      const destinatarioEmail = (encomenda.email || '').trim();
-      if (!destinatarioEmail) {
-        return { ok: false, motivo: 'Morador sem e-mail cadastrado.' };
-      }
-
-      if (!WEB3FORMS_ACCESS_KEY || WEB3FORMS_ACCESS_KEY === 'SUA_ACCESS_KEY_AQUI') {
-        return { ok: false, motivo: 'Configure sua chave WEB3FORMS_ACCESS_KEY no código.' };
-      }
-
-      const dataFormatada = formatarDataBR(encomenda.dataRecebimento);
-      const mensagemTexto = [
-        `Olá, ${encomenda.morador || 'Morador'}!`,
-        `Chegou uma encomenda para o ${encomenda.apartamento} na portaria.`,
-        `Data/Hora: ${dataFormatada} às ${encomenda.horaRecebimento}`,
-        `Remetente: ${encomenda.descricao}`,
-        `Registrado por: ${encomenda.registradoPor}`
-      ].join('\n');
-
-      try {
-        const resp = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `Nova encomenda na portaria — ${encomenda.apartamento}`,
-            from_name: 'Portaria Digital',
-            to_email: destinatarioEmail,
-            morador: encomenda.morador || '',
-            apartamento: encomenda.apartamento,
-            remetente: encomenda.descricao,
-            porteiro: encomenda.registradoPor,
-            message: mensagemTexto
-          })
-        });
-
-        const dados = await resp.json();
-        return { ok: Boolean(resp.ok && dados.success), motivo: dados.message || '' };
-      } catch (erro) {
-        console.error('Erro ao enviar e-mail:', erro);
-        return { ok: false, motivo: 'Falha de rede ao enviar e-mail.' };
-      }
-    }
 
     formEncomenda.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3609,4 +3609,3 @@
 
 </body>
 </html>
-
