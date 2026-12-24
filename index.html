@@ -234,7 +234,7 @@
 
       <!-- ALERTA FIXO NA TELA -->
       <div id="bannerAlertaAtivo"
-        class="hidden sticky top-[98px] z-30 rounded-xl border-2 border-red-600 bg-red-600 text-white px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        class="hidden relative z-30 rounded-xl border-2 border-red-600 bg-red-600 text-white px-4 py-3 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2 shadow-lg">
         <div class="flex items-center gap-2.5 flex-1 min-w-0">
           <span class="w-7 h-7 rounded-lg bg-white text-red-700 flex items-center justify-center shrink-0 font-extrabold">
             <i class="fas fa-triangle-exclamation text-sm"></i>
@@ -1135,9 +1135,9 @@
   </div>
 
   <script>
-    // CONFIGURAÇÃO DE SINCRONIZAÇÃO NA NUVEM (SUPABASE) — COLE SEU URL E CHAVE ANON AQUI
+    // CONFIGURAÇÃO DE SINCRONIZAÇÃO NA NUVEM (SUPABASE)
     const SUPABASE_URL = 'https://ektcotvhmfwuqtgwjzjp.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVrdGNvdHZobWZ3dXF0Z3dqempwIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NjcxMDg3NywiZXhwIjoyMTEyMjg2ODc3fQ.Ml6VFRz6pEH_-5zF57tuZjY1zVqfG0dRQuB2kZQRRv8';
+    const SUPABASE_ANON_KEY = 'sb_publishable_zu6gQrUvSzB7d3O8Xu47CA_-ZePoio9';
     const SUPABASE_TABELA = 'portaria_dados';
     const SUPER_HANDLER_URL = `${SUPABASE_URL}/functions/v1/super-handler`;
 
@@ -2818,6 +2818,13 @@
       return String(valor || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     }
 
+    function normalizarTextoBusca(valor) {
+      return String(valor || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
     function esconderAvisoMorador() {
       avisoMoradorEncontrado.classList.add('hidden');
       avisoMoradorEncontradoTexto.textContent = '';
@@ -2971,7 +2978,7 @@
       let emailDestino = (item.email || '').trim();
       if (!emailDestino) {
         const moradorMatch = obterMoradores().find(m =>
-          String(m.nome || '').trim().toLowerCase() === String(item.morador || '').trim().toLowerCase() ||
+          normalizarTextoBusca(m.nome).trim() === normalizarTextoBusca(item.morador).trim() ||
           formatarAptoComBloco(m.apartamento, m.bloco).toLowerCase() === String(item.apartamento || '').trim().toLowerCase()
         );
         if (moradorMatch && moradorMatch.email) {
@@ -2990,7 +2997,7 @@
 
     function renderizarEncomendas() {
       const todas = obterEncomendas();
-      const termo = (buscaEncomendaInput.value || '').trim().toLowerCase();
+      const termo = normalizarTextoBusca(buscaEncomendaInput.value).trim();
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
 
       const pendentes = todas.filter(item => item.status !== 'entregue').length;
@@ -2999,10 +3006,10 @@
       const filtradas = todas.filter(item => {
         if (!termo) return true;
         return (
-          (item.apartamento || '').toLowerCase().includes(termo) ||
-          (item.morador || '').toLowerCase().includes(termo) ||
-          (item.descricao || '').toLowerCase().includes(termo) ||
-          (item.registradoPor || '').toLowerCase().includes(termo)
+          normalizarTextoBusca(item.apartamento).includes(termo) ||
+          normalizarTextoBusca(item.morador).includes(termo) ||
+          normalizarTextoBusca(item.descricao).includes(termo) ||
+          normalizarTextoBusca(item.registradoPor).includes(termo)
         );
       });
 
@@ -3260,7 +3267,7 @@
       renderizarPainelCadastrosPorteiroAdmin();
 
       const statusFiltro = filtroStatusCadastroInput.value;
-      const termo = (buscaCadastroInput.value || '').trim().toLowerCase();
+      const termo = normalizarTextoBusca(buscaCadastroInput.value).trim();
       const termoLimpo = normalizarCodigo(termo);
       const haFiltroAtivo = Boolean(termo);
 
@@ -3276,11 +3283,11 @@
         if (statusFiltro === 'ativo' && jaSaiu) return false;
         if (statusFiltro === 'saiu' && !jaSaiu) return false;
 
-        const camposTexto = [
+        const camposTexto = normalizarTextoBusca([
           item.nome, item.documento, item.apartamento, item.bloco,
           item.carro, item.placa, item.tipo, item.observacao,
           item.autorizadoPor, item.baixaPor
-        ].join(' ').toLowerCase();
+        ].join(' '));
 
         const camposLimpos = normalizarCodigo([item.documento, item.placa, item.apartamento].join(' '));
         return camposTexto.includes(termo) || (termoLimpo && camposLimpos.includes(termoLimpo));
@@ -3289,11 +3296,11 @@
       const moradoresCorrespondentes = (haFiltroAtivo && statusFiltro !== 'saiu')
         ? moradoresCadastrados.filter(m => {
             const resumoVeic = formatarResumoVeiculoMorador(m);
-            const camposTexto = [
+            const camposTexto = normalizarTextoBusca([
               m.nome, m.rgCpf, m.apartamento, m.bloco,
               formatarAptoComBloco(m.apartamento, m.bloco), m.numero, m.email,
               m.tipoVeiculo, m.modeloVeiculo, m.placaVeiculo, resumoVeic, m.observacao
-            ].join(' ').toLowerCase();
+            ].join(' '));
 
             const camposLimpos = normalizarCodigo([m.rgCpf, m.placaVeiculo, m.apartamento, m.numero].join(' '));
             return camposTexto.includes(termo) || (termoLimpo && camposLimpos.includes(termoLimpo));
@@ -3662,25 +3669,25 @@
 
     function renderizarMoradores() {
       const todos = obterMoradores();
-      const termo = (buscaMoradorInput.value || '').trim().toLowerCase();
+      const termo = normalizarTextoBusca(buscaMoradorInput.value).trim();
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
 
       contadorMoradoresTopo.textContent = `${todos.length} ${todos.length === 1 ? 'morador' : 'moradores'}`;
 
       const filtrados = todos.filter(m => {
         if (!termo) return true;
-        const unidadeCompleta = formatarAptoComBloco(m.apartamento, m.bloco).toLowerCase();
-        const resumoVeic = formatarResumoVeiculoMorador(m).toLowerCase();
+        const unidadeCompleta = normalizarTextoBusca(formatarAptoComBloco(m.apartamento, m.bloco));
+        const resumoVeic = normalizarTextoBusca(formatarResumoVeiculoMorador(m));
         return (
           unidadeCompleta.includes(termo) ||
-          (m.nome || '').toLowerCase().includes(termo) ||
-          (m.numero || '').toLowerCase().includes(termo) ||
-          (m.email || '').toLowerCase().includes(termo) ||
-          (m.apartamento || '').toLowerCase().includes(termo) ||
-          (m.bloco || '').toLowerCase().includes(termo) ||
-          (m.rgCpf || '').toLowerCase().includes(termo) ||
+          normalizarTextoBusca(m.nome).includes(termo) ||
+          normalizarTextoBusca(m.numero).includes(termo) ||
+          normalizarTextoBusca(m.email).includes(termo) ||
+          normalizarTextoBusca(m.apartamento).includes(termo) ||
+          normalizarTextoBusca(m.bloco).includes(termo) ||
+          normalizarTextoBusca(m.rgCpf).includes(termo) ||
           resumoVeic.includes(termo) ||
-          (m.observacao || '').toLowerCase().includes(termo)
+          normalizarTextoBusca(m.observacao).includes(termo)
         );
       });
 
