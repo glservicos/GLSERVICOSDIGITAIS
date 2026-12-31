@@ -240,9 +240,6 @@
             <i class="fas fa-triangle-exclamation text-sm"></i>
           </span>
           <div class="min-w-0">
-            <span class="font-extrabold uppercase text-[10px] tracking-wider bg-red-900 text-red-100 px-2 py-0.5 rounded-full mr-1.5">
-              Alerta Fixo
-            </span>
             <span id="bannerAlertaTexto" class="font-bold text-white break-words"></span>
           </div>
         </div>
@@ -1806,7 +1803,7 @@
         return;
       }
       const extras = [
-        alerta.nomeProibido ? `Nome: ${alerta.nomeProibido}` : '',
+        alerta.nomeProibido ? `${alerta.nomeProibido}` : '',
         alerta.docProibido ? `RG/CPF: ${alerta.docProibido}` : '',
         alerta.placaProibida ? `Placa: ${alerta.placaProibida}` : ''
       ].filter(Boolean).join(' • ');
@@ -1836,13 +1833,13 @@
       }
 
       const extras = [
-        alerta.nomeProibido ? `Nome: ${alerta.nomeProibido}` : '',
+        alerta.nomeProibido ? `${alerta.nomeProibido}` : '',
         alerta.docProibido ? `RG/CPF: ${alerta.docProibido}` : '',
         alerta.placaProibida ? `Placa: ${alerta.placaProibida}` : ''
       ].filter(Boolean).join(' • ');
 
       bannerAlertaAtivo.classList.remove('hidden');
-      bannerAlertaTexto.textContent = extras ? `${alerta.mensagem} [${extras}]` : alerta.mensagem;
+      bannerAlertaTexto.textContent = extras ? `${alerta.mensagem} • ${extras}` : alerta.mensagem;
 
       if (ehAdmin) {
         acoesBannerAlertaAdmin.classList.remove('hidden');
