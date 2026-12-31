@@ -1158,6 +1158,7 @@
     const ALERTA_VISTO_PORTEIRO_KEY = 'portaria_alerta_visto_porteiro_v1';
     const SENHAS_USUARIOS_KEY = 'portaria_senhas_usuarios_v1';
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
+    const SESSAO_LOGIN_ID_KEY = 'portaria_sessao_login_id_v1';
 
     const DURACAO_ALERTA_PORTEIRO_MS = 5 * 60 * 1000;
 
@@ -1283,6 +1284,7 @@
       .map(([chave, conta]) => ({ usuario: chave, nomeExibicao: conta.nomeExibicao }));
 
     let usuarioAtivo = null;
+    let sessaoLoginAtualId = '';
     let abaAtual = 'portaria_acessos';
     let dataRecebimentoAuto = '';
     let horaRecebimentoAuto = '';
@@ -1717,11 +1719,6 @@
       return usuarioAtivo ? usuarioAtivo.usuario : '';
     }
 
-    function obterChaveDiaLocal() {
-      const agora = new Date();
-      return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`;
-    }
-
     function obterMapaVisualizacaoAlertaPorteiro() {
       try {
         const salvo = JSON.parse(localStorage.getItem(ALERTA_VISTO_PORTEIRO_KEY));
@@ -1739,7 +1736,8 @@
 
     function deveExibirAlertaParaPorteiro(alerta) {
       if (!alerta || !alerta.id || !usuarioAtivo || usuarioAtivo.perfil !== 'porteiro') return false;
-      const chave = `${alerta.id}__${usuarioAtivo.usuario}__${obterChaveDiaLocal()}`;
+      const loginId = sessaoLoginAtualId || 'login_padrao';
+      const chave = `${alerta.id}__${usuarioAtivo.usuario}__${loginId}`;
       const mapa = obterMapaVisualizacaoAlertaPorteiro();
       const agoraMs = Date.now();
 
@@ -2598,11 +2596,16 @@
       renderizarBolhaAutorizacaoFlutuante();
     }
 
-    function ativarSessao(chaveUsuario, forcarTelaPrincipal = true) {
+    function ativarSessao(chaveUsuario, forcarTelaPrincipal = true, loginIdExistente = '') {
       const conta = USUARIOS_PERMITIDOS[chaveUsuario];
       if (!conta) return;
       usuarioAtivo = { usuario: chaveUsuario, ...conta };
-      try { localStorage.setItem(SESSAO_KEY, chaveUsuario); } catch {}
+      const novoLoginId = loginIdExistente || gerarIdUnico('login');
+      sessaoLoginAtualId = novoLoginId;
+      try {
+        localStorage.setItem(SESSAO_KEY, chaveUsuario);
+        localStorage.setItem(SESSAO_LOGIN_ID_KEY, novoLoginId);
+      } catch {}
       erroLogin.classList.add('hidden');
       painelNotificacoes.classList.add('hidden');
       telaLogin.classList.add('hidden');
@@ -2627,12 +2630,16 @@
 
     window.sairDoSistema = function() {
       usuarioAtivo = null;
+      sessaoLoginAtualId = '';
       abaAtual = 'portaria_acessos';
       cadastroAlertaAtual = null;
       fecharModalAlterarSenha();
       fecharModalCadastroAlerta();
       renderizarBolhaAutorizacaoFlutuante();
-      try { localStorage.removeItem(SESSAO_KEY); } catch {}
+      try {
+        localStorage.removeItem(SESSAO_KEY);
+        localStorage.removeItem(SESSAO_LOGIN_ID_KEY);
+      } catch {}
       painelNotificacoes.classList.add('hidden');
       atualizarEstadoAbasNavegacao(false);
       sistemaPrincipal.classList.add('hidden');
@@ -3796,10 +3803,14 @@
     setInterval(sincronizarDadosDaNuvem, 5000);
 
     let sessaoSalva = '';
-    try { sessaoSalva = localStorage.getItem(SESSAO_KEY) || ''; } catch {}
+    let loginIdSalvo = '';
+    try {
+      sessaoSalva = localStorage.getItem(SESSAO_KEY) || '';
+      loginIdSalvo = localStorage.getItem(SESSAO_LOGIN_ID_KEY) || '';
+    } catch {}
 
     if (sessaoSalva && USUARIOS_PERMITIDOS[sessaoSalva]) {
-      ativarSessao(sessaoSalva, true);
+      ativarSessao(sessaoSalva, true, loginIdSalvo);
     } else {
       atualizarEstadoAbasNavegacao(false);
       renderizarAutorizacoes();
