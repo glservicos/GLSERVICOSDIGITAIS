@@ -1158,8 +1158,11 @@
     const MORADORES_KEY = 'portaria_moradores_admin_v1';
     const AUTORIZACOES_ADMIN_KEY = 'portaria_autorizacoes_admin_v1';
     const ALERTA_ADMIN_KEY = 'portaria_alerta_ativo_admin_v1';
+    const ALERTA_VISTO_PORTEIRO_KEY = 'portaria_alerta_visto_porteiro_v1';
     const SENHAS_USUARIOS_KEY = 'portaria_senhas_usuarios_v1';
     const SESSAO_KEY = 'portaria_sessao_usuario_v1';
+
+    const DURACAO_ALERTA_PORTEIRO_MS = 10 * 60 * 1000;
 
     const CHAVES_SINCRONIZADAS = [
       STORAGE_KEY,
@@ -1717,6 +1720,41 @@
       return usuarioAtivo ? usuarioAtivo.usuario : '';
     }
 
+    function obterChaveDiaLocal() {
+      const agora = new Date();
+      return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, '0')}-${String(agora.getDate()).padStart(2, '0')}`;
+    }
+
+    function obterMapaVisualizacaoAlertaPorteiro() {
+      try {
+        const salvo = JSON.parse(localStorage.getItem(ALERTA_VISTO_PORTEIRO_KEY));
+        return (salvo && typeof salvo === 'object') ? salvo : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function salvarMapaVisualizacaoAlertaPorteiro(mapa) {
+      try {
+        localStorage.setItem(ALERTA_VISTO_PORTEIRO_KEY, JSON.stringify(mapa));
+      } catch {}
+    }
+
+    function deveExibirAlertaParaPorteiro(alerta) {
+      if (!alerta || !alerta.id || !usuarioAtivo || usuarioAtivo.perfil !== 'porteiro') return false;
+      const chave = `${alerta.id}__${usuarioAtivo.usuario}__${obterChaveDiaLocal()}`;
+      const mapa = obterMapaVisualizacaoAlertaPorteiro();
+      const agoraMs = Date.now();
+
+      if (typeof mapa[chave] !== 'number') {
+        mapa[chave] = agoraMs;
+        salvarMapaVisualizacaoAlertaPorteiro(mapa);
+        return true;
+      }
+
+      return (agoraMs - mapa[chave]) < DURACAO_ALERTA_PORTEIRO_MS;
+    }
+
     function obterAlertaAtivoAdmin() {
       try { return JSON.parse(localStorage.getItem(ALERTA_ADMIN_KEY)) || null; } catch { return null; }
     }
@@ -1786,8 +1824,9 @@
     function renderizarAlertaAtivo() {
       const alerta = obterAlertaAtivoAdmin();
       const ehAdmin = usuarioAtivo && usuarioAtivo.perfil === 'admin';
+      const visivelParaPorteiro = deveExibirAlertaParaPorteiro(alerta);
 
-      if (!usuarioAtivo || !alerta || !alerta.mensagem) {
+      if (!usuarioAtivo || !alerta || !alerta.mensagem || (!ehAdmin && !visivelParaPorteiro)) {
         bannerAlertaAtivo.classList.add('hidden');
         bannerAlertaTexto.textContent = '';
         acoesBannerAlertaAdmin.classList.add('hidden');
@@ -2462,7 +2501,7 @@
     });
 
     window.addEventListener('storage', (e) => {
-      if (e.key === ALERTA_ADMIN_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_VISUALIZADOS_ADMIN_KEY || e.key === ULTIMA_ENTRADA_ALERTA_KEY || e.key === SENHAS_USUARIOS_KEY) {
+      if (e.key === ALERTA_ADMIN_KEY || e.key === ALERTA_VISTO_PORTEIRO_KEY || e.key === MORADORES_KEY || e.key === AUTORIZACOES_ADMIN_KEY || e.key === STORAGE_KEY || e.key === CADASTROS_KEY || e.key === HISTORICO_CADASTROS_KEY || e.key === PORTARIA_VISUALIZADOS_ADMIN_KEY || e.key === ULTIMA_ENTRADA_ALERTA_KEY || e.key === SENHAS_USUARIOS_KEY) {
         renderizarAlertaAtivo();
         restaurarAlertaUltimaEntradaSeExistir();
         renderizarNotificacoesSinoAutorizacao();
@@ -3756,6 +3795,7 @@
     resetarCapturaDataHora();
     atualizarRelogio();
     setInterval(atualizarRelogio, 30000);
+    setInterval(renderizarAlertaAtivo, 15000);
     setInterval(sincronizarDadosDaNuvem, 5000);
 
     let sessaoSalva = '';
